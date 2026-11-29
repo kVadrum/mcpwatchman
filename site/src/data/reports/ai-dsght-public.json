@@ -1,8 +1,8 @@
 {
  "name": "ai.dsght/public",
- "version": "1.2.0",
+ "version": "1.3.0",
  "slug": "ai-dsght-public",
- "scanned_at": "2026-11-28T02:37:46+00:00",
+ "scanned_at": "2026-11-29T02:25:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -55,7 +55,7 @@
     },
     {
      "label": "transport_security",
-     "detail": "declared endpoint(s) are HTTPS: https://www.dsght.ai/mcp; scored 80, not 100: `03` \u00a74 reserves 100 for HTTPS *with HSTS*, and an HSTS header can only be seen by connecting, which `04` \u00a79 does not do. This is an unverifiable band, not an observed absence.",
+     "detail": "declared endpoint(s) are HTTPS: https://dsght.ai/mcp; scored 80, not 100: `03` \u00a74 reserves 100 for HTTPS *with HSTS*, and an HSTS header can only be seen by connecting, which `04` \u00a79 does not do. This is an unverifiable band, not an observed absence.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +250,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "6cfd3ae163e91e107e837c39b99871aa8769da169ef48035d2ee9cc6521987a7",
- "checked_at": "2026-11-28T02:09:52+00:00",
+ "registry_entry_hash": "d4a1c86d8b8f3edf65017cba547ac0e4b953cf3b81b5d64c8b114645595af778",
+ "checked_at": "2026-11-29T02:09:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "ai.orggen/orggen",
  "version": "1.0.2",
  "slug": "ai-orggen-orggen",
- "scanned_at": "2026-11-28T02:44:45+00:00",
+ "scanned_at": "2026-11-29T02:50:03+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -93,7 +93,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 63,
+   "score": 77,
    "reason": "",
    "assessed_weight": "0.45",
    "fault": null,
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 37 day(s) before 2026-11-28",
+     "detail": "last commit 2 day(s) before 2026-11-29",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (1 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
+     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (2 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "377eca078dbd315005dd8b316c27313b1797ad47199da47decdf87bc92828467",
- "checked_at": "2026-11-28T02:09:52+00:00",
+ "checked_at": "2026-11-29T02:09:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

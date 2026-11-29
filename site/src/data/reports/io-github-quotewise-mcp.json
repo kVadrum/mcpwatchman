@@ -1,34 +1,47 @@
 {
  "name": "io.github.quotewise/mcp",
- "version": "1.0.5",
+ "version": "1.0.7",
  "slug": "io-github-quotewise-mcp",
- "scanned_at": "2026-11-28T02:31:29+00:00",
+ "scanned_at": "2026-11-29T02:25:46+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
- "repository_url": "https://github.com/quotewise/mcp",
+ "repository_url": "https://github.com/quotewise/skills",
  "package": "",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
  "transport": "streamable-http",
  "transport_mismatch": false,
- "ref_matched_version": true,
- "repository_commit": "635472d87ac40070cd0ecca298cd5ac4813c9599",
+ "ref_matched_version": false,
+ "repository_commit": "370f304c89782d21868db6a535f7f7cdbdf11157",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 1,
+ "files_scanned": 2,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 100,
+   "score": 95,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
-   "evidence": []
+   "evidence": [
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "evals/scripts/check_skill_path_mcp.py",
+     "line": 74,
+     "excerpt": "        method=\"POST\",\n    )\n    with urllib.request.urlopen(req, timeout=45) as resp:\n        new_session = resp.headers.get(\"Mcp-Session-Id\") or session\n        body = resp.read().decode()",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-11-29",
+     "deducts": true
+    }
+   ]
   },
   "auth_posture": {
    "axis": "auth_posture",
@@ -67,7 +80,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "no committed credential found, and no environment variable with a credential-shaped name is read anywhere in the source",
+     "detail": "credentials are read from the environment (QUOTEWISE_API_KEY) and documented in the README",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -105,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-11-28",
+     "detail": "last commit 1 day(s) before 2026-11-29",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +142,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 4 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -168,21 +181,23 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "package.json declares no runtime dependencies, so there is no dependency version to check \u2014 the axis is left unscored rather than credited with a 100 for nothing measured",
+   "reason": "no lockfile in the fetched source; dependency versions are unresolved, so no vulnerability can be attributed",
    "assessed_weight": "0",
-   "fault": "project",
+   "fault": "publisher",
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": []
   },
   "transparency": {
    "axis": "transparency",
-   "score": 43,
+   "score": 53,
    "reason": "",
-   "assessed_weight": "1",
+   "assessed_weight": "0.8",
    "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "project"
+   ],
    "evidence": [
     {
      "label": "license",
@@ -210,7 +225,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "specific scope or access documentation is present, but `03` \u00a77's 100 and 60 bands both compare it against scopes INFERRED from static analysis, which is not built yet. Scoring 100 on an empty inference would be a vacuous truth \u2014 'all \u2205 inferred scopes are documented'.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -248,7 +263,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "b8c474f574564b95c9b8c7e6044388a3bdc11821eb2fdb4bc1e6639c56646ee2",
- "checked_at": "2026-11-28T02:09:52+00:00",
+ "registry_entry_hash": "f273012bcfaee81898e86e9e3ba4131f68d39b637fc946e722f27db7133d87da",
+ "checked_at": "2026-11-29T02:09:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

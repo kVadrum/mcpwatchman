@@ -1,8 +1,8 @@
 {
  "name": "io.github.GarAlex/promoshot",
- "version": "0.4.8",
+ "version": "0.5.0",
  "slug": "io-github-garalex-promoshot",
- "scanned_at": "2026-11-28T02:31:03+00:00",
+ "scanned_at": "2026-11-29T02:25:27+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "14c7fd221e54eaf01048579b1b1e0a9bd2b5021d",
+ "repository_commit": "3b6337e81ce19b9f6f63c3bcd5a3cefd8890a21b",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 16,
@@ -525,7 +525,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-11-28",
+     "detail": "last commit 5 day(s) before 2026-11-29",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -537,7 +537,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 85.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 86.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -549,7 +549,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 4 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 5 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -970,7 +970,7 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 36,
+   "score": 51,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -1015,7 +1015,7 @@
     },
     {
      "label": "changelog",
-     "detail": "no CHANGELOG in the fetched source. `03` \u00a77's partial credit for tagged releases carrying release notes is not applied here \u2014 that needs the forge API, which this check does not call",
+     "detail": "CHANGELOG.md present",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1041,7 +1041,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "b2ac39795f44b756a0108036ed4526ce8d425ce63e4ebf552660060210cb4417",
- "checked_at": "2026-11-28T02:09:52+00:00",
+ "registry_entry_hash": "21b87a13f0f69b909c4684dd876bf328ee87a952fd60f26ad1079cf0afb3480e",
+ "checked_at": "2026-11-29T02:09:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

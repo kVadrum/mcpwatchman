@@ -2,7 +2,7 @@
  "name": "ai.cotal/cotal",
  "version": "1.1.0",
  "slug": "ai-cotal-cotal",
- "scanned_at": "2026-11-28T02:34:43+00:00",
+ "scanned_at": "2026-11-29T02:38:59+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "2f4015718086906375ead97eb266a5455659b17e",
+ "repository_commit": "23cc41b30bb68b390eba352bb658a216f388f1c0",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 3758,
+ "files_scanned": 3785,
  "files_pruned": 5,
  "axes": {
   "code_safety": {
@@ -26,7 +26,7 @@
    "reason": "5 findings from checks whose precision is not yet measured are listed but not deducted; 12 findings in test code are listed but not deducted; 5 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 17 files could not be parsed and were not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 542,
+   "evidence_omitted": 568,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -181,6 +181,18 @@
      "path": "bin/scripts/copy-seeded-connectors.mjs",
      "line": 94,
      "excerpt": "    }\n    rmSync(path);\n    (placements[name] ??= []).push(rel.split(sep).join(\"/\"));\n  }\n}",
+     "url": "",
+     "finding": "mcp-js-prototype-pollution-merge-loop",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
+     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
+     "path": "bin/scripts/write-seeded-installers.mjs",
+     "line": 34,
+     "excerpt": "    [\"darwin\", \"linux\"].flatMap((os) => (checked.installers[os] ? [[os, checked.installers[os].binDir]] : [])),\n  );\n  if (Object.keys(dirs).length) installers[name] = dirs;\n}\n",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
      "severity": "medium",
@@ -395,7 +407,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "implementations/auth/smoke/user-spawn.smoke.ts",
-     "line": 760,
+     "line": 772,
      "excerpt": "    check(`precondition: kappa remained alive to receive the ${want} status signal`, signalSent);\n    const reached = signalSent && await until(() => rosterOf(\"kappa\") === want);\n    carried[want] = reached ? meshOf(\"kappa\") : `the roster never reached ${want} (it says ${rosterOf(\"kappa\")})`;\n  }\n  check(",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -551,7 +563,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "implementations/cli/src/commands/backup.ts",
-     "line": 234,
+     "line": 241,
      "excerpt": "    if (streamInfo.error) throw new Error(streamInfo.error.description ?? `JetStream stream info failed for ${stream}`);\n    if (!streamInfo.state) throw new Error(`JetStream omitted stream state for ${stream}`);\n    statesByStream[stream] = validateBackupStreamState(streamInfo.state);\n    const consumers: ConsumerInfo[] = [];\n    try {",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -563,7 +575,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "implementations/cli/src/commands/backup.ts",
-     "line": 248,
+     "line": 255,
      "excerpt": "      throw new Error(`isolated backup cannot enumerate consumers for ${stream}: ${(error as Error).message}`);\n    }\n    consumersByStream[stream] = consumers;\n  }\n  if (selected === \"registry\") {",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -618,18 +630,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "implementations/delivery/smoke/delivery-standby.smoke.ts",
-     "line": 93,
-     "excerpt": "  const env: NodeJS.ProcessEnv = { PATH: process.env.PATH, LANG: \"C.UTF-8\", NO_COLOR: \"1\", COTAL_SKIP_CONNECTOR_SEED: \"1\", DO_NOT_TRACK: \"1\" };\n  for (const key of [\"HOME\", \"XDG_CONFIG_HOME\", \"XDG_STATE_HOME\", \"XDG_CACHE_HOME\", \"XDG_DATA_HOME\", \"COTAL_HOME\", \"TMPDIR\"]) {\n    env[key] = join(hostDir, key.toLowerCase());\n    mkdirSync(env[key]!, { recursive: true, mode: 0o700 });\n  }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -670,7 +670,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:415; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1007; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2417 more matches",
+     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:415; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1007; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2419 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-11-28",
+     "detail": "last commit 0 day(s) before 2026-11-29",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 1.0 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 0.5 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 0 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a83369f94b30aad80c489e9f0e10065848a1e2922216a411cce49631e8bddbea",
- "checked_at": "2026-11-28T02:09:52+00:00",
+ "checked_at": "2026-11-29T02:09:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }
