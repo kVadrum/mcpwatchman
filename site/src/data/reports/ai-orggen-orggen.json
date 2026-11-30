@@ -1,8 +1,8 @@
 {
  "name": "ai.orggen/orggen",
- "version": "1.0.2",
+ "version": "1.0.4",
  "slug": "ai-orggen-orggen",
- "scanned_at": "2026-11-29T02:50:03+00:00",
+ "scanned_at": "2026-11-30T02:22:17+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-11-29",
+     "detail": "last commit 3 day(s) before 2026-11-30",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +250,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "377eca078dbd315005dd8b316c27313b1797ad47199da47decdf87bc92828467",
- "checked_at": "2026-11-29T02:09:33+00:00",
+ "registry_entry_hash": "7282babddd1c141add2776307a1a75938bd3a85211851ba2efe27987dcdc3335",
+ "checked_at": "2026-11-30T02:06:58+00:00",
  "findings_tracked_since": "2026-10-10"
 }

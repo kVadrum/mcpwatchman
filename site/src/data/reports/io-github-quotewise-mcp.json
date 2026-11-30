@@ -2,10 +2,10 @@
  "name": "io.github.quotewise/mcp",
  "version": "1.0.7",
  "slug": "io-github-quotewise-mcp",
- "scanned_at": "2026-11-29T02:25:46+00:00",
+ "scanned_at": "2026-11-30T02:23:56+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "ruleset_version": "",
  "repository_url": "https://github.com/quotewise/skills",
  "package": "",
  "source_state": "fetched",
@@ -14,34 +14,21 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "370f304c89782d21868db6a535f7f7cdbdf11157",
+ "repository_commit": "dacdf22bfb78263c8a407a1d917886863857d6cf",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 2,
+ "files_scanned": 0,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 95,
-   "reason": "",
-   "assessed_weight": "1",
-   "fault": null,
+   "score": null,
+   "reason": "the source this server declares holds no code \u2014 only documentation, configuration or data files \u2014 so there was nothing to scan (the ruleset covers python, javascript, typescript and go)",
+   "assessed_weight": "0",
+   "fault": "publisher",
    "evidence_omitted": 0,
    "unmeasured_faults": [],
-   "evidence": [
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "evals/scripts/check_skill_path_mcp.py",
-     "line": 74,
-     "excerpt": "        method=\"POST\",\n    )\n    with urllib.request.urlopen(req, timeout=45) as resp:\n        new_session = resp.headers.get(\"Mcp-Session-Id\") or session\n        body = resp.read().decode()",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": "2026-11-29",
-     "deducts": true
-    }
-   ]
+   "evidence": []
   },
   "auth_posture": {
    "axis": "auth_posture",
@@ -80,7 +67,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "credentials are read from the environment (QUOTEWISE_API_KEY) and documented in the README",
+     "detail": "no committed credential found, and no environment variable with a credential-shaped name is read anywhere in the source",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-11-29",
+     "detail": "last commit 2 day(s) before 2026-11-30",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -181,7 +168,7 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "no lockfile in the fetched source; dependency versions are unresolved, so no vulnerability can be attributed",
+   "reason": "the source this server declares holds no code and no dependency manifest, so there is no dependency to check",
    "assessed_weight": "0",
    "fault": "publisher",
    "evidence_omitted": 0,
@@ -264,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f273012bcfaee81898e86e9e3ba4131f68d39b637fc946e722f27db7133d87da",
- "checked_at": "2026-11-29T02:09:33+00:00",
+ "checked_at": "2026-11-30T02:06:58+00:00",
  "findings_tracked_since": "2026-10-10"
 }

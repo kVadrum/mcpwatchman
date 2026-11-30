@@ -1,8 +1,8 @@
 {
  "name": "ai.ankimcp/anki-mcp-server-addon",
- "version": "0.41.2",
+ "version": "0.42.0",
  "slug": "ai-ankimcp-anki-mcp-server-addon",
- "scanned_at": "2026-11-29T02:36:44+00:00",
+ "scanned_at": "2026-11-30T02:22:12+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,16 +14,16 @@
  "transport": "unknown",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "278f5e94c8eb5faedff272c505310e55c540b26f",
+ "repository_commit": "a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 161,
+ "files_scanned": 169,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 68,
-   "reason": "",
+   "score": 69,
+   "reason": "2 findings from checks whose precision is not yet measured are listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -78,25 +78,37 @@
      "deducts": true
     },
     {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "anki_mcp_server/primitives/essential/tools/store_media_file_tool.py",
-     "line": 87,
-     "excerpt": "\n        try:\n            with urllib.request.urlopen(url, timeout=30) as response:\n                return response.read(), \"url\"\n        except urllib.error.HTTPError as e:",
+     "label": "mcp-python-ssrf-metadata-endpoint (medium/low)",
+     "detail": "Listed, not deducted: this check is new and its precision has not been measured, so it is shown for review and scores nothing. A string literal names the cloud instance-metadata endpoint, which serves a hosted instance's credentials to anything on it that asks. Code that contacts it can be the last step of an SSRF; the same literal is also how an SSRF defence names what it blocks, and a pattern cannot tell the two apart, so this is listed for review and not deducted.",
+     "path": ".docker/media_fixture_server.py",
+     "line": 1,
+     "excerpt": "\"\"\"HTTP fixture server for tests/e2e/test_media_url_download.py (stdlib only).\n\nStarted in the background by entrypoint.sh inside the headless-Anki container,",
      "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
+     "finding": "mcp-python-ssrf-metadata-endpoint",
      "severity": "medium",
-     "first_seen": null,
-     "deducts": true
+     "first_seen": "2026-11-30",
+     "deducts": false
+    },
+    {
+     "label": "mcp-python-ssrf-metadata-endpoint (medium/low)",
+     "detail": "Listed, not deducted: this check is new and its precision has not been measured, so it is shown for review and scores nothing. A string literal names the cloud instance-metadata endpoint, which serves a hosted instance's credentials to anything on it that asks. Code that contacts it can be the last step of an SSRF; the same literal is also how an SSRF defence names what it blocks, and a pattern cannot tell the two apart, so this is listed for review and not deducted.",
+     "path": ".docker/media_fixture_server.py",
+     "line": 59,
+     "excerpt": "                self._redirect(f\"http://127.0.0.1:{PORT}/img/\" + path[len(\"/redirect-loopback/\"):])\n            elif path.startswith(\"/redirect-metadata/\"):\n                self._redirect(\"http://169.254.169.254/latest/meta-data/\")\n            elif path == \"/oversized.png\":\n                self.send_response(200)",
+     "url": "",
+     "finding": "mcp-python-ssrf-metadata-endpoint",
+     "severity": "medium",
+     "first_seen": "2026-11-30",
+     "deducts": false
     }
    ]
   },
   "auth_posture": {
    "axis": "auth_posture",
-   "score": null,
-   "reason": "the registry entry declares no transport, so `03` \u00a74's stdio carve-out cannot be applied either way",
-   "assessed_weight": "0",
-   "fault": "publisher",
+   "score": 0,
+   "reason": "",
+   "assessed_weight": "0.2",
+   "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
     "project",
@@ -129,7 +141,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 3 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at README.md:407; Base64 High Entropy String at tests/e2e/test_media_security.py:12; Base64 High Entropy String at tests/e2e/test_media_tools.py:11",
+     "detail": "Private Key at tests/unit/fixtures/test-leaf.key:1; \u2026and 23 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -166,7 +178,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-11-29",
+     "detail": "last commit 2 day(s) before 2026-11-30",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +202,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 12 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 13 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -311,7 +323,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "3b19ecc05f9ec810436f76d8c50f856093506e83a893ff21366a095c47c15128",
- "checked_at": "2026-11-29T02:09:33+00:00",
+ "registry_entry_hash": "9494b776bee0426aa3352d28136fafa13bd2a1211b0c467697525a1cd3f6c9c8",
+ "checked_at": "2026-11-30T02:06:58+00:00",
  "findings_tracked_since": "2026-10-10"
 }
