@@ -2,7 +2,7 @@
  "name": "io.github.quotewise/mcp",
  "version": "1.0.7",
  "slug": "io-github-quotewise-mcp",
- "scanned_at": "2026-11-30T02:23:56+00:00",
+ "scanned_at": "2026-12-01T02:24:35+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "dacdf22bfb78263c8a407a1d917886863857d6cf",
+ "repository_commit": "0482de253104201c42ed6a04a1b9dc3eb974bfdc",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 0,
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-11-30",
+     "detail": "last commit 0 day(s) before 2026-12-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f273012bcfaee81898e86e9e3ba4131f68d39b637fc946e722f27db7133d87da",
- "checked_at": "2026-11-30T02:06:58+00:00",
+ "checked_at": "2026-12-01T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }

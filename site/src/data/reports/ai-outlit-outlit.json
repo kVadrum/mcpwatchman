@@ -2,7 +2,7 @@
  "name": "ai.outlit/outlit",
  "version": "1.1.0",
  "slug": "ai-outlit-outlit",
- "scanned_at": "2026-11-30T02:41:49+00:00",
+ "scanned_at": "2026-12-01T02:45:41+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -214,7 +214,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-11-30",
+     "detail": "last commit 2 day(s) before 2026-12-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -226,7 +226,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 34.7 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 35.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -238,7 +238,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 10 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 11 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -280,7 +280,7 @@
    "reason": "1 dependency file (packages/cli/bun.lock) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 76,
+   "evidence_omitted": 77,
    "unmeasured_faults": [
     "project"
    ],
@@ -963,6 +963,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5a0f2b9da3b2b73d44f922ed73e1ef079927db2636e3c44310e5d08bb790d018",
- "checked_at": "2026-11-30T02:06:58+00:00",
+ "checked_at": "2026-12-01T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }

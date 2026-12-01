@@ -2,7 +2,7 @@
  "name": "ai.novence/mcp",
  "version": "0.1.3",
  "slug": "ai-novence-mcp",
- "scanned_at": "2026-11-30T02:41:27+00:00",
+ "scanned_at": "2026-12-01T02:45:10+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 10 day(s) before 2026-11-30",
+     "detail": "last commit 11 day(s) before 2026-12-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 47.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 48.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -346,6 +346,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "9fb48ae06b7dd3b27a69dc8e3ba5028da17e7c8c47850169c67fda4475617ba8",
- "checked_at": "2026-11-30T02:06:58+00:00",
+ "checked_at": "2026-12-01T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }

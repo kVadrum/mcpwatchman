@@ -1,8 +1,8 @@
 {
  "name": "io.github.GarAlex/promoshot",
- "version": "0.8.3",
+ "version": "0.8.4",
  "slug": "io-github-garalex-promoshot",
- "scanned_at": "2026-11-30T02:21:37+00:00",
+ "scanned_at": "2026-12-01T02:19:06+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "777c2eb112c09a36eeee7f44a30195629f38936e",
+ "repository_commit": "393406551e04b1d15c5d8113f6982c0d2c0a16c6",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 16,
@@ -525,7 +525,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-11-30",
+     "detail": "last commit 2 day(s) before 2026-12-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -537,7 +537,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 87.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 88.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -549,7 +549,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1041,7 +1041,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "d6a02c0e56184e08f9d9803ff874491efedde767908b8bfdc1bde5aefc4715ff",
- "checked_at": "2026-11-30T02:06:58+00:00",
+ "registry_entry_hash": "2d99b761fd8f669435a0be0f489104d66b5d64d5c11b4cbb01f356fec185d20d",
+ "checked_at": "2026-12-01T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }

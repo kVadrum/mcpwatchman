@@ -1,8 +1,8 @@
 {
  "name": "io.github.shigechika/gws-mcp",
- "version": "0.22.5-mcp.38",
+ "version": "0.22.5-mcp.42",
  "slug": "io-github-shigechika-gws-mcp",
- "scanned_at": "2026-11-30T03:03:20+00:00",
+ "scanned_at": "2026-12-01T02:20:18+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "dbf35922f6e356c7fa8a8f15c5d411554470ff88",
+ "repository_commit": "d7122747a2dd4bf15d987a769581f9341758a620",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 3,
@@ -118,7 +118,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 91,
+   "score": 100,
    "reason": "",
    "assessed_weight": "0.65",
    "fault": null,
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 60 day(s) before 2026-11-30",
+     "detail": "last commit 1 day(s) before 2026-12-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 60 day(s) ago",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -193,8 +193,8 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": 72,
-   "reason": "21 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
-   "assessed_weight": "0.16",
+   "reason": "7 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
+   "assessed_weight": "0.36",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -224,30 +224,6 @@
      "severity": "high",
      "first_seen": "2026-10-21",
      "deducts": true
-    },
-    {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0340",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 7.5, fixed in 0.11.18",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0340",
-     "finding": "quinn-proto:RUSTSEC-2026-0340",
-     "severity": "high",
-     "first_seen": "2026-10-13",
-     "deducts": false
-    },
-    {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0341",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 7.5, fixed in 0.11.17",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0341",
-     "finding": "quinn-proto:RUSTSEC-2026-0341",
-     "severity": "high",
-     "first_seen": "2026-10-13",
-     "deducts": false
     },
     {
      "label": "launch-editor 2.14.1 \u2014 GHSA-698v-4r3x-3vcv",
@@ -283,54 +259,6 @@
      "finding": "rmcp:RUSTSEC-2026-0462",
      "severity": "medium",
      "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "rustls 0.23.45 \u2014 RUSTSEC-2026-0346",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 4.0, fixed in 0.23.46",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0346",
-     "finding": "rustls:RUSTSEC-2026-0346",
-     "severity": "medium",
-     "first_seen": "2026-10-15",
-     "deducts": false
-    },
-    {
-     "label": "rustls 0.23.45 \u2014 RUSTSEC-2026-0348",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 3.7, fixed in 0.23.46",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0348",
-     "finding": "rustls:RUSTSEC-2026-0348",
-     "severity": "low",
-     "first_seen": "2026-10-15",
-     "deducts": false
-    },
-    {
-     "label": "rustls 0.23.45 \u2014 RUSTSEC-2026-0349",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 3.7, fixed in 0.23.46",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0349",
-     "finding": "rustls:RUSTSEC-2026-0349",
-     "severity": "low",
-     "first_seen": "2026-10-15",
-     "deducts": false
-    },
-    {
-     "label": "rustls 0.23.45 \u2014 RUSTSEC-2026-0347",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 2.3, fixed in 0.23.46",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0347",
-     "finding": "rustls:RUSTSEC-2026-0347",
-     "severity": "low",
-     "first_seen": "2026-10-15",
      "deducts": false
     },
     {
@@ -370,78 +298,6 @@
      "deducts": false
     },
     {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0338",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.11.18",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0338",
-     "finding": "quinn-proto:RUSTSEC-2026-0338",
-     "severity": "",
-     "first_seen": "2026-10-13",
-     "deducts": false
-    },
-    {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0339",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.11.17",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0339",
-     "finding": "quinn-proto:RUSTSEC-2026-0339",
-     "severity": "",
-     "first_seen": "2026-10-13",
-     "deducts": false
-    },
-    {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0342",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.11.17",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0342",
-     "finding": "quinn-proto:RUSTSEC-2026-0342",
-     "severity": "",
-     "first_seen": "2026-10-13",
-     "deducts": false
-    },
-    {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0523",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.11.19",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0523",
-     "finding": "quinn-proto:RUSTSEC-2026-0523",
-     "severity": "",
-     "first_seen": "2026-11-14",
-     "deducts": false
-    },
-    {
-     "label": "quinn-proto 0.11.16 \u2014 RUSTSEC-2026-0524",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.11.19",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0524",
-     "finding": "quinn-proto:RUSTSEC-2026-0524",
-     "severity": "",
-     "first_seen": "2026-11-14",
-     "deducts": false
-    },
-    {
-     "label": "quinn-udp 0.5.14 \u2014 RUSTSEC-2026-0538",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.5.16",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0538",
-     "finding": "quinn-udp:RUSTSEC-2026-0538",
-     "severity": "",
-     "first_seen": "2026-11-14",
-     "deducts": false
-    },
-    {
      "label": "rmcp 2.2.0 \u2014 RUSTSEC-2026-0457",
      "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 3.7.0",
      "path": "Cargo.lock",
@@ -466,18 +322,6 @@
      "deducts": false
     },
     {
-     "label": "rustls-webpki 0.103.15 \u2014 RUSTSEC-2026-0382",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.103.16",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0382",
-     "finding": "rustls-webpki:RUSTSEC-2026-0382",
-     "severity": "",
-     "first_seen": "2026-10-21",
-     "deducts": false
-    },
-    {
      "label": "tokio 1.52.1 \u2014 RUSTSEC-2026-0386",
      "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 1.53.3",
      "path": "Cargo.lock",
@@ -488,29 +332,19 @@
      "severity": "",
      "first_seen": "2026-10-24",
      "deducts": false
-    },
-    {
-     "label": "url 2.5.8 \u2014 RUSTSEC-2026-0592",
-     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 2.5.9",
-     "path": "Cargo.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0592",
-     "finding": "url:RUSTSEC-2026-0592",
-     "severity": "",
-     "first_seen": "2026-11-23",
-     "deducts": false
     }
    ]
   },
   "transparency": {
    "axis": "transparency",
-   "score": 68,
+   "score": 91,
    "reason": "",
-   "assessed_weight": "1",
+   "assessed_weight": "0.8",
    "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "project"
+   ],
    "evidence": [
     {
      "label": "license",
@@ -526,7 +360,7 @@
     },
     {
      "label": "readme_quality",
-     "detail": "README.md: installation instructions (+25), configuration documented (+25), exposed tools or resources enumerated (+30)",
+     "detail": "README.md: installation instructions (+25), configuration documented (+25), exposed tools or resources enumerated (+30), states what the server does in the first 200 words (+20)",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -538,7 +372,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "specific scope or access documentation is present, but `03` \u00a77's 100 and 60 bands both compare it against scopes INFERRED from static analysis, which is not built yet. Scoring 100 on an empty inference would be a vacuous truth \u2014 'all \u2205 inferred scopes are documented'.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -576,7 +410,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "0c42bbfbef1bbd1ee0180bdd37d8ae8fba79e9f29e51fc0accdf48ce4ea04fc0",
- "checked_at": "2026-11-30T02:06:58+00:00",
+ "registry_entry_hash": "d79c6e7af705f3bb6d5bdaf5b2a9b23ad4304e965c5f5aea3dbedd41dddaec31",
+ "checked_at": "2026-12-01T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -1,29 +1,29 @@
 {
  "name": "io.github.ashev87/propstack-mcp",
- "version": "1.1.0",
+ "version": "1.3.0",
  "slug": "io-github-ashev87-propstack-mcp",
- "scanned_at": "2026-11-30T02:50:45+00:00",
+ "scanned_at": "2026-12-01T02:20:13+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/ashev87/propstack-mcp",
- "package": "npm:propstack-mcp-server@1.1.0",
+ "package": "npm:propstack-mcp-server@1.3.0",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "14e8f6ca403d2bda849e746b54166aa43547a9d5",
+ "repository_commit": "69dc1c33a3a62ca450c7fbea7593def30efc9c96",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 17,
+ "files_scanned": 23,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
    "score": 95,
-   "reason": "scored on the declared repository at version 1.1.0, because the published package carries its code only as build output, which is not read as the server's own source",
+   "reason": "scored on the declared repository at version 1.3.0, because the published package carries its code only as build output, which is not read as the server's own source",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -33,7 +33,7 @@
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "src/propstack-client.ts",
-     "line": 100,
+     "line": 114,
      "excerpt": "        // Fresh timeout signal per attempt \u2014 a timeout aborts only this try,\n        // leaving retries (network errors and timeouts both fall through here).\n        res = await fetch(url, { ...init, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });\n      } catch (err) {\n        lastError = err instanceof Error ? err : new Error(String(err));",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
@@ -107,9 +107,9 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 71,
+   "score": 77,
    "reason": "",
-   "assessed_weight": "0.7",
+   "assessed_weight": "0.9",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 14 day(s) before 2026-11-30",
+     "detail": "last commit 1 day(s) before 2026-12-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +142,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "a release exists but fewer than two fall inside `03` \u00a75's 12-month window, so no median gap can be taken \u2014 and \u00a75's remaining bands are all defined on that median. A limit of the methodology, not of this repository.",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,12 +190,14 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 43,
+   "score": 53,
    "reason": "",
-   "assessed_weight": "1",
+   "assessed_weight": "0.8",
    "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "project"
+   ],
    "evidence": [
     {
      "label": "license",
@@ -223,7 +225,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "specific scope or access documentation is present, but `03` \u00a77's 100 and 60 bands both compare it against scopes INFERRED from static analysis, which is not built yet. Scoring 100 on an empty inference would be a vacuous truth \u2014 'all \u2205 inferred scopes are documented'.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -261,24 +263,24 @@
   }
  },
  "install_resolution": {
-  "status": "ok",
-  "reason": "",
-  "fault": null,
+  "status": "unavailable",
+  "reason": "deps.dev holds no resolved graph for this version",
+  "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-11-30T02:50:49+00:00",
+  "fetched_at": "2026-12-01T02:20:18+00:00",
   "system": "npm",
   "package": "propstack-mcp-server",
-  "version": "1.1.0",
-  "nodes": 96,
-  "direct": 3,
+  "version": "1.3.0",
+  "nodes": 0,
+  "direct": 0,
   "skipped_nodes": 0,
   "unresolved": 0,
   "findings": [],
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "dda7513ecceff2f95b5966a4dd3ad4ce7c4b4a67be0a88679e7e4e23c495862b",
- "checked_at": "2026-11-30T02:06:58+00:00",
+ "registry_entry_hash": "0b533dd6883d7733559cebf3d2b2fbec3241d52421e689c2fc1c7ceccf2bfb6b",
+ "checked_at": "2026-12-01T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }
