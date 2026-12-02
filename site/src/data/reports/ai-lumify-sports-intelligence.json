@@ -2,7 +2,7 @@
  "name": "ai.lumify/sports-intelligence",
  "version": "1.0.1",
  "slug": "ai-lumify-sports-intelligence",
- "scanned_at": "2026-12-01T02:43:07+00:00",
+ "scanned_at": "2026-12-02T02:34:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -129,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 32 day(s) before 2026-12-01",
+     "detail": "last commit 33 day(s) before 2026-12-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 49.9 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 50.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -191,13 +191,25 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 44,
+   "score": 32,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": [
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
+     "detail": "transitive, CVSS 9.2, fixed in 7.1.0",
+     "path": "clients/n8n-nodes-lumify/package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
+     "finding": "cross-spawn:GHSA-ghv9-86vm-4v8m",
+     "severity": "critical",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
     {
      "label": "proxy-addr 2.0.7 \u2014 GHSA-jqcg-44mw-7w3h",
      "detail": "transitive, CVSS 9.1, fixed in 2.0.8",
@@ -511,6 +523,30 @@
      "deducts": true
     },
     {
+     "label": "minimatch 10.2.5 \u2014 GHSA-c859-jr93-m5j4",
+     "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
+     "path": "clients/n8n-nodes-lumify/package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4",
+     "finding": "minimatch:GHSA-c859-jr93-m5j4",
+     "severity": "medium",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 9.0.9 \u2014 GHSA-c859-jr93-m5j4",
+     "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
+     "path": "clients/n8n-nodes-lumify/package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4",
+     "finding": "minimatch:GHSA-c859-jr93-m5j4",
+     "severity": "medium",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
      "label": "brace-expansion 1.1.16 \u2014 GHSA-q2hr-2g5m-vwhr",
      "detail": "transitive, CVSS 5.3, fixed in 1.1.21",
      "path": "clients/n8n-nodes-lumify/package-lock.json",
@@ -622,6 +658,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "793e7eb2978d528b6481138a603895af5341d6f99a5b1653f681c43551bfdbd4",
- "checked_at": "2026-12-01T02:04:22+00:00",
+ "checked_at": "2026-12-02T02:00:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

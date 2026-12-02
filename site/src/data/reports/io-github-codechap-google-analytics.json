@@ -2,7 +2,7 @@
  "name": "io.github.codeChap/google-analytics",
  "version": "0.1.0",
  "slug": "io-github-codechap-google-analytics",
- "scanned_at": "2026-12-01T02:57:40+00:00",
+ "scanned_at": "2026-12-02T02:46:58+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 97 day(s) before 2026-12-01",
+     "detail": "last commit 98 day(s) before 2026-12-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -611,6 +611,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "0e83dee00483c658bf56d276ed5ca3c4bd80c15c606d7740866460e2e4832a54",
- "checked_at": "2026-12-01T02:04:22+00:00",
+ "checked_at": "2026-12-02T02:00:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

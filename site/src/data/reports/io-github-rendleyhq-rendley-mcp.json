@@ -2,7 +2,7 @@
  "name": "io.github.rendleyhq/rendley-mcp",
  "version": "1.0.1",
  "slug": "io-github-rendleyhq-rendley-mcp",
- "scanned_at": "2026-12-01T03:07:05+00:00",
+ "scanned_at": "2026-12-02T02:54:51+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -176,7 +176,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 134 day(s) before 2026-12-01",
+     "detail": "last commit 135 day(s) before 2026-12-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -242,9 +242,21 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 31,
+   "evidence_omitted": 32,
    "unmeasured_faults": [],
    "evidence": [
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
+     "detail": "transitive, CVSS 9.2, fixed in 7.1.0",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
+     "finding": "cross-spawn:GHSA-ghv9-86vm-4v8m",
+     "severity": "critical",
+     "first_seen": null,
+     "deducts": true
+    },
     {
      "label": "proxy-addr 2.0.7 \u2014 GHSA-jqcg-44mw-7w3h",
      "detail": "transitive, CVSS 9.1, fixed in 2.0.8",
@@ -832,18 +844,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "hono 4.12.30 \u2014 GHSA-f23p-vx2j-j53r",
-     "detail": "direct, CVSS 4.8, fixed in 4.12.34",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-f23p-vx2j-j53r",
-     "finding": "hono:GHSA-f23p-vx2j-j53r",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -921,6 +921,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "db2dab792a5e782f892491b575c78d9c18706938c8ea3009d89bf0217603ccfc",
- "checked_at": "2026-12-01T02:04:22+00:00",
+ "checked_at": "2026-12-02T02:00:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

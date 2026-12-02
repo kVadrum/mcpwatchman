@@ -2,7 +2,7 @@
  "name": "io.github.easytocloud/mac-letterhead",
  "version": "0.25.0",
  "slug": "io-github-easytocloud-mac-letterhead",
- "scanned_at": "2026-12-01T02:58:56+00:00",
+ "scanned_at": "2026-12-02T02:48:01+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -103,7 +103,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 13 day(s) before 2026-12-01",
+     "detail": "last commit 14 day(s) before 2026-12-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -127,7 +127,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 34 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 35 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 67,
+   "score": 38,
    "reason": "the dependencies in 1 requirements file (tools/requirements.txt) were not measured \u2014 it does not pin every requirement to one exact version, or could not be read whole; 1 dependency file (dxt/uv.lock) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 2 lockfiles that were",
    "assessed_weight": "0.5",
    "fault": null,
@@ -185,6 +185,18 @@
      "finding": "",
      "severity": "",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
+     "detail": "transitive, CVSS 9.2, fixed in 7.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
+     "finding": "cross-spawn:GHSA-ghv9-86vm-4v8m",
+     "severity": "critical",
+     "first_seen": "2026-12-02",
      "deducts": true
     },
     {
@@ -260,6 +272,210 @@
      "deducts": true
     },
     {
+     "label": "tar 7.5.22 \u2014 GHSA-3wwj-8j6r-q339",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-3wwj-8j6r-q339",
+     "finding": "tar:GHSA-3wwj-8j6r-q339",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-4pf9-5fpx-xmr6",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-4pf9-5fpx-xmr6",
+     "finding": "tar:GHSA-4pf9-5fpx-xmr6",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-6wwr-g865-f46r",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6wwr-g865-f46r",
+     "finding": "tar:GHSA-6wwr-g865-f46r",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-ffhw-4r4q-5cwv",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ffhw-4r4q-5cwv",
+     "finding": "tar:GHSA-ffhw-4r4q-5cwv",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-gvrf-jx37-rjv5",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-gvrf-jx37-rjv5",
+     "finding": "tar:GHSA-gvrf-jx37-rjv5",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-hqgx-p3r3-2cfg",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-hqgx-p3r3-2cfg",
+     "finding": "tar:GHSA-hqgx-p3r3-2cfg",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-jmj2-9c5q-vw73",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-jmj2-9c5q-vw73",
+     "finding": "tar:GHSA-jmj2-9c5q-vw73",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-mhqm-9wj8-w7r4",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-mhqm-9wj8-w7r4",
+     "finding": "tar:GHSA-mhqm-9wj8-w7r4",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-mpg7-vg3p-wc3m",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-mpg7-vg3p-wc3m",
+     "finding": "tar:GHSA-mpg7-vg3p-wc3m",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-qv2w-fc3h-pm27",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-qv2w-fc3h-pm27",
+     "finding": "tar:GHSA-qv2w-fc3h-pm27",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-rgjp-p5j7-w36x",
+     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rgjp-p5j7-w36x",
+     "finding": "tar:GHSA-rgjp-p5j7-w36x",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-25mm-r35j-6hgm",
+     "detail": "transitive, CVSS 7.1, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25mm-r35j-6hgm",
+     "finding": "tar:GHSA-25mm-r35j-6hgm",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-72fp-85cc-g945",
+     "detail": "transitive, CVSS 7.1, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-72fp-85cc-g945",
+     "finding": "tar:GHSA-72fp-85cc-g945",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-7c32-79xj-j3jp",
+     "detail": "transitive, CVSS 7.1, fixed in 8.0.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-7c32-79xj-j3jp",
+     "finding": "tar:GHSA-7c32-79xj-j3jp",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-98v3-7xjr-fg83",
+     "detail": "transitive, CVSS 7.1, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-98v3-7xjr-fg83",
+     "finding": "tar:GHSA-98v3-7xjr-fg83",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-ph3c-p786-j4rp",
+     "detail": "transitive, CVSS 7.1, fixed in 7.5.24",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ph3c-p786-j4rp",
+     "finding": "tar:GHSA-ph3c-p786-j4rp",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-wpwg-r92p-fjjh",
+     "detail": "transitive, CVSS 7.1, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-wpwg-r92p-fjjh",
+     "finding": "tar:GHSA-wpwg-r92p-fjjh",
+     "severity": "high",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
      "label": "ip-address 10.5.0 \u2014 GHSA-2vr4-cq9g-pvrc",
      "detail": "transitive, CVSS 6.9, fixed in 10.5.1",
      "path": "package-lock.json",
@@ -281,6 +497,18 @@
      "finding": "minimatch:GHSA-g3hv-75wg-m249",
      "severity": "medium",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "tar 7.5.22 \u2014 GHSA-p96f-8xj2-g85p",
+     "detail": "transitive, CVSS 6.9, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-p96f-8xj2-g85p",
+     "finding": "tar:GHSA-p96f-8xj2-g85p",
+     "severity": "medium",
+     "first_seen": "2026-12-02",
      "deducts": true
     },
     {
@@ -404,6 +632,18 @@
      "deducts": true
     },
     {
+     "label": "minimatch 10.2.5 \u2014 GHSA-c859-jr93-m5j4",
+     "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4",
+     "finding": "minimatch:GHSA-c859-jr93-m5j4",
+     "severity": "medium",
+     "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
      "label": "brace-expansion 5.0.9 \u2014 GHSA-q2hr-2g5m-vwhr",
      "detail": "transitive, CVSS 5.3, fixed in 5.0.12",
      "path": "package-lock.json",
@@ -519,7 +759,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-01T02:59:06+00:00",
+  "fetched_at": "2026-12-02T02:48:08+00:00",
   "system": "PyPI",
   "package": "Mac-letterhead",
   "version": "0.25.0",
@@ -532,6 +772,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "4e5447d45e8da7d93bdeb0505267d8ff049667395a1ac742c08c8b4e54f7e8cc",
- "checked_at": "2026-12-01T02:04:22+00:00",
+ "checked_at": "2026-12-02T02:00:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

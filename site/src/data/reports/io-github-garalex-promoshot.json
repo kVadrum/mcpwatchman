@@ -1,8 +1,8 @@
 {
  "name": "io.github.GarAlex/promoshot",
- "version": "0.8.4",
+ "version": "0.9.0",
  "slug": "io-github-garalex-promoshot",
- "scanned_at": "2026-12-01T02:19:06+00:00",
+ "scanned_at": "2026-12-02T02:15:31+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "393406551e04b1d15c5d8113f6982c0d2c0a16c6",
+ "repository_commit": "9e8ede8458bef7ceecb70f38e3aafc54fcfbdee7",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 16,
@@ -393,7 +393,7 @@
      "label": "mcp-python-path-join-unvalidated (medium/low)",
      "detail": "A filesystem path is assembled from a value that is not a literal and opened without confinement. os.path.join discards the base entirely when the second component is absolute, and neither join nor `/` resolves `..`.",
      "path": "demos/score.py",
-     "line": 141,
+     "line": 145,
      "excerpt": "\ndef score(demo, project):\n    rubric = json.load(open(os.path.join(demo, 'rubric.json')))\n    meta = json.load(open(os.path.join(project, 'metadata.json')))\n    if rubric.get('kind') == 'creative':",
      "url": "",
      "finding": "mcp-python-path-join-unvalidated",
@@ -405,7 +405,7 @@
      "label": "mcp-python-path-join-unvalidated (medium/low)",
      "detail": "A filesystem path is assembled from a value that is not a literal and opened without confinement. os.path.join discards the base entirely when the second component is absolute, and neither join nor `/` resolves `..`.",
      "path": "demos/score.py",
-     "line": 142,
+     "line": 146,
      "excerpt": "def score(demo, project):\n    rubric = json.load(open(os.path.join(demo, 'rubric.json')))\n    meta = json.load(open(os.path.join(project, 'metadata.json')))\n    if rubric.get('kind') == 'creative':\n        return score_creative(rubric, meta, project)",
      "url": "",
      "finding": "mcp-python-path-join-unvalidated",
@@ -525,7 +525,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-01",
+     "detail": "last commit 1 day(s) before 2026-12-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -537,7 +537,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 88.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 89.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -549,7 +549,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1041,7 +1041,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "2d99b761fd8f669435a0be0f489104d66b5d64d5c11b4cbb01f356fec185d20d",
- "checked_at": "2026-12-01T02:04:22+00:00",
+ "registry_entry_hash": "8491559d31041794230973d1b5879252e990d2120d6ebc7408ebd777c32a7d19",
+ "checked_at": "2026-12-02T02:00:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

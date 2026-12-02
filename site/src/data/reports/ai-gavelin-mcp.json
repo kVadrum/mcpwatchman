@@ -2,7 +2,7 @@
  "name": "ai.gavelin/mcp",
  "version": "1.0.0",
  "slug": "ai-gavelin-mcp",
- "scanned_at": "2026-12-01T02:40:24+00:00",
+ "scanned_at": "2026-12-02T02:32:36+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 65 day(s) before 2026-12-01",
+     "detail": "last commit 66 day(s) before 2026-12-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 49.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 50.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -167,13 +167,25 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 10,
+   "score": 0,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 17,
+   "evidence_omitted": 18,
    "unmeasured_faults": [],
    "evidence": [
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
+     "detail": "transitive, CVSS 9.2, fixed in 7.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
+     "finding": "cross-spawn:GHSA-ghv9-86vm-4v8m",
+     "severity": "critical",
+     "first_seen": null,
+     "deducts": true
+    },
     {
      "label": "proxy-addr 2.0.7 \u2014 GHSA-jqcg-44mw-7w3h",
      "detail": "transitive, CVSS 9.1, fixed in 2.0.8",
@@ -761,18 +773,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "hono 4.12.12 \u2014 GHSA-xrhx-7g5j-rcj5",
-     "detail": "transitive, CVSS 5.3, fixed in 4.12.21",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-xrhx-7g5j-rcj5",
-     "finding": "hono:GHSA-xrhx-7g5j-rcj5",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -850,6 +850,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c7e7aa3460c81c27996a9fcd79c0a229706a0b2c9a847b20064020b18ccc2dc1",
- "checked_at": "2026-12-01T02:04:22+00:00",
+ "checked_at": "2026-12-02T02:00:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }
