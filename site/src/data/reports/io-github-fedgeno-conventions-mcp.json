@@ -2,7 +2,7 @@
  "name": "io.github.FedgeNo/conventions-mcp",
  "version": "3.1.1",
  "slug": "io-github-fedgeno-conventions-mcp",
- "scanned_at": "2026-12-02T02:43:31+00:00",
+ "scanned_at": "2026-12-03T02:55:06+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 25 day(s) before 2026-12-02",
+     "detail": "last commit 26 day(s) before 2026-12-03",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -266,7 +266,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-02T02:43:33+00:00",
+  "fetched_at": "2026-12-03T02:55:10+00:00",
   "system": "npm",
   "package": "conventions-mcp",
   "version": "3.1.1",
@@ -506,6 +506,18 @@
    {
     "package": "tar",
     "version": "7.5.22",
+    "osv_id": "GHSA-9hmx-4f52-v64x",
+    "cve_id": "CVE-2026-140231",
+    "severity": "high",
+    "cvss": "7.1",
+    "relation": "indirect",
+    "fixed_version": "8.0.0",
+    "url": "https://osv.dev/vulnerability/GHSA-9hmx-4f52-v64x",
+    "deducts": false
+   },
+   {
+    "package": "tar",
+    "version": "7.5.22",
     "osv_id": "GHSA-ph3c-p786-j4rp",
     "cve_id": "CVE-2026-140242",
     "severity": "high",
@@ -525,6 +537,18 @@
     "relation": "indirect",
     "fixed_version": "8.0.0",
     "url": "https://osv.dev/vulnerability/GHSA-wpwg-r92p-fjjh",
+    "deducts": false
+   },
+   {
+    "package": "tar",
+    "version": "7.5.22",
+    "osv_id": "GHSA-xm6h-2993-3ch9",
+    "cve_id": "CVE-2026-140230",
+    "severity": "high",
+    "cvss": "7.1",
+    "relation": "indirect",
+    "fixed_version": "8.0.0",
+    "url": "https://osv.dev/vulnerability/GHSA-xm6h-2993-3ch9",
     "deducts": false
    },
    {
@@ -552,10 +576,10 @@
     "deducts": false
    }
   ],
-  "findings_total": 23,
+  "findings_total": 25,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b2c36a36b50b07a5735e57b3717b47024daf7548dc0b084ccb5b47880d3d270f",
- "checked_at": "2026-12-02T02:00:23+00:00",
+ "checked_at": "2026-12-03T02:08:06+00:00",
  "findings_tracked_since": "2026-10-10"
 }

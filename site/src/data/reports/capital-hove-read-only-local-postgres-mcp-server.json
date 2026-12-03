@@ -2,7 +2,7 @@
  "name": "capital.hove/read-only-local-postgres-mcp-server",
  "version": "0.1.0",
  "slug": "capital-hove-read-only-local-postgres-mcp-server",
- "scanned_at": "2026-12-02T02:38:26+00:00",
+ "scanned_at": "2026-12-03T02:49:18+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "81768c5a94e40a5d48bc171f0c0c2e949576ac9b",
+ "repository_commit": "187b03157f31b411b8b2ac754e56f9c84a9b382b",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 4,
@@ -94,7 +94,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 73,
+   "score": 82,
    "reason": "",
    "assessed_weight": "0.65",
    "fault": null,
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 86 day(s) before 2026-12-02",
+     "detail": "last commit 1 day(s) before 2026-12-03",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -130,7 +130,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 65 days (by releases), last release 89 day(s) ago",
+     "detail": "median release gap 65 days (by releases), last release 90 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -256,7 +256,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-02T02:38:31+00:00",
+  "fetched_at": "2026-12-03T02:49:23+00:00",
   "system": "npm",
   "package": "@hovecapital/read-only-postgres-mcp-server",
   "version": "0.1.0",
@@ -282,6 +282,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "fddae636bf21b39b3c6b1d8b8383d9e460e036c85be07652e8ed6e9d092d1685",
- "checked_at": "2026-12-02T02:00:23+00:00",
+ "checked_at": "2026-12-03T02:08:06+00:00",
  "findings_tracked_since": "2026-10-10"
 }

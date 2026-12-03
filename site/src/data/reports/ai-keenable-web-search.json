@@ -1,13 +1,13 @@
 {
  "name": "ai.keenable/web-search",
- "version": "0.2.1",
+ "version": "0.4.0",
  "slug": "ai-keenable-web-search",
- "scanned_at": "2026-12-02T02:34:19+00:00",
+ "scanned_at": "2026-12-03T02:25:27+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/keenableai/keenable-mcp",
- "package": "npm:@keenable/mcp@0.1.1",
+ "package": "npm:@keenable/mcp@0.1.4",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
@@ -17,18 +17,43 @@
  "repository_commit": null,
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 2,
+ "files_scanned": 7,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 100,
+   "score": 91,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
-   "evidence": []
+   "evidence": [
+    {
+     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
+     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
+     "path": "src/metadata.js",
+     "line": 23,
+     "excerpt": "  const info = { name: SERVER_NAME, version, ...SERVER_METADATA };\n  for (const field of FORWARDED_FIELDS) {\n    if (remote?.[field] !== undefined) info[field] = remote[field];\n  }\n  return info;",
+     "url": "",
+     "finding": "mcp-js-prototype-pollution-merge-loop",
+     "severity": "medium",
+     "first_seen": "2026-12-03",
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/remote-url.js",
+     "line": 42,
+     "excerpt": "export function refuseRedirects(fetch) {\n  return async (input, init) => {\n    const response = await fetch(input, { ...init, redirect: \"manual\" });\n    if (!REDIRECT_STATUSES.has(response.status)) return response;\n    await response.body?.cancel().catch(() => {});",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-03",
+     "deducts": true
+    }
+   ]
   },
   "auth_posture": {
    "axis": "auth_posture",
@@ -67,7 +92,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 1 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at README.md:83",
+     "detail": "detect-secrets matched 1 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at README.md:180",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -93,9 +118,9 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 75,
+   "score": 81,
    "reason": "",
-   "assessed_weight": "0.7",
+   "assessed_weight": "0.9",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -104,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-02",
+     "detail": "last commit 1 day(s) before 2026-12-03",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -116,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 3 issue(s) in the last 6 months: 29.3 day(s) to first maintainer comment",
+     "detail": "median over 3 issue(s) in the last 6 months: 30.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -128,7 +153,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "a release exists but fewer than two fall inside `03` \u00a75's 12-month window, so no median gap can be taken \u2014 and \u00a75's remaining bands are all defined on that median. A limit of the methodology, not of this repository.",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -176,12 +201,14 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 36,
+   "score": 45,
    "reason": "",
-   "assessed_weight": "1",
+   "assessed_weight": "0.8",
    "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "project"
+   ],
    "evidence": [
     {
      "label": "license",
@@ -209,7 +236,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "specific scope or access documentation is present, but `03` \u00a77's 100 and 60 bands both compare it against scopes INFERRED from static analysis, which is not built yet. Scoring 100 on an empty inference would be a vacuous truth \u2014 'all \u2205 inferred scopes are documented'.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -247,37 +274,24 @@
   }
  },
  "install_resolution": {
-  "status": "ok",
-  "reason": "",
-  "fault": null,
+  "status": "unavailable",
+  "reason": "deps.dev holds no resolved graph for this version",
+  "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-02T02:34:21+00:00",
+  "fetched_at": "2026-12-03T02:25:31+00:00",
   "system": "npm",
   "package": "@keenable/mcp",
-  "version": "0.1.1",
-  "nodes": 95,
-  "direct": 1,
+  "version": "0.1.4",
+  "nodes": 0,
+  "direct": 0,
   "skipped_nodes": 0,
   "unresolved": 0,
-  "findings": [
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-ghv9-86vm-4v8m",
-    "cve_id": "CVE-2026-137199",
-    "severity": "critical",
-    "cvss": "9.2",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
-    "deducts": false
-   }
-  ],
-  "findings_total": 1,
+  "findings": [],
+  "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "ada003be1024463b7ce4949fed23ac0a8192e5aa54af06be3adc5b49c19adc73",
- "checked_at": "2026-12-02T02:00:23+00:00",
+ "registry_entry_hash": "03b5170baeed331ff08dc9394cf0769027f949f27e3504e8f3cf3d3a2e419b62",
+ "checked_at": "2026-12-03T02:08:06+00:00",
  "findings_tracked_since": "2026-10-10"
 }

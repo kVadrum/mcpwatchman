@@ -2,7 +2,7 @@
  "name": "app.desktopcommander/remote-desktop-commander",
  "version": "1.1.41",
  "slug": "app-desktopcommander-remote-desktop-commander",
- "scanned_at": "2026-12-02T02:18:43+00:00",
+ "scanned_at": "2026-12-03T02:27:57+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-02",
+     "detail": "last commit 2 day(s) before 2026-12-03",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 31.3 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 32.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 46 days (by releases), last release 41 day(s) ago",
+     "detail": "median release gap 46 days (by releases), last release 42 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "b7fa25c2b794b5120376855b019c626f651c0ed0ca5c9d298857c328d1c8ba1b",
- "checked_at": "2026-12-02T02:00:23+00:00",
+ "checked_at": "2026-12-03T02:08:06+00:00",
  "findings_tracked_since": "2026-10-10"
 }
