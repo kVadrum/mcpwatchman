@@ -2,7 +2,7 @@
  "name": "io.github.alex-on-ai/webreaper",
  "version": "11.3.2",
  "slug": "io-github-alex-on-ai-webreaper",
- "scanned_at": "2026-12-03T02:57:41+00:00",
+ "scanned_at": "2026-12-04T02:50:39+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -141,7 +141,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 60 day(s) before 2026-12-03",
+     "detail": "last commit 61 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -153,7 +153,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 65.2 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 66.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 158 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 159 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -207,7 +207,7 @@
    "reason": "1 dependency file (WebReaper/WebReaper.csproj) was not read as this server's \u2014 it is of a kind this check does not count as a lockfile, or outside the files it listed, so whether it belongs to the server was not established \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 13,
+   "evidence_omitted": 14,
    "unmeasured_faults": [
     "project"
    ],
@@ -388,6 +388,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-68fv-2mgg-jv7q",
      "finding": "source-map-js:GHSA-68fv-2mgg-jv7q",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
+     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
+     "path": "website/pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -799,18 +811,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "next 16.2.6 \u2014 GHSA-68g3-v927-f742",
-     "detail": "direct, CVSS 6.0, fixed in 16.2.11",
-     "path": "website/pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-68g3-v927-f742",
-     "finding": "next:GHSA-68g3-v927-f742",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -888,6 +888,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "2711bcc7999516b5dd245cdc817a1d086edd93f7279ecd0198ccdf821f43addb",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

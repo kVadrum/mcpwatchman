@@ -1,13 +1,13 @@
 {
  "name": "ai.autonomad/travel",
- "version": "1.6.7",
+ "version": "1.6.8",
  "slug": "ai-autonomad-travel",
- "scanned_at": "2026-12-03T02:33:18+00:00",
+ "scanned_at": "2026-12-04T02:18:59+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/autonomad-ai/autonomad",
- "package": "npm:autonomad-travel@1.6.7",
+ "package": "npm:autonomad-travel@1.6.8",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
@@ -23,7 +23,7 @@
   "code_safety": {
    "axis": "code_safety",
    "score": null,
-   "reason": "the published package carries its code only as build output (6 files under dist/ or build/), which this scanner does not read as the server's own source \u2014 a bundle can inline its dependencies' code; the declared repository could not be read to score instead",
+   "reason": "the published package carries its code only as build output (10 files under dist/ or build/), which this scanner does not read as the server's own source \u2014 a bundle can inline its dependencies' code; the declared repository could not be read to score instead",
    "assessed_weight": "0",
    "fault": "project",
    "evidence_omitted": 0,
@@ -253,10 +253,10 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-03T02:33:19+00:00",
+  "fetched_at": "2026-12-04T02:19:00+00:00",
   "system": "npm",
   "package": "autonomad-travel",
-  "version": "1.6.7",
+  "version": "1.6.8",
   "nodes": 0,
   "direct": 0,
   "skipped_nodes": 0,
@@ -265,7 +265,7 @@
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "bc7d9e17dd67bf68aec6d83785e2b6d209637cd2d4fa4e4e735dac20026f2c46",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "registry_entry_hash": "1e85baa6fdd2357288b1351164db8f09c729dc92dd91195a4df0cc92954ae0ce",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.huandu/feishu-markdown-mcp",
  "version": "0.1.3",
  "slug": "io-github-huandu-feishu-markdown-mcp",
- "scanned_at": "2026-12-03T03:02:00+00:00",
+ "scanned_at": "2026-12-04T02:54:28+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -104,7 +104,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 331 day(s) before 2026-12-03",
+     "detail": "last commit 332 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -116,7 +116,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (0 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 293.0 day(s) to first maintainer comment",
+     "detail": "lifetime median (0 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 294.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -128,7 +128,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by tags), last release 331 day(s) ago",
+     "detail": "median release gap 0 days (by tags), last release 332 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -252,7 +252,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-03T03:02:02+00:00",
+  "fetched_at": "2026-12-04T02:54:30+00:00",
   "system": "npm",
   "package": "feishu-markdown-mcp",
   "version": "0.1.3",
@@ -274,6 +274,18 @@
     "deducts": false
    },
    {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-m6qr-m48x-3xhh",
+    "cve_id": "CVE-2026-137198",
+    "severity": "high",
+    "cvss": "8.3",
+    "relation": "indirect",
+    "fixed_version": "7.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+    "deducts": false
+   },
+   {
     "package": "zod",
     "version": "3.25.76",
     "osv_id": "GHSA-mrhx-c7xc-m3w5",
@@ -283,6 +295,30 @@
     "relation": "direct",
     "fixed_version": "4.6.6",
     "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
+    "deducts": false
+   },
+   {
+    "package": "dompurify",
+    "version": "3.4.17",
+    "osv_id": "GHSA-hrxw-jjj6-2g2j",
+    "cve_id": "CVE-2026-144292",
+    "severity": "high",
+    "cvss": "7.6",
+    "relation": "indirect",
+    "fixed_version": "3.5.0",
+    "url": "https://osv.dev/vulnerability/GHSA-hrxw-jjj6-2g2j",
+    "deducts": false
+   },
+   {
+    "package": "dompurify",
+    "version": "3.4.17",
+    "osv_id": "GHSA-qm7q-q8h9-jg8q",
+    "cve_id": "CVE-2026-140391",
+    "severity": "medium",
+    "cvss": "6.1",
+    "relation": "indirect",
+    "fixed_version": "3.4.18",
+    "url": "https://osv.dev/vulnerability/GHSA-qm7q-q8h9-jg8q",
     "deducts": false
    },
    {
@@ -298,10 +334,10 @@
     "deducts": false
    }
   ],
-  "findings_total": 3,
+  "findings_total": 6,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "406d8c3f864417af6a352c123794998e33c4e65b53ddde6a39ea42bd374d3023",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

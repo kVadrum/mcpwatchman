@@ -2,7 +2,7 @@
  "name": "com.siftivo/siftivo",
  "version": "0.3.0",
  "slug": "com-siftivo-siftivo",
- "scanned_at": "2026-12-03T02:26:16+00:00",
+ "scanned_at": "2026-12-04T02:19:47+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 8 day(s) before 2026-12-03",
+     "detail": "last commit 9 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "03c2482aaa893dc0f049b1efd48677128a0479d355124d2e5f2c01f5e3324d3f",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

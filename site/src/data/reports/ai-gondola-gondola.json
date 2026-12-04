@@ -2,7 +2,7 @@
  "name": "ai.gondola/gondola",
  "version": "0.1.7",
  "slug": "ai-gondola-gondola",
- "scanned_at": "2026-12-03T02:31:45+00:00",
+ "scanned_at": "2026-12-04T02:28:43+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 9 day(s) before 2026-12-03",
+     "detail": "last commit 10 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 65.6 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 66.6 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 57 days (by releases), last release 78 day(s) ago",
+     "detail": "median release gap 57 days (by releases), last release 79 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -244,6 +244,18 @@
      "finding": "@modelcontextprotocol/sdk:GHSA-f897-62hf-6gxq",
      "severity": "high",
      "first_seen": "2026-10-28",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
+     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
+     "severity": "high",
+     "first_seen": "2026-12-04",
      "deducts": true
     },
     {
@@ -828,6 +840,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "0b04d22aba29478c9088552fcbd589cbc4d93a3f080f102642bd0ffb7d58ec3f",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

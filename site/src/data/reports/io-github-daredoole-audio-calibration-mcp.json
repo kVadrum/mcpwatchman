@@ -2,7 +2,7 @@
  "name": "io.github.daredoole/audio-calibration-mcp",
  "version": "0.2.0-beta.1",
  "slug": "io-github-daredoole-audio-calibration-mcp",
- "scanned_at": "2026-12-03T02:59:44+00:00",
+ "scanned_at": "2026-12-04T02:52:30+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 38 day(s) before 2026-12-03",
+     "detail": "last commit 39 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +190,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 97 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 98 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -228,7 +228,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 8,
+   "score": 7,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -317,6 +317,18 @@
      "finding": "@modelcontextprotocol/sdk:GHSA-f897-62hf-6gxq",
      "severity": "high",
      "first_seen": "2026-10-28",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
+     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
+     "severity": "high",
+     "first_seen": "2026-12-04",
      "deducts": true
     },
     {
@@ -851,6 +863,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5aaf056fdd1298ec809e7a734b4b6886908cf8eb9255f6fb67c2f238189f5b76",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

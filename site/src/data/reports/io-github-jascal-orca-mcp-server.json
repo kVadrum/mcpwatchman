@@ -2,7 +2,7 @@
  "name": "io.github.jascal/orca-mcp-server",
  "version": "0.1.30",
  "slug": "io-github-jascal-orca-mcp-server",
- "scanned_at": "2026-12-03T03:02:38+00:00",
+ "scanned_at": "2026-12-04T02:55:02+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 183 day(s) before 2026-12-03",
+     "detail": "last commit 184 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 183 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 184 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -278,7 +278,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-03T03:02:43+00:00",
+  "fetched_at": "2026-12-04T02:55:06+00:00",
   "system": "npm",
   "package": "@orcalang/orca-mcp-server",
   "version": "0.1.30",
@@ -298,12 +298,24 @@
     "fixed_version": "7.1.0",
     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
     "deducts": false
+   },
+   {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-m6qr-m48x-3xhh",
+    "cve_id": "CVE-2026-137198",
+    "severity": "high",
+    "cvss": "8.3",
+    "relation": "indirect",
+    "fixed_version": "7.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+    "deducts": false
    }
   ],
-  "findings_total": 1,
+  "findings_total": 2,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "865db481a23bf6508dd37e813507eea0b358fff10f4cc40b44d611b3ecd40db4",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

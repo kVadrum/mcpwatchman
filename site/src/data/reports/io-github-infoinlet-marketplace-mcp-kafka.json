@@ -2,7 +2,7 @@
  "name": "io.github.infoinlet-marketplace/mcp-kafka",
  "version": "0.1.1",
  "slug": "io-github-infoinlet-marketplace-mcp-kafka",
- "scanned_at": "2026-12-03T03:02:28+00:00",
+ "scanned_at": "2026-12-04T02:54:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -255,7 +255,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-03T03:02:29+00:00",
+  "fetched_at": "2026-12-04T02:54:54+00:00",
   "system": "npm",
   "package": "@infoinlet/mcp-kafka",
   "version": "0.1.1",
@@ -275,12 +275,24 @@
     "fixed_version": "7.1.0",
     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
     "deducts": false
+   },
+   {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-m6qr-m48x-3xhh",
+    "cve_id": "CVE-2026-137198",
+    "severity": "high",
+    "cvss": "8.3",
+    "relation": "indirect",
+    "fixed_version": "7.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+    "deducts": false
    }
   ],
-  "findings_total": 1,
+  "findings_total": 2,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "c06a59b049cebb028e94711e75fa056bcd5524de0c16a8fbd472f7cbefc8bc0f",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

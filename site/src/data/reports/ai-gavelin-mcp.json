@@ -2,7 +2,7 @@
  "name": "ai.gavelin/mcp",
  "version": "1.0.0",
  "slug": "ai-gavelin-mcp",
- "scanned_at": "2026-12-03T02:42:20+00:00",
+ "scanned_at": "2026-12-04T02:37:49+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 67 day(s) before 2026-12-03",
+     "detail": "last commit 68 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 51.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 52.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -171,7 +171,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 18,
+   "evidence_omitted": 19,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -242,6 +242,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-f897-62hf-6gxq",
      "finding": "@modelcontextprotocol/sdk:GHSA-f897-62hf-6gxq",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
+     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -761,18 +773,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "hono 4.12.12 \u2014 GHSA-p77w-8qqv-26rm",
-     "detail": "transitive, CVSS 5.3, fixed in 4.12.18",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-p77w-8qqv-26rm",
-     "finding": "hono:GHSA-p77w-8qqv-26rm",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -850,6 +850,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c7e7aa3460c81c27996a9fcd79c0a229706a0b2c9a847b20064020b18ccc2dc1",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }

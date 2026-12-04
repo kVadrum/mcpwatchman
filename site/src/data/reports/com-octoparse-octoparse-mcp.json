@@ -2,7 +2,7 @@
  "name": "com.octoparse/octoparse-mcp",
  "version": "1.0.0",
  "slug": "com-octoparse-octoparse-mcp",
- "scanned_at": "2026-12-03T02:52:17+00:00",
+ "scanned_at": "2026-12-04T02:46:11+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 128 day(s) before 2026-12-03",
+     "detail": "last commit 129 day(s) before 2026-12-04",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -184,7 +184,7 @@
    "reason": "1 dependency file (web/package-lock.json) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 70,
+   "evidence_omitted": 71,
    "unmeasured_faults": [
     "project"
    ],
@@ -550,6 +550,18 @@
      "deducts": true
     },
     {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
+     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "handlebars 4.7.8 \u2014 GHSA-xjpj-3mr7-gcpf",
      "detail": "transitive, CVSS 8.2, fixed in 4.7.9",
      "path": "package-lock.json",
@@ -776,18 +788,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "fast-uri 3.1.0 \u2014 GHSA-f65p-4m7j-42xc",
-     "detail": "transitive, CVSS 7.5, fixed in 3.1.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-f65p-4m7j-42xc",
-     "finding": "fast-uri:GHSA-f65p-4m7j-42xc",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -865,6 +865,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "ccb4bb0bdbb9df2869fccfcab9375ffaf727616afaf27def65a86f3f00ae7eee",
- "checked_at": "2026-12-03T02:08:06+00:00",
+ "checked_at": "2026-12-04T02:01:33+00:00",
  "findings_tracked_since": "2026-10-10"
 }
