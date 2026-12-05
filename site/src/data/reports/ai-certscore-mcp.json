@@ -2,7 +2,7 @@
  "name": "ai.certscore/mcp",
  "version": "0.2.32",
  "slug": "ai-certscore-mcp",
- "scanned_at": "2026-12-04T02:30:14+00:00",
+ "scanned_at": "2026-12-05T02:34:58+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "f4ddc56b8f0e8a04d9f18299b8b9162090ad9b4a",
+ "repository_commit": "05614af0ef1eb633acc00dfce4ebfbe61e781d8a",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4366,
+ "files_scanned": 4376,
  "files_pruned": 22,
  "axes": {
   "code_safety": {
@@ -239,7 +239,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "apps/web/lib/scans/executive-findings-projection.ts",
-     "line": 4698,
+     "line": 4680,
      "excerpt": "      const value = packet.evidence?.counts?.[key];\n      if (value !== undefined && (typeof value === \"number\" || value === null)) {\n        timing[key] = value;\n      }\n    }",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -479,8 +479,8 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "apps/web/server/scans/privacy-notice-report-evidence.ts",
-     "line": 53,
-     "excerpt": "  for (const key of Object.keys(results) as Array<keyof typeof results>) {\n    const answers = results[key];\n    results[key] = answers.map(answer => {\n      const passages = answer.passages.filter(passage => passage.text.length <= 4000).slice(0, 8);\n      if (passages.length === answer.passages.length) return answer;",
+     "line": 55,
+     "excerpt": "    const answers = results[key];\n    if (!answers) continue;\n    results[key] = answers.map(answer => {\n      const passages = answer.passages.filter(passage => passage.text.length <= 4000).slice(0, 8);\n      if (passages.length === answer.passages.length) return answer;",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
      "severity": "medium",
@@ -709,7 +709,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-04",
+     "detail": "last commit 0 day(s) before 2026-12-05",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -733,7 +733,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 31 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 32 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -859,7 +859,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-04T02:31:36+00:00",
+  "fetched_at": "2026-12-05T02:36:32+00:00",
   "system": "npm",
   "package": "@certscore/mcp",
   "version": "0.2.32",
@@ -909,6 +909,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "7f598f1ff0a480d809170a57322a0513bde7724482b03479a91401cd2988ea05",
- "checked_at": "2026-12-04T02:01:33+00:00",
+ "checked_at": "2026-12-05T02:05:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.JaviMaligno/vitamind",
  "version": "1.0.0",
  "slug": "io-github-javimaligno-vitamind",
- "scanned_at": "2026-12-04T02:48:58+00:00",
+ "scanned_at": "2026-12-05T02:56:31+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "148b1f41523b67583ff26bf81f8709301c611a5a",
+ "repository_commit": "8e6a77920f192563c2aa6d8b92e55810c452e71b",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 406,
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 12 day(s) before 2026-12-04",
+     "detail": "last commit 1 day(s) before 2026-12-05",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -997,6 +997,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "218d16893de2bbc76073102d52c6551a09423e517e35582e8451068bb311ace5",
- "checked_at": "2026-12-04T02:01:33+00:00",
+ "checked_at": "2026-12-05T02:05:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

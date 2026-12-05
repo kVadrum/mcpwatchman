@@ -1,8 +1,8 @@
 {
  "name": "ai.markettrace/agent-feed",
- "version": "1.14.1",
+ "version": "1.15.0",
  "slug": "ai-markettrace-agent-feed",
- "scanned_at": "2026-12-04T02:21:04+00:00",
+ "scanned_at": "2026-12-05T02:23:02+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -13,8 +13,8 @@
  "source_reason": "",
  "transport": "streamable-http",
  "transport_mismatch": false,
- "ref_matched_version": false,
- "repository_commit": "8d785eb1c1a3a7e8693c9621f548b0eba94fccba",
+ "ref_matched_version": true,
+ "repository_commit": "b142624ec6e1a5af923e3c1f5f56c742fc3f5bdb",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 1,
@@ -119,7 +119,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 56,
+   "score": 64,
    "reason": "",
    "assessed_weight": "0.7",
    "fault": null,
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 49 day(s) before 2026-12-04",
+     "detail": "last commit 1 day(s) before 2026-12-05",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +142,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 51.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 52.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -275,7 +275,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "9d7dea4f0c7ef3a5aa824828d85a2c93eb9e82455bd1edda1c4a1db300cd2a58",
- "checked_at": "2026-12-04T02:01:33+00:00",
+ "registry_entry_hash": "8531a428f97f540b0aac90855f70e43417005782c375938ce71cd60629a05aba",
+ "checked_at": "2026-12-05T02:05:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }
