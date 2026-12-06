@@ -2,7 +2,7 @@
  "name": "io.github.daredoole/audio-calibration-mcp",
  "version": "0.2.0-beta.1",
  "slug": "io-github-daredoole-audio-calibration-mcp",
- "scanned_at": "2026-12-05T03:01:01+00:00",
+ "scanned_at": "2026-12-06T02:51:09+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 40 day(s) before 2026-12-05",
+     "detail": "last commit 41 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +190,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 99 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 100 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -228,7 +228,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 7,
+   "score": 6,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -329,6 +329,18 @@
      "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
      "severity": "high",
      "first_seen": "2026-12-04",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -461,6 +473,18 @@
      "finding": "glob:GHSA-3g3m-2fjr-6pw4",
      "severity": "medium",
      "first_seen": "2026-10-31",
+     "deducts": true
+    },
+    {
+     "label": "glob 13.0.6 \u2014 GHSA-c6wh-w8c3-cv3g",
+     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
+     "severity": "medium",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -863,6 +887,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5aaf056fdd1298ec809e7a734b4b6886908cf8eb9255f6fb67c2f238189f5b76",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

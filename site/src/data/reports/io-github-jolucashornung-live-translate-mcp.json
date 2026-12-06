@@ -2,7 +2,7 @@
  "name": "io.github.jolucashornung/live-translate-mcp",
  "version": "0.1.5",
  "slug": "io-github-jolucashornung-live-translate-mcp",
- "scanned_at": "2026-12-05T03:03:58+00:00",
+ "scanned_at": "2026-12-06T02:54:02+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -142,7 +142,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 171 day(s) before 2026-12-05",
+     "detail": "last commit 172 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 178.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 179.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -290,7 +290,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-05T03:04:03+00:00",
+  "fetched_at": "2026-12-06T02:54:06+00:00",
   "system": "npm",
   "package": "live-translate-mcp",
   "version": "0.1.5",
@@ -345,6 +345,18 @@
     "relation": "indirect",
     "fixed_version": "7.1.0",
     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
+    "deducts": false
+   },
+   {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-w3gc-668g-rf8f",
+    "cve_id": "CVE-2026-137197",
+    "severity": "high",
+    "cvss": "8.1",
+    "relation": "indirect",
+    "fixed_version": "7.1.1",
+    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
     "deducts": false
    },
    {
@@ -518,6 +530,18 @@
    {
     "package": "tar",
     "version": "7.5.22",
+    "osv_id": "GHSA-9239-v992-p74f",
+    "cve_id": "CVE-2026-140229",
+    "severity": "high",
+    "cvss": "7.1",
+    "relation": "indirect",
+    "fixed_version": "8.0.0",
+    "url": "https://osv.dev/vulnerability/GHSA-9239-v992-p74f",
+    "deducts": false
+   },
+   {
+    "package": "tar",
+    "version": "7.5.22",
     "osv_id": "GHSA-98v3-7xjr-fg83",
     "cve_id": "CVE-2026-140251",
     "severity": "high",
@@ -600,10 +624,10 @@
     "deducts": false
    }
   ],
-  "findings_total": 25,
+  "findings_total": 27,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "9c245a121b80bb211cdb70b398ed516a4b789fa46ffd51032fd7933ee47bbdf4",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

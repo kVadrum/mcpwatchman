@@ -2,7 +2,7 @@
  "name": "io.github.easytocloud/mac-letterhead",
  "version": "0.25.0",
  "slug": "io-github-easytocloud-mac-letterhead",
- "scanned_at": "2026-12-05T03:01:39+00:00",
+ "scanned_at": "2026-12-06T02:51:49+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -103,7 +103,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 17 day(s) before 2026-12-05",
+     "detail": "last commit 18 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -127,7 +127,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 38 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 39 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 35,
+   "score": 33,
    "reason": "the dependencies in 1 requirements file (tools/requirements.txt) were not measured \u2014 it does not pin every requirement to one exact version, or could not be read whole; 1 dependency file (dxt/uv.lock) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 2 lockfiles that were",
    "assessed_weight": "0.5",
    "fault": null,
@@ -209,6 +209,18 @@
      "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
      "severity": "high",
      "first_seen": "2026-12-04",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -452,6 +464,18 @@
      "deducts": true
     },
     {
+     "label": "tar 7.5.22 \u2014 GHSA-9239-v992-p74f",
+     "detail": "transitive, CVSS 7.1, fixed in 8.0.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-9239-v992-p74f",
+     "finding": "tar:GHSA-9239-v992-p74f",
+     "severity": "high",
+     "first_seen": "2026-12-06",
+     "deducts": true
+    },
+    {
      "label": "tar 7.5.22 \u2014 GHSA-98v3-7xjr-fg83",
      "detail": "transitive, CVSS 7.1, fixed in 8.0.0",
      "path": "package-lock.json",
@@ -557,6 +581,18 @@
      "finding": "glob:GHSA-3g3m-2fjr-6pw4",
      "severity": "medium",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "glob 13.0.6 \u2014 GHSA-c6wh-w8c3-cv3g",
+     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
+     "severity": "medium",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -795,7 +831,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-05T03:01:48+00:00",
+  "fetched_at": "2026-12-06T02:52:07+00:00",
   "system": "PyPI",
   "package": "Mac-letterhead",
   "version": "0.25.0",
@@ -808,6 +844,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "4e5447d45e8da7d93bdeb0505267d8ff049667395a1ac742c08c8b4e54f7e8cc",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

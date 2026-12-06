@@ -2,7 +2,7 @@
  "name": "ai.lumify/sports-intelligence",
  "version": "1.0.1",
  "slug": "ai-lumify-sports-intelligence",
- "scanned_at": "2026-12-05T02:45:52+00:00",
+ "scanned_at": "2026-12-06T02:37:58+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -129,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 36 day(s) before 2026-12-05",
+     "detail": "last commit 37 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 53.9 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 54.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -191,7 +191,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 31,
+   "score": 30,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -256,6 +256,18 @@
      "finding": "zod:GHSA-mrhx-c7xc-m3w5",
      "severity": "high",
      "first_seen": "2026-10-24",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "clients/n8n-nodes-lumify/package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -499,6 +511,18 @@
      "deducts": true
     },
     {
+     "label": "glob 7.2.3 \u2014 GHSA-c6wh-w8c3-cv3g",
+     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
+     "path": "clients/n8n-nodes-lumify/package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
+     "severity": "medium",
+     "first_seen": "2026-12-06",
+     "deducts": true
+    },
+    {
      "label": "qs 6.15.3 \u2014 GHSA-4mjr-xmp4-gh2g",
      "detail": "transitive, CVSS 6.3, fixed in 6.16.0",
      "path": "examples/scoreboard/package-lock.json",
@@ -670,6 +694,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "793e7eb2978d528b6481138a603895af5341d6f99a5b1653f681c43551bfdbd4",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

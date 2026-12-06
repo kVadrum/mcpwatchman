@@ -2,7 +2,7 @@
  "name": "io.github.usekaneo/kaneo",
  "version": "0.1.14",
  "slug": "io-github-usekaneo-kaneo",
- "scanned_at": "2026-12-05T03:14:06+00:00",
+ "scanned_at": "2026-12-06T03:03:17+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "654267a92fd7559ee57e17b6fce80415f7323bb1",
+ "repository_commit": "13b3671c18baf2a4499d4277cd8e1735e7eb9a2a",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 4756,
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-05",
+     "detail": "last commit 4 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 49 issue(s) in the last 6 months: 11.3 day(s) to first maintainer comment",
+     "detail": "median over 49 issue(s) in the last 6 months: 12.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 7 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 8 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -855,7 +855,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-05T03:14:35+00:00",
+  "fetched_at": "2026-12-06T03:03:42+00:00",
   "system": "npm",
   "package": "@kaneo/mcp",
   "version": "0.1.14",
@@ -887,12 +887,24 @@
     "fixed_version": "7.1.0",
     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
     "deducts": false
+   },
+   {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-w3gc-668g-rf8f",
+    "cve_id": "CVE-2026-137197",
+    "severity": "high",
+    "cvss": "8.1",
+    "relation": "indirect",
+    "fixed_version": "7.1.1",
+    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+    "deducts": false
    }
   ],
-  "findings_total": 2,
+  "findings_total": 3,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "90e0574f81c2bc051af08a877e829b77a48c930e2c0cedf5d6c12758d5e8cf15",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

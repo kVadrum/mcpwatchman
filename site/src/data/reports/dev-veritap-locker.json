@@ -2,7 +2,7 @@
  "name": "dev.veritap/locker",
  "version": "0.3.1",
  "slug": "dev-veritap-locker",
- "scanned_at": "2026-12-05T02:54:02+00:00",
+ "scanned_at": "2026-12-06T02:45:07+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -191,7 +191,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 98 day(s) before 2026-12-05",
+     "detail": "last commit 99 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -257,7 +257,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 105,
+   "evidence_omitted": 106,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -621,6 +621,18 @@
      "deducts": true
     },
     {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "axios 1.16.0 \u2014 GHSA-m8m8-qj5v-23w3",
      "detail": "transitive, CVSS 7.6, fixed in 1.20.0",
      "path": "package-lock.json",
@@ -847,18 +859,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "undici 7.14.0 \u2014 GHSA-vxpw-j846-p89q",
-     "detail": "transitive, CVSS 7.5, fixed in 7.28.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-vxpw-j846-p89q",
-     "finding": "undici:GHSA-vxpw-j846-p89q",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -938,6 +938,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "2dddb8e4f73ae26877dea23526d3f3cf75d0ff28a483252d92379a8a2c918c69",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

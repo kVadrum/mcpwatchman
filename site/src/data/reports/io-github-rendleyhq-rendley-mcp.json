@@ -2,7 +2,7 @@
  "name": "io.github.rendleyhq/rendley-mcp",
  "version": "1.0.1",
  "slug": "io-github-rendleyhq-rendley-mcp",
- "scanned_at": "2026-12-05T03:09:38+00:00",
+ "scanned_at": "2026-12-06T02:59:01+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -176,7 +176,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 138 day(s) before 2026-12-05",
+     "detail": "last commit 139 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -242,7 +242,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 33,
+   "evidence_omitted": 34,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -349,6 +349,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
      "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -832,18 +844,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "hono 4.12.14 \u2014 GHSA-xrhx-7g5j-rcj5",
-     "detail": "direct, CVSS 5.3, fixed in 4.12.21",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-xrhx-7g5j-rcj5",
-     "finding": "hono:GHSA-xrhx-7g5j-rcj5",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -921,6 +921,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "db2dab792a5e782f892491b575c78d9c18706938c8ea3009d89bf0217603ccfc",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

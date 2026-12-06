@@ -2,7 +2,7 @@
  "name": "io.github.theYahia/roistat-mcp",
  "version": "1.0.1",
  "slug": "io-github-theyahia-roistat-mcp",
- "scanned_at": "2026-12-05T03:13:41+00:00",
+ "scanned_at": "2026-12-06T03:02:56+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 91 day(s) before 2026-12-05",
+     "detail": "last commit 92 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -278,7 +278,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-05T03:13:45+00:00",
+  "fetched_at": "2026-12-06T03:03:00+00:00",
   "system": "npm",
   "package": "@theyahia/roistat-mcp",
   "version": "1.0.1",
@@ -322,12 +322,24 @@
     "fixed_version": "4.6.6",
     "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
     "deducts": false
+   },
+   {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-w3gc-668g-rf8f",
+    "cve_id": "CVE-2026-137197",
+    "severity": "high",
+    "cvss": "8.1",
+    "relation": "indirect",
+    "fixed_version": "7.1.1",
+    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+    "deducts": false
    }
   ],
-  "findings_total": 3,
+  "findings_total": 4,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "28b3092da2f8bd01dc1b124b002da233f59127b1311a5860e1d01e18d8fc9a1e",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "com.octoparse/octoparse-mcp",
  "version": "1.0.0",
  "slug": "com-octoparse-octoparse-mcp",
- "scanned_at": "2026-12-05T02:53:06+00:00",
+ "scanned_at": "2026-12-06T02:44:16+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 130 day(s) before 2026-12-05",
+     "detail": "last commit 131 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -184,7 +184,7 @@
    "reason": "1 dependency file (web/package-lock.json) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 71,
+   "evidence_omitted": 74,
    "unmeasured_faults": [
     "project"
    ],
@@ -574,6 +574,18 @@
      "deducts": true
     },
     {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "handlebars 4.7.8 \u2014 GHSA-3mfm-83xf-c92r",
      "detail": "transitive, CVSS 8.1, fixed in 4.7.9",
      "path": "package-lock.json",
@@ -776,18 +788,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "fast-uri 3.1.0 \u2014 GHSA-7p8r-x3mc-p8w7",
-     "detail": "transitive, CVSS 7.5, fixed in 3.1.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-7p8r-x3mc-p8w7",
-     "finding": "fast-uri:GHSA-7p8r-x3mc-p8w7",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -865,6 +865,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "ccb4bb0bdbb9df2869fccfcab9375ffaf727616afaf27def65a86f3f00ae7eee",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

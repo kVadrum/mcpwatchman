@@ -2,7 +2,7 @@
  "name": "ai.exa/exa",
  "version": "3.5.1",
  "slug": "ai-exa-exa",
- "scanned_at": "2026-12-05T02:33:49+00:00",
+ "scanned_at": "2026-12-06T02:26:49+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-05",
+     "detail": "last commit 4 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -130,7 +130,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 42 issue(s) in the last 6 months: 84.2 day(s) to first maintainer comment",
+     "detail": "median over 42 issue(s) in the last 6 months: 85.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -184,7 +184,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 121,
+   "evidence_omitted": 124,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -471,6 +471,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-2v37-7h3g-55p8",
      "finding": "nanoid:GHSA-2v37-7h3g-55p8",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -774,18 +786,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "undici 5.28.4 \u2014 GHSA-qrxm-fqhp-jwvm",
-     "detail": "transitive, CVSS 7.5, fixed in 6.29.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-qrxm-fqhp-jwvm",
-     "finding": "undici:GHSA-qrxm-fqhp-jwvm",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -863,6 +863,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f59a4feabdbca327fbdafa476dde8172107f979b1bf7b7f7b5eea41c4110462e",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

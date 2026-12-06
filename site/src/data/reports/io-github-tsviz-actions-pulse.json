@@ -2,7 +2,7 @@
  "name": "io.github.tsviz/actions-pulse",
  "version": "2.3.0",
  "slug": "io-github-tsviz-actions-pulse",
- "scanned_at": "2026-12-05T03:13:56+00:00",
+ "scanned_at": "2026-12-06T03:03:09+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 300 day(s) before 2026-12-05",
+     "detail": "last commit 301 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +190,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 300 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 301 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -232,7 +232,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 78,
+   "evidence_omitted": 80,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -411,6 +411,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-c475-qrg2-pj4r",
      "finding": "basic-ftp:GHSA-c475-qrg2-pj4r",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -822,18 +834,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "picomatch 2.3.1 \u2014 GHSA-c2c7-rcm5-vvqj",
-     "detail": "transitive, CVSS 7.5, fixed in 2.3.2",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c2c7-rcm5-vvqj",
-     "finding": "picomatch:GHSA-c2c7-rcm5-vvqj",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -911,6 +911,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "68ebf8050b6fd584e9a6f65a6c11b404c0cad07b99aa2081d917fb568ce94efa",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

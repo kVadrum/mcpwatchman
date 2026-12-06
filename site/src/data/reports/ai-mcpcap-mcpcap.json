@@ -2,7 +2,7 @@
  "name": "ai.mcpcap/mcpcap",
  "version": "0.10.0",
  "slug": "ai-mcpcap-mcpcap",
- "scanned_at": "2026-12-05T02:46:34+00:00",
+ "scanned_at": "2026-12-06T02:38:45+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -117,7 +117,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 66 day(s) before 2026-12-05",
+     "detail": "last commit 67 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 170.8 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 171.8 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 66 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 67 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -179,11 +179,11 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 10,
+   "score": 6,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 5,
+   "evidence_omitted": 32,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -679,6 +679,42 @@
      "deducts": true
     },
     {
+     "label": "filelock 3.25.2 \u2014 GHSA-c7vg-7rqj-fjhq",
+     "detail": "transitive, CVSS 4.7, fixed in 4.3.0",
+     "path": "uv.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c7vg-7rqj-fjhq",
+     "finding": "filelock:GHSA-c7vg-7rqj-fjhq",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "filelock 3.25.2 \u2014 GHSA-cx2x-xp53-fq3w",
+     "detail": "transitive, CVSS 4.7, fixed in 4.3.0",
+     "path": "uv.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-cx2x-xp53-fq3w",
+     "finding": "filelock:GHSA-cx2x-xp53-fq3w",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "filelock 3.25.2 \u2014 GHSA-fmp2-7mgr-gp5h",
+     "detail": "transitive, CVSS 4.7, fixed in 4.3.0",
+     "path": "uv.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-fmp2-7mgr-gp5h",
+     "finding": "filelock:GHSA-fmp2-7mgr-gp5h",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "filelock 3.25.2 \u2014 GHSA-fq56-3cx3-fjxp",
      "detail": "transitive, CVSS 4.7, fixed in 4.2.1",
      "path": "uv.lock",
@@ -748,42 +784,6 @@
      "finding": "virtualenv:PYSEC-2026-4378",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "virtualenv 21.2.0 \u2014 PYSEC-2026-4380",
-     "detail": "transitive, CVSS 4.5, fixed in 21.14.9",
-     "path": "uv.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/PYSEC-2026-4380",
-     "finding": "virtualenv:PYSEC-2026-4380",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "authlib 1.6.12 \u2014 PYSEC-2026-4357",
-     "detail": "transitive, CVSS 4.2, fixed in 1.9.0",
-     "path": "uv.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/PYSEC-2026-4357",
-     "finding": "authlib:PYSEC-2026-4357",
-     "severity": "medium",
-     "first_seen": "2026-10-31",
-     "deducts": true
-    },
-    {
-     "label": "authlib 1.6.12 \u2014 PYSEC-2026-4354",
-     "detail": "transitive, CVSS 3.5, fixed in 1.8.0",
-     "path": "uv.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/PYSEC-2026-4354",
-     "finding": "authlib:PYSEC-2026-4354",
-     "severity": "low",
-     "first_seen": "2026-10-31",
      "deducts": true
     }
    ]
@@ -866,7 +866,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-05T02:46:39+00:00",
+  "fetched_at": "2026-12-06T02:38:50+00:00",
   "system": "PyPI",
   "package": "mcpcap",
   "version": "0.10.0",
@@ -892,6 +892,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "c5414991bdaf6c87922965f4404a86bea6d985927ba98c2f771cd3d7ed220a7d",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

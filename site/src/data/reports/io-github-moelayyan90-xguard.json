@@ -2,7 +2,7 @@
  "name": "io.github.moelayyan90/xguard",
  "version": "6.2.0",
  "slug": "io-github-moelayyan90-xguard",
- "scanned_at": "2026-12-05T02:26:08+00:00",
+ "scanned_at": "2026-12-06T02:23:04+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "1e6d1671323e3069c3a471b645374d25426a9b76",
+ "repository_commit": "f9a075a0022e7ab313202f5b6f2fbda97229f455",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 281,
@@ -668,7 +668,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "Private Key at apps/relay/test/commerce.test.mjs:57; JSON Web Token at docs/evidence/financial-authority/sample-sandbox-receipt.json:2; \u2026and 53 more matches",
+     "detail": "Private Key at apps/relay/test/commerce.test.mjs:57; JSON Web Token at docs/evidence/financial-authority/sample-sandbox-receipt.json:2; \u2026and 54 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-05",
+     "detail": "last commit 4 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 4 days (by releases), last release 76 day(s) ago",
+     "detail": "median release gap 4 days (by releases), last release 77 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -851,6 +851,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "898cddb1150cd42638d024681470170f1719f058e07e33aca3e45e8e0a492488",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

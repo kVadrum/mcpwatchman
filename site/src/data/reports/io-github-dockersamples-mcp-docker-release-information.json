@@ -2,7 +2,7 @@
  "name": "io.github.dockersamples/mcp-docker-release-information",
  "version": "0.3.0",
  "slug": "io-github-dockersamples-mcp-docker-release-information",
- "scanned_at": "2026-12-05T03:01:22+00:00",
+ "scanned_at": "2026-12-06T02:51:30+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -103,7 +103,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 256 day(s) before 2026-12-05",
+     "detail": "last commit 257 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -127,7 +127,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "no release in 451 days (by releases) \u2014 over a year",
+     "detail": "no release in 452 days (by releases) \u2014 over a year",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 6,
+   "score": 5,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -302,6 +302,18 @@
      "finding": "zod:GHSA-mrhx-c7xc-m3w5",
      "severity": "high",
      "first_seen": "2026-10-24",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -668,6 +680,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "1194719c1981a60a0a478da68932e7c9c64ae6806da10605f1740676cb3db545",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.nirholas/3d-agent-mcp",
  "version": "1.2.3",
  "slug": "io-github-nirholas-3d-agent-mcp",
- "scanned_at": "2026-12-05T03:06:42+00:00",
+ "scanned_at": "2026-12-06T02:56:18+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -153,7 +153,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-05",
+     "detail": "last commit 2 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 19 issue(s) in the last 6 months: 32.7 day(s) to first maintainer comment",
+     "detail": "median over 19 issue(s) in the last 6 months: 33.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -177,7 +177,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 5 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 6 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -303,7 +303,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-05T03:06:49+00:00",
+  "fetched_at": "2026-12-06T02:56:23+00:00",
   "system": "npm",
   "package": "@three-ws/mcp-server",
   "version": "1.2.3",
@@ -406,6 +406,18 @@
     "relation": "indirect",
     "fixed_version": "4.1.2",
     "url": "https://osv.dev/vulnerability/GHSA-v5mp-jgw5-2x6j",
+    "deducts": false
+   },
+   {
+    "package": "cross-spawn",
+    "version": "7.0.6",
+    "osv_id": "GHSA-w3gc-668g-rf8f",
+    "cve_id": "CVE-2026-137197",
+    "severity": "high",
+    "cvss": "8.1",
+    "relation": "indirect",
+    "fixed_version": "7.1.1",
+    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
     "deducts": false
    },
    {
@@ -685,6 +697,42 @@
     "deducts": false
    },
    {
+    "package": "glob",
+    "version": "7.1.7",
+    "osv_id": "GHSA-c6wh-w8c3-cv3g",
+    "cve_id": "CVE-2026-144291",
+    "severity": "medium",
+    "cvss": "6.3",
+    "relation": "indirect",
+    "fixed_version": "14.0.6",
+    "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+    "deducts": false
+   },
+   {
+    "package": "glob",
+    "version": "7.2.0",
+    "osv_id": "GHSA-c6wh-w8c3-cv3g",
+    "cve_id": "CVE-2026-144291",
+    "severity": "medium",
+    "cvss": "6.3",
+    "relation": "indirect",
+    "fixed_version": "14.0.6",
+    "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+    "deducts": false
+   },
+   {
+    "package": "glob",
+    "version": "8.1.0",
+    "osv_id": "GHSA-c6wh-w8c3-cv3g",
+    "cve_id": "CVE-2026-144291",
+    "severity": "medium",
+    "cvss": "6.3",
+    "relation": "indirect",
+    "fixed_version": "14.0.6",
+    "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+    "deducts": false
+   },
+   {
     "package": "stream-json",
     "version": "1.9.1",
     "osv_id": "GHSA-528h-pc64-c93x",
@@ -863,60 +911,12 @@
     "fixed_version": "8.20.1",
     "url": "https://osv.dev/vulnerability/GHSA-58qx-3vcg-4xpx",
     "deducts": false
-   },
-   {
-    "package": "undici",
-    "version": "5.29.0",
-    "osv_id": "GHSA-m8rv-5g2x-5cg5",
-    "cve_id": "CVE-2026-15157",
-    "severity": "medium",
-    "cvss": "4.2",
-    "relation": "indirect",
-    "fixed_version": "6.28.0",
-    "url": "https://osv.dev/vulnerability/GHSA-m8rv-5g2x-5cg5",
-    "deducts": false
-   },
-   {
-    "package": "node-forge",
-    "version": "1.4.3",
-    "osv_id": "GHSA-w73w-hhm4-q25p",
-    "cve_id": "CVE-2026-140099",
-    "severity": "low",
-    "cvss": "3.7",
-    "relation": "indirect",
-    "fixed_version": "1.4.4",
-    "url": "https://osv.dev/vulnerability/GHSA-w73w-hhm4-q25p",
-    "deducts": false
-   },
-   {
-    "package": "undici",
-    "version": "5.29.0",
-    "osv_id": "GHSA-35p6-xmwp-9g52",
-    "cve_id": "CVE-2026-6733",
-    "severity": "low",
-    "cvss": "3.7",
-    "relation": "indirect",
-    "fixed_version": "6.27.0",
-    "url": "https://osv.dev/vulnerability/GHSA-35p6-xmwp-9g52",
-    "deducts": false
-   },
-   {
-    "package": "undici",
-    "version": "5.29.0",
-    "osv_id": "GHSA-g8m3-5g58-fq7m",
-    "cve_id": "CVE-2026-11525",
-    "severity": "low",
-    "cvss": "3.7",
-    "relation": "indirect",
-    "fixed_version": "6.27.0",
-    "url": "https://osv.dev/vulnerability/GHSA-g8m3-5g58-fq7m",
-    "deducts": false
    }
   ],
-  "findings_total": 54,
+  "findings_total": 58,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b119b9291eb68d7a08525f0210176422d95ce9022698b14702873954ce340efc",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }

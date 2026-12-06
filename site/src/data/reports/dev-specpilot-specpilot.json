@@ -2,7 +2,7 @@
  "name": "dev.specpilot/specpilot",
  "version": "1.0.0",
  "slug": "dev-specpilot-specpilot",
- "scanned_at": "2026-12-05T02:53:41+00:00",
+ "scanned_at": "2026-12-06T02:44:47+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2026-12-05",
+     "detail": "last commit 7 day(s) before 2026-12-06",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -717,7 +717,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 25.3 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 25.8 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 7 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 8 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -892,6 +892,18 @@
      "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
      "severity": "high",
      "first_seen": "2026-12-04",
+     "deducts": true
+    },
+    {
+     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
+     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
+     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
+     "severity": "high",
+     "first_seen": "2026-12-06",
      "deducts": true
     },
     {
@@ -1183,6 +1195,30 @@
      "deducts": true
     },
     {
+     "label": "glob 10.5.0 \u2014 GHSA-c6wh-w8c3-cv3g",
+     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
+     "severity": "medium",
+     "first_seen": "2026-12-06",
+     "deducts": true
+    },
+    {
+     "label": "glob 7.2.3 \u2014 GHSA-c6wh-w8c3-cv3g",
+     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
+     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
+     "severity": "medium",
+     "first_seen": "2026-12-06",
+     "deducts": true
+    },
+    {
      "label": "@humanfs/node 0.16.7 \u2014 GHSA-p498-v437-472g",
      "detail": "transitive, CVSS 5.7, fixed in 0.16.8",
      "path": "package-lock.json",
@@ -1344,6 +1380,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "ed3be016806902550aa2b83bd5f455aae0e33c45fa9e5cdb2516bf7f255c2146",
- "checked_at": "2026-12-05T02:05:07+00:00",
+ "checked_at": "2026-12-06T02:02:51+00:00",
  "findings_tracked_since": "2026-10-10"
 }
