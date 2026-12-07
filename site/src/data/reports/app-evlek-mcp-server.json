@@ -2,7 +2,7 @@
  "name": "app.evlek/mcp-server",
  "version": "3.2.2",
  "slug": "app-evlek-mcp-server",
- "scanned_at": "2026-12-06T02:41:38+00:00",
+ "scanned_at": "2026-12-07T02:43:17+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -119,7 +119,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 95,
+   "score": 86,
    "reason": "",
    "assessed_weight": "0.65",
    "fault": null,
@@ -131,7 +131,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 30 day(s) before 2026-12-06",
+     "detail": "last commit 31 day(s) before 2026-12-07",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -143,7 +143,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "every issue read was filed by the project itself (1 by its maintainers or bots), so none is someone outside waiting for an answer, and `03` \u00a75's question \u2014 will anyone read an issue I file? \u2014 has nothing to measure.",
+     "detail": "every issue read was filed by the project itself (2 by its maintainers or bots), so none is someone outside waiting for an answer, and `03` \u00a75's question \u2014 will anyone read an issue I file? \u2014 has nothing to measure.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -155,7 +155,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 30 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "median release gap 59 days (by releases), last release 31 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -854,6 +854,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "3541c2bd4ed0667bf058643f41ac0352484bfe22205a25d6fba032536b4b06c0",
- "checked_at": "2026-12-06T02:02:51+00:00",
+ "checked_at": "2026-12-07T02:01:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

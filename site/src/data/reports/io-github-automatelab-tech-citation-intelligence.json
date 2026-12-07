@@ -2,7 +2,7 @@
  "name": "io.github.AutomateLab-tech/citation-intelligence",
  "version": "0.13.0",
  "slug": "io-github-automatelab-tech-citation-intelligence",
- "scanned_at": "2026-12-06T02:21:42+00:00",
+ "scanned_at": "2026-12-07T02:21:13+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-06",
+     "detail": "last commit 6 day(s) before 2026-12-07",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 22.2 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 23.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +190,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 141 days (by releases), last release 54 day(s) ago",
+     "detail": "median release gap 141 days (by releases), last release 55 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -314,7 +314,7 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-06T02:21:46+00:00",
+  "fetched_at": "2026-12-07T02:21:19+00:00",
   "system": "npm",
   "package": "@automatelab/citation-intelligence",
   "version": "0.13.0",
@@ -327,6 +327,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "ee5e167f2a00c0a23a5cf391d5d5d84d7b805495685e638a13f9f23da6e8c199",
- "checked_at": "2026-12-06T02:02:51+00:00",
+ "checked_at": "2026-12-07T02:01:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

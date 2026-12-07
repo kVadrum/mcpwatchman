@@ -2,7 +2,7 @@
  "name": "ai.cotal/cotal",
  "version": "1.1.0",
  "slug": "ai-cotal-cotal",
- "scanned_at": "2026-12-06T02:29:22+00:00",
+ "scanned_at": "2026-12-07T02:29:51+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "2b5fdcb1e900061a2b69ac8eba6e58568f75b3c4",
+ "repository_commit": "8e1039fadd2ea3d4d8c7505d5a353190ee301410",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4272,
+ "files_scanned": 4300,
  "files_pruned": 5,
  "axes": {
   "code_safety": {
@@ -26,7 +26,7 @@
    "reason": "6 findings from checks whose precision is not yet measured are listed but not deducted; 15 findings in test code are listed but not deducted; 5 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 20 files could not be parsed and were not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 625,
+   "evidence_omitted": 644,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -99,6 +99,18 @@
      "excerpt": "  for (const p of mgrPids2) {\n    const kids2 = (() => { try { return execSync(`pgrep -P ${p}`, { encoding: \"utf8\" }).trim().split(\"\\n\").filter(Boolean); } catch { return []; } })();\n    for (const k of kids2) { try { execSync(`pkill -9 -P ${k}`); } catch { /* leaf */ } try { process.kill(Number(k), \"SIGKILL\"); } catch { /* gone */ } }\n    try { process.kill(Number(p), \"SIGKILL\"); } catch { /* gone */ }\n  }",
      "url": "",
      "finding": "mcp-js-shell-exec-template-literal",
+     "severity": "critical",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-shell-exec-nonliteral (critical/medium)",
+     "detail": "A shell is spawned on a value that is not a string literal. child_process .exec and execSync run their argument through /bin/sh, so any caller-supplied component is shell syntax, not data.",
+     "path": "implementations/cli/smoke/scatter-pinned-probe.smoke.ts",
+     "line": 335,
+     "excerpt": "    const copy = /^retry (`+)(.+)\\1 once the broker's registry responds$/.exec(report?.error?.remedy ?? \"\")?.[2];\n    const retry = copy && await new Promise<{ status: number | string; out: string }>(resolve => {\n      exec(copy, { cwd: rootLive, env: { ...cliEnv, ...retryEnv }, timeout: 45_000 }, (error, out) => resolve({ status: error?.code ?? 0, out }));\n    });\n    const view = retry && retry.status === 4 ? JSON.parse(retry.out) : undefined;",
+     "url": "",
+     "finding": "mcp-js-shell-exec-nonliteral",
      "severity": "critical",
      "first_seen": null,
      "deducts": true
@@ -227,7 +239,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/daemon-cloud-repair-real.smoke.ts",
-     "line": 150,
+     "line": 147,
      "excerpt": "  });\n  await new Promise<void>(resolve => server.listen(0, \"127.0.0.1\", resolve));\n  origins[name] = `http://127.0.0.1:${(server.address() as { port: number }).port}`;\n  servers.push(server);\n  saveIdpSession(machineHome, `${origins[name]}/api/auth`, { token: `fixture-${name}`, sub: accounts[name].sub, expiresAt: Date.now() / 1000 + 3600 });",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -239,7 +251,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/daemon-install-native.smoke.ts",
-     "line": 1904,
+     "line": 1934,
      "excerpt": "      const value = shell[key];\n      if (value === undefined) delete process.env[key];\n      else process.env[key] = value;\n    }\n    return serviceHomeMismatch(process.env, () => account);",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -611,20 +623,8 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "implementations/cli/smoke/artifact-index-restore-live.smoke.ts",
-     "line": 77,
+     "line": 79,
      "excerpt": "      try {\n        const { config, state } = await jsm.streams.info(name);\n        out[name] = { messages: state.messages, allowDirect: config.allow_direct, storage: String(config.storage), history: config.max_msgs_per_subject, maxBytes: config.max_bytes };\n      } catch { out[name] = null; }\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "implementations/cli/smoke/artifact-index-restore-live.smoke.ts",
-     "line": 78,
-     "excerpt": "        const { config, state } = await jsm.streams.info(name);\n        out[name] = { messages: state.messages, allowDirect: config.allow_direct, storage: String(config.storage), history: config.max_msgs_per_subject, maxBytes: config.max_bytes };\n      } catch { out[name] = null; }\n    }\n    return out;",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
      "severity": "medium",
@@ -670,7 +670,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:416; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1088; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2469 more matches",
+     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:418; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1098; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2469 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -682,7 +682,7 @@
     },
     {
      "label": "authorization_granularity",
-     "detail": "no tool registration was recognised anywhere in the source. An MCP server registers tools by definition, so this is a gap in our detection rather than a server with none, and `03` \u00a74's threshold cannot be applied to it. A tool-list handler IS present, so the tools are built in a shape this counter could not enumerate.",
+     "detail": "no tool registration was recognised anywhere in the source. An MCP server registers tools by definition, so this is a gap in our detection rather than a server with none, and `03` \u00a74's threshold cannot be applied to it.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -696,7 +696,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 94,
+   "score": 100,
    "reason": "",
    "assessed_weight": "0.9",
    "fault": null,
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-06",
+     "detail": "last commit 0 day(s) before 2026-12-07",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 4.0 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 0.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a83369f94b30aad80c489e9f0e10065848a1e2922216a411cce49631e8bddbea",
- "checked_at": "2026-12-06T02:02:51+00:00",
+ "checked_at": "2026-12-07T02:01:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }
