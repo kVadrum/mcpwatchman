@@ -2,7 +2,7 @@
  "name": "dev.vantagemcp/vantage",
  "version": "1.15.0",
  "slug": "dev-vantagemcp-vantage",
- "scanned_at": "2026-12-07T02:22:59+00:00",
+ "scanned_at": "2026-12-08T02:21:30+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -155,7 +155,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 49 day(s) before 2026-12-07",
+     "detail": "last commit 50 day(s) before 2026-12-08",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -179,7 +179,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 49 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 50 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -299,6 +299,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a82435f069e33f85cd2db5b08a92cdc297798d66d7aedcff76f90bdc47e3db9b",
- "checked_at": "2026-12-07T02:01:23+00:00",
+ "checked_at": "2026-12-08T02:00:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }

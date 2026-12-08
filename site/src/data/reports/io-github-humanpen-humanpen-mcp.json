@@ -2,7 +2,7 @@
  "name": "io.github.humanpen/humanpen-mcp",
  "version": "1.9.1",
  "slug": "io-github-humanpen-humanpen-mcp",
- "scanned_at": "2026-12-07T02:17:33+00:00",
+ "scanned_at": "2026-12-08T02:17:12+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -142,7 +142,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-07",
+     "detail": "last commit 6 day(s) before 2026-12-08",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 20.0 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 21.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -166,7 +166,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 5 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 6 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -290,7 +290,7 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-07T02:17:37+00:00",
+  "fetched_at": "2026-12-08T02:17:16+00:00",
   "system": "npm",
   "package": "humanpen-mcp",
   "version": "1.9.1",
@@ -303,6 +303,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "5b20c1d724a53b616601be994d59f08b79d6467d2e9d6f95a361ff5d62f0a433",
- "checked_at": "2026-12-07T02:01:23+00:00",
+ "checked_at": "2026-12-08T02:00:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,30 +2,30 @@
  "name": "io.github.theluckystrike/fixed-assets",
  "version": "0.22.6",
  "slug": "io-github-theluckystrike-fixed-assets",
- "scanned_at": "2026-12-07T03:06:51+00:00",
+ "scanned_at": "2026-12-08T03:03:05+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "ruleset_version": "",
  "repository_url": "https://github.com/theluckystrike/mcp-servers",
  "package": "",
- "source_state": "fetched",
- "source_subject": "",
- "source_reason": "",
+ "source_state": "unreachable",
+ "source_subject": "repository",
+ "source_reason": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
  "transport": "stdio",
  "transport_mismatch": false,
- "ref_matched_version": true,
- "repository_commit": "8c7f724ed3f16364fd819ed14e97d7e3d9522e60",
+ "ref_matched_version": null,
+ "repository_commit": null,
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 6,
+ "files_scanned": 0,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 100,
-   "reason": "",
-   "assessed_weight": "1",
-   "fault": null,
+   "score": null,
+   "reason": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+   "assessed_weight": "0",
+   "fault": "publisher",
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": []
@@ -38,7 +38,7 @@
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
-    "project"
+    "publisher"
    ],
    "evidence": [
     {
@@ -67,7 +67,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 5 credential-shaped string(s), every one from a keyword or entropy heuristic (Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at server.fixed-assets.json:28; Hex High Entropy String at server.json:28; Hex High Entropy String at server.json.pub:28; Hex High Entropy String at server.mcpb.json:28; Hex High Entropy String at server.variant.json:28",
+     "detail": "no source was fetched, so there is nothing to scan for committed credentials",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -79,7 +79,7 @@
     },
     {
      "label": "authorization_granularity",
-     "detail": "7 tool registrations and no conditional access logic found \u2014 `03` \u00a74 calls this case 'needs human review' and assigns it no score band, so it is not scored here",
+     "detail": "no source was fetched, so neither the tool count nor any access-control logic can be read",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 11 day(s) before 2026-12-07",
+     "detail": "last commit 12 day(s) before 2026-12-08",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 42 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 43 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -168,7 +168,7 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "no lockfile in the fetched source; dependency versions are unresolved, so no vulnerability can be attributed",
+   "reason": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
    "assessed_weight": "0",
    "fault": "publisher",
    "evidence_omitted": 0,
@@ -177,16 +177,18 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 43,
-   "reason": "",
-   "assessed_weight": "1",
-   "fault": null,
+   "score": null,
+   "reason": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+   "assessed_weight": "0",
+   "fault": "publisher",
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "publisher"
+   ],
    "evidence": [
     {
      "label": "license",
-     "detail": "LICENSE present with no SPDX-License-Identifier tag; identified as 'MIT' from its text",
+     "detail": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -198,7 +200,7 @@
     },
     {
      "label": "readme_quality",
-     "detail": "README.md: installation instructions (+25), configuration documented (+25), exposed tools or resources enumerated (+30), states what the server does in the first 200 words (+20)",
+     "detail": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -210,7 +212,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -222,7 +224,7 @@
     },
     {
      "label": "changelog",
-     "detail": "no CHANGELOG in the fetched source. `03` \u00a77's partial credit for tagged releases carrying release notes is not applied here \u2014 that needs the forge API, which this check does not call",
+     "detail": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -234,7 +236,7 @@
     },
     {
      "label": "security_contact",
-     "detail": "no SECURITY.md and no disclosure contact in the README, so a finder has no route to report a vulnerability privately",
+     "detail": "the repository this server declares (https://github.com/theluckystrike/mcp-servers) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -249,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a90e50a6d69c68aea6aeb42dc68f1be263ea0f3401f495aca920f7dce18b4664",
- "checked_at": "2026-12-07T02:01:23+00:00",
+ "checked_at": "2026-12-08T02:00:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }

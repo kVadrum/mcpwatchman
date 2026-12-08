@@ -2,7 +2,7 @@
  "name": "io.github.byenzyme/enzyme",
  "version": "0.13.4",
  "slug": "io-github-byenzyme-enzyme",
- "scanned_at": "2026-12-07T02:52:27+00:00",
+ "scanned_at": "2026-12-08T02:50:35+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -129,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 26 day(s) before 2026-12-07",
+     "detail": "last commit 27 day(s) before 2026-12-08",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 7 issue(s) in the last 6 months: 42.0 day(s) to first maintainer comment",
+     "detail": "median over 7 issue(s) in the last 6 months: 43.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -153,7 +153,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 26 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 27 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -192,7 +192,7 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "33 vulnerabilities were found and none could be placed in `03` \u00a76's table \u2014 no CVSS score, or an ecosystem whose manifest we cannot parse for direct-vs-transitive",
+   "reason": "35 vulnerabilities were found and none could be placed in `03` \u00a76's table \u2014 no CVSS score, or an ecosystem whose manifest we cannot parse for direct-vs-transitive",
    "assessed_weight": "0",
    "fault": "project",
    "evidence_omitted": 0,
@@ -547,6 +547,30 @@
      "deducts": false
     },
     {
+     "label": "serde_json 1.0.151 \u2014 RUSTSEC-2026-0649",
+     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 1.0.157",
+     "path": "Cargo.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0649",
+     "finding": "serde_json:RUSTSEC-2026-0649",
+     "severity": "",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "serde_json 1.0.151 \u2014 RUSTSEC-2026-0650",
+     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 1.0.157",
+     "path": "Cargo.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0650",
+     "finding": "serde_json:RUSTSEC-2026-0650",
+     "severity": "",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
      "label": "tokio 1.53.1 \u2014 RUSTSEC-2026-0386",
      "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 1.53.3",
      "path": "Cargo.lock",
@@ -670,6 +694,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "08f4e3cebda35de4551246579ff284880bd33bc823ec1dd23f53b982c255ccb7",
- "checked_at": "2026-12-07T02:01:23+00:00",
+ "checked_at": "2026-12-08T02:00:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }
