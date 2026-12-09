@@ -2,7 +2,7 @@
  "name": "ai.cotal/cotal",
  "version": "1.1.0",
  "slug": "ai-cotal-cotal",
- "scanned_at": "2026-12-08T02:28:36+00:00",
+ "scanned_at": "2026-12-09T02:35:13+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,19 +14,19 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "70f3deffc66075130d53f2f0482f3a0c6c564433",
+ "repository_commit": "b4730c01ddb4b18d7309f13f3cb88a0fc8aa6364",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4315,
- "files_pruned": 5,
+ "files_scanned": 4414,
+ "files_pruned": 6,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
    "score": 0,
-   "reason": "6 findings from checks whose precision is not yet measured are listed but not deducted; 15 findings in test code are listed but not deducted; 5 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 20 files could not be parsed and were not scanned",
+   "reason": "6 findings from checks whose precision is not yet measured are listed but not deducted; 15 findings in test code are listed but not deducted; 6 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 20 files could not be parsed and were not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 645,
+   "evidence_omitted": 667,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -203,7 +203,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/auto-update-repair.smoke.mjs",
-     "line": 100,
+     "line": 101,
      "excerpt": "   writeFileSync(join(root, 'payload/package/dist/cotal.js'), '#!/usr/bin/env node\\n' + code + '\\n', { mode: 0o755 });\n   assert.equal(spawnSync('tar', ['-czf', join(root, version + '.tgz'), '-C', join(root, 'payload'), 'package']).status, 0);\n   archives[version] = readFileSync(join(root, version + '.tgz'));\n  }\n }",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -215,7 +215,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/auto-update-repair.smoke.mjs",
-     "line": 533,
+     "line": 549,
      "excerpt": "   const archive = join(root, `${version}.tgz`);\n   assert.equal(spawnSync('tar', ['-czf', archive, '-C', join(root, 'payload'), 'package']).status, 0);\n   archives[version] = readFileSync(archive);\n  }\n  server = createServer((req, res) => {",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -670,7 +670,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:418; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1103; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2474 more matches",
+     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:421; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1106; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2477 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -698,7 +698,7 @@
    "axis": "maintenance",
    "score": 100,
    "reason": "",
-   "assessed_weight": "0.9",
+   "assessed_weight": "0.75",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-08",
+     "detail": "last commit 0 day(s) before 2026-12-09",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 1.3 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 0.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 0 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -743,7 +743,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "3 authors with >= 5 commits in 12 months",
+     "detail": "this repository's 12-month history is longer than the bounded walk `04` \u00a77 performs, and the authors found so far span more than one of `03` \u00a75's bands. A limit of ours, not a finding about the server.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a83369f94b30aad80c489e9f0e10065848a1e2922216a411cce49631e8bddbea",
- "checked_at": "2026-12-08T02:00:04+00:00",
+ "checked_at": "2026-12-09T02:01:58+00:00",
  "findings_tracked_since": "2026-10-10"
 }
