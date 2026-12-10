@@ -1,20 +1,20 @@
 {
  "name": "io.github.ashev87/propstack-mcp",
- "version": "1.5.0",
+ "version": "1.8.0",
  "slug": "io-github-ashev87-propstack-mcp",
- "scanned_at": "2026-12-09T02:19:58+00:00",
+ "scanned_at": "2026-12-10T02:22:28+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/ashev87/propstack-mcp",
- "package": "npm:propstack-mcp-server@1.5.0",
+ "package": "npm:propstack-mcp-server@1.8.0",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "115f58c99b4d0697ea67de2f1f430960ed447088",
+ "repository_commit": "16ff1c51b9bae083dda5d2dd9996f57f5c513410",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 26,
@@ -22,8 +22,8 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 95,
-   "reason": "scored on the declared repository at version 1.5.0, because the published package carries its code only as build output, which is not read as the server's own source",
+   "score": 91,
+   "reason": "scored on the declared repository at version 1.8.0, because the published package carries its code only as build output, which is not read as the server's own source",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -39,6 +39,18 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/tools/documents.ts",
+     "line": 63,
+     "excerpt": "  }\n  // The link is a signed storage URL. It needs no API key, and gets none.\n  const res = await fetch(url, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS), redirect: \"follow\" });\n  if (!res.ok) {\n    throw new Error(`The document could not be downloaded (HTTP ${res.status}).`);",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-10",
      "deducts": true
     }
    ]
@@ -118,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-12-09",
+     "detail": "last commit 1 day(s) before 2026-12-10",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 4 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -268,10 +280,10 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-09T02:20:02+00:00",
+  "fetched_at": "2026-12-10T02:22:32+00:00",
   "system": "npm",
   "package": "propstack-mcp-server",
-  "version": "1.5.0",
+  "version": "1.8.0",
   "nodes": 0,
   "direct": 0,
   "skipped_nodes": 0,
@@ -280,7 +292,7 @@
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "20a26489746b53d5afaaf807aedcbfa9a2622e2e992826afbbaa1e769c0571ce",
- "checked_at": "2026-12-09T02:01:58+00:00",
+ "registry_entry_hash": "f1a65267197e2bc9fd1b761aacc5ab10c2d872233c1e1c661b78db08012ed9e5",
+ "checked_at": "2026-12-10T02:05:08+00:00",
  "findings_tracked_since": "2026-10-10"
 }

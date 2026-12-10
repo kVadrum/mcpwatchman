@@ -2,7 +2,7 @@
  "name": "com.averray/mcp",
  "version": "1.1.0",
  "slug": "com-averray-mcp",
- "scanned_at": "2026-12-09T02:48:52+00:00",
+ "scanned_at": "2026-12-10T02:46:29+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 28 day(s) before 2026-12-09",
+     "detail": "last commit 29 day(s) before 2026-12-10",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 15 issue(s) in the last 6 months: 81.7 day(s) to first maintainer comment",
+     "detail": "median over 15 issue(s) in the last 6 months: 82.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -773,7 +773,7 @@
    "reason": "1 dependency file (indexer/package-lock.json) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 133,
+   "evidence_omitted": 136,
    "unmeasured_faults": [
     "project"
    ],
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d93c99216ced7738499d71e9680416c1ff008fcd439dc9d4d04caa77aa90e5f2",
- "checked_at": "2026-12-09T02:01:58+00:00",
+ "checked_at": "2026-12-10T02:05:08+00:00",
  "findings_tracked_since": "2026-10-10"
 }

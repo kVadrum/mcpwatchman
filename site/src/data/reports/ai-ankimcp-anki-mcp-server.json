@@ -2,7 +2,7 @@
  "name": "ai.ankimcp/anki-mcp-server",
  "version": "0.28.0",
  "slug": "ai-ankimcp-anki-mcp-server",
- "scanned_at": "2026-12-09T02:23:36+00:00",
+ "scanned_at": "2026-12-10T02:26:50+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -104,7 +104,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 10 day(s) before 2026-12-09",
+     "detail": "last commit 11 day(s) before 2026-12-10",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -128,7 +128,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 10 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 11 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -249,24 +249,37 @@
   }
  },
  "install_resolution": {
-  "status": "unavailable",
-  "reason": "deps.dev holds no resolved graph for this version",
-  "fault": "project",
+  "status": "ok",
+  "reason": "",
+  "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-09T02:23:40+00:00",
+  "fetched_at": "2026-12-10T02:26:54+00:00",
   "system": "npm",
   "package": "@ankimcp/anki-mcp-server",
   "version": "0.28.0",
-  "nodes": 0,
-  "direct": 0,
+  "nodes": 236,
+  "direct": 24,
   "skipped_nodes": 0,
   "unresolved": 0,
-  "findings": [],
-  "findings_total": 0,
+  "findings": [
+   {
+    "package": "@hono/node-server",
+    "version": "1.19.19",
+    "osv_id": "GHSA-rmxm-3fg6-px4f",
+    "cve_id": "CVE-2026-118663",
+    "severity": "medium",
+    "cvss": "5.3",
+    "relation": "indirect",
+    "fixed_version": "2.1.3",
+    "url": "https://osv.dev/vulnerability/GHSA-rmxm-3fg6-px4f",
+    "deducts": false
+   }
+  ],
+  "findings_total": 1,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "6ff7a494e7392831d442f03c00d7050f9e4786c2cf848b29e089573fa0dc6de6",
- "checked_at": "2026-12-09T02:01:58+00:00",
+ "checked_at": "2026-12-10T02:05:08+00:00",
  "findings_tracked_since": "2026-10-10"
 }

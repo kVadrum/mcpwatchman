@@ -2,7 +2,7 @@
  "name": "ai.certscore/mcp",
  "version": "0.2.32",
  "slug": "ai-certscore-mcp",
- "scanned_at": "2026-12-09T02:33:38+00:00",
+ "scanned_at": "2026-12-10T02:32:14+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,19 +14,19 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "9c5d149babbbc014307fdce2a66e44927e5698a3",
+ "repository_commit": "8646d6689e8560d0196858bbaabb367aa45d404e",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4443,
- "files_pruned": 22,
+ "files_scanned": 4485,
+ "files_pruned": 23,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
    "score": 0,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 10 findings from checks whose precision is not yet measured are listed but not deducted; 690 findings in test code are listed but not deducted; 22 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 35 files could not be parsed and were not scanned",
+   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 10 findings from checks whose precision is not yet measured are listed but not deducted; 692 findings in test code are listed but not deducted; 23 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 35 files could not be parsed and were not scanned",
    "assessed_weight": "0.98",
    "fault": null,
-   "evidence_omitted": 874,
+   "evidence_omitted": 883,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -59,7 +59,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "apps/validation-worker/src/full-site/scheduler.ts",
-     "line": 438,
+     "line": 467,
      "excerpt": "    }\n    try {\n      byHost[host] = parseCrawlRobots(robots.text, getCrawlerProductToken());\n    } catch {\n      diagnostics.push(discoveryDiagnostic(\"robots\", robotsUrl, \"invalid_robots\", robots.status));",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -71,7 +71,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "apps/validation-worker/src/full-site/scheduler.ts",
-     "line": 705,
+     "line": 734,
      "excerpt": "      const routes = { ...options.queueUrls };\n      for (const region of [\"eu-central-1\", \"eu-west-1\", \"us-west-1\"]) {\n        if (localInventoryEnabled()) routes[region] ||= \"local\";\n      }\n      await stopCrawlsWithoutDispatchQueues(routes);",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -251,7 +251,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "apps/web/lib/scans/gdpr-eprivacy-coverage-policy.ts",
-     "line": 11831,
+     "line": 11843,
      "excerpt": "",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -467,7 +467,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "apps/web/server/scans/local-v2-dag-lambda-dispatch.ts",
-     "line": 714,
+     "line": 698,
      "excerpt": "      : null;\n    if (sha256 && sizeBytes !== null && /^[a-f0-9]{64}$/i.test(sha256) && sizeBytes >= 0) {\n      artifactMetadata[field] = {\n        sha256: sha256.toLowerCase(),\n        sizeBytes",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -709,7 +709,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-09",
+     "detail": "last commit 3 day(s) before 2026-12-10",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -733,7 +733,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 36 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 37 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -859,7 +859,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-09T02:35:05+00:00",
+  "fetched_at": "2026-12-10T02:33:40+00:00",
   "system": "npm",
   "package": "@certscore/mcp",
   "version": "0.2.32",
@@ -868,30 +868,6 @@
   "skipped_nodes": 0,
   "unresolved": 0,
   "findings": [
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-ghv9-86vm-4v8m",
-    "cve_id": "CVE-2026-137199",
-    "severity": "critical",
-    "cvss": "9.2",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
-    "deducts": false
-   },
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-m6qr-m48x-3xhh",
-    "cve_id": "CVE-2026-137198",
-    "severity": "high",
-    "cvss": "8.3",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
-    "deducts": false
-   },
    {
     "package": "zod",
     "version": "3.25.76",
@@ -903,24 +879,12 @@
     "fixed_version": "4.6.6",
     "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
     "deducts": false
-   },
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-w3gc-668g-rf8f",
-    "cve_id": "CVE-2026-137197",
-    "severity": "high",
-    "cvss": "8.1",
-    "relation": "indirect",
-    "fixed_version": "7.1.1",
-    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
-    "deducts": false
    }
   ],
-  "findings_total": 4,
+  "findings_total": 1,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "7f598f1ff0a480d809170a57322a0513bde7724482b03479a91401cd2988ea05",
- "checked_at": "2026-12-09T02:01:58+00:00",
+ "checked_at": "2026-12-10T02:05:08+00:00",
  "findings_tracked_since": "2026-10-10"
 }

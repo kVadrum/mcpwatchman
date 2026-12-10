@@ -2,7 +2,7 @@
  "name": "io.github.bytedance/mcp-server-search",
  "version": "1.0.0",
  "slug": "io-github-bytedance-mcp-server-search",
- "scanned_at": "2026-12-09T02:32:03+00:00",
+ "scanned_at": "2026-12-10T02:31:06+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -104,7 +104,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 61 day(s) before 2026-12-09",
+     "detail": "last commit 62 day(s) before 2026-12-10",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -116,7 +116,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 37 issue(s) in the last 6 months: 76.3 day(s) to first maintainer comment",
+     "detail": "median over 37 issue(s) in the last 6 months: 77.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -252,27 +252,15 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-09T02:32:10+00:00",
+  "fetched_at": "2026-12-10T02:31:11+00:00",
   "system": "npm",
   "package": "@agent-infra/mcp-server-search",
   "version": "1.2.29",
-  "nodes": 205,
+  "nodes": 204,
   "direct": 5,
   "skipped_nodes": 0,
   "unresolved": 0,
   "findings": [
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-ghv9-86vm-4v8m",
-    "cve_id": "CVE-2026-137199",
-    "severity": "critical",
-    "cvss": "9.2",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
-    "deducts": false
-   },
    {
     "package": "@modelcontextprotocol/sdk",
     "version": "1.15.1",
@@ -298,18 +286,6 @@
     "deducts": false
    },
    {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-m6qr-m48x-3xhh",
-    "cve_id": "CVE-2026-137198",
-    "severity": "high",
-    "cvss": "8.3",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
-    "deducts": false
-   },
-   {
     "package": "zod",
     "version": "3.25.76",
     "osv_id": "GHSA-mrhx-c7xc-m3w5",
@@ -331,18 +307,6 @@
     "relation": "indirect",
     "fixed_version": "6.2.1",
     "url": "https://osv.dev/vulnerability/GHSA-c475-qrg2-pj4r",
-    "deducts": false
-   },
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-w3gc-668g-rf8f",
-    "cve_id": "CVE-2026-137197",
-    "severity": "high",
-    "cvss": "8.1",
-    "relation": "indirect",
-    "fixed_version": "7.1.1",
-    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
     "deducts": false
    },
    {
@@ -406,18 +370,6 @@
     "deducts": false
    },
    {
-    "package": "ws",
-    "version": "8.22.2",
-    "osv_id": "GHSA-37g9-w4hg-h9qr",
-    "cve_id": "CVE-2026-140009",
-    "severity": "high",
-    "cvss": "7.5",
-    "relation": "indirect",
-    "fixed_version": "8.23.0",
-    "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
-    "deducts": false
-   },
-   {
     "package": "@modelcontextprotocol/sdk",
     "version": "1.15.1",
     "osv_id": "GHSA-345p-7cg4-v4c7",
@@ -478,10 +430,10 @@
     "deducts": false
    }
   ],
-  "findings_total": 18,
+  "findings_total": 14,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "218d5357b8c37e92c3425aa7c4673d0a2db3a588f6ad8a0f2b86929af1c47765",
- "checked_at": "2026-12-09T02:01:58+00:00",
+ "checked_at": "2026-12-10T02:05:08+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "app.evlek/mcp-server",
  "version": "3.3.4",
  "slug": "app-evlek-mcp-server",
- "scanned_at": "2026-12-09T02:19:08+00:00",
+ "scanned_at": "2026-12-10T02:23:05+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "cf8676aa41e5df96f67432552ee0779b0c48dc0034fdd994af672cc0fe643631",
- "checked_at": "2026-12-09T02:01:58+00:00",
+ "checked_at": "2026-12-10T02:05:08+00:00",
  "findings_tracked_since": "2026-10-10"
 }
