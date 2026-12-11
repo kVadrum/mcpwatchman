@@ -2,7 +2,7 @@
  "name": "ai.framethrower/framethrower",
  "version": "1.2.0",
  "slug": "ai-framethrower-framethrower",
- "scanned_at": "2026-12-10T02:25:34+00:00",
+ "scanned_at": "2026-12-11T02:22:10+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 120 day(s) before 2026-12-10",
+     "detail": "last commit 121 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +118,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 58.9 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 59.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "8b8cc9f2de61a04a001841a8ffe82cc797ebc4ff3217e48ba15d3b83f638669b",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

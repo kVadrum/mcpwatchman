@@ -1,13 +1,13 @@
 {
  "name": "ai.haymon/dbmcp",
- "version": "0.23.0",
+ "version": "0.24.0",
  "slug": "ai-haymon-dbmcp",
- "scanned_at": "2026-12-10T02:24:51+00:00",
+ "scanned_at": "2026-12-11T02:18:50+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/haymon-ai/dbmcp",
- "package": "npm:@haymon-ai/dbmcp@0.23.0",
+ "package": "npm:@haymon-ai/dbmcp@0.24.0",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-10",
+     "detail": "last commit 2 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 6 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 7 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -248,24 +248,24 @@
   }
  },
  "install_resolution": {
-  "status": "ok",
-  "reason": "",
-  "fault": null,
+  "status": "unavailable",
+  "reason": "deps.dev holds no resolved graph for this version",
+  "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-10T02:24:56+00:00",
+  "fetched_at": "2026-12-11T02:18:52+00:00",
   "system": "npm",
   "package": "@haymon-ai/dbmcp",
-  "version": "0.23.0",
-  "nodes": 4,
-  "direct": 4,
+  "version": "0.24.0",
+  "nodes": 0,
+  "direct": 0,
   "skipped_nodes": 0,
   "unresolved": 0,
   "findings": [],
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "131092ec193954f435968eb834f973e010a89e3e2779a7dff70aad97348cc5bc",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "registry_entry_hash": "51deef756c999638a189993f7a7256ff564eaa22214b5cf9848cd352f1bc2be4",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

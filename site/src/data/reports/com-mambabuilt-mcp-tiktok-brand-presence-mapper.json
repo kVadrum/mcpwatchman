@@ -2,7 +2,7 @@
  "name": "com.mambabuilt/mcp-tiktok-brand-presence-mapper",
  "version": "1.2.2",
  "slug": "com-mambabuilt-mcp-tiktok-brand-presence-mapper",
- "scanned_at": "2026-12-10T02:27:06+00:00",
+ "scanned_at": "2026-12-11T02:23:15+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "903b0cfae9a69d15baa34d99a1443fb64d0916eb",
+ "repository_commit": "47d78251e043ddd481401de60b37139f30af73fe",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 2,
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-10",
+     "detail": "last commit 3 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -263,17 +263,17 @@
   }
  },
  "install_resolution": {
-  "status": "unavailable",
-  "reason": "deps.dev holds no resolved graph for this version",
-  "fault": "project",
+  "status": "ok",
+  "reason": "",
+  "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-10T02:27:11+00:00",
+  "fetched_at": "2026-12-11T02:23:20+00:00",
   "system": "npm",
   "package": "@mambalabsdev/mcp-tiktok-brand-presence-mapper",
   "version": "1.2.2",
-  "nodes": 0,
-  "direct": 0,
+  "nodes": 95,
+  "direct": 2,
   "skipped_nodes": 0,
   "unresolved": 0,
   "findings": [],
@@ -281,6 +281,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "25615a4b99242f8c004127a509d6ec0503240468cc220d9ec57bcd2642365670",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

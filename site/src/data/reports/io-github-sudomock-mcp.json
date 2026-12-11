@@ -2,7 +2,7 @@
  "name": "io.github.sudomock/mcp",
  "version": "3.14.0",
  "slug": "io-github-sudomock-mcp",
- "scanned_at": "2026-12-10T02:23:19+00:00",
+ "scanned_at": "2026-12-11T02:20:04+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -143,7 +143,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-10",
+     "detail": "last commit 6 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -167,7 +167,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 5 day(s) ago (by tags), inside `03` \u00a75's 30-day window",
+     "detail": "released 6 day(s) ago (by tags), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -291,7 +291,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-10T02:23:24+00:00",
+  "fetched_at": "2026-12-11T02:20:09+00:00",
   "system": "npm",
   "package": "@sudomock/mcp",
   "version": "3.14.0",
@@ -389,6 +389,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "18bbcd0da4da4ac9a62585a88be562f25999cb663b0e3d8d6cd57cded7e1f74d",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

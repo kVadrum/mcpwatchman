@@ -2,7 +2,7 @@
  "name": "io.github.olgasafonova/nordic-registry-mcp-server",
  "version": "1.0.2",
  "slug": "io-github-olgasafonova-nordic-registry-mcp-server",
- "scanned_at": "2026-12-10T03:00:53+00:00",
+ "scanned_at": "2026-12-11T03:00:37+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -154,7 +154,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-10",
+     "detail": "last commit 4 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 26 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 27 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -217,8 +217,8 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": 24,
-   "reason": "18 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
-   "assessed_weight": "0.5",
+   "reason": "20 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
+   "assessed_weight": "0.47",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -622,6 +622,30 @@
      "deducts": false
     },
     {
+     "label": "golang.org/x/net 0.49.0 \u2014 GO-2026-7051",
+     "detail": "transitive, no CVSS published, fixed in 0.64.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GO-2026-7051",
+     "finding": "golang.org/x/net:GO-2026-7051",
+     "severity": "",
+     "first_seen": "2026-12-11",
+     "deducts": false
+    },
+    {
+     "label": "golang.org/x/net 0.49.0 \u2014 GO-2026-7052",
+     "detail": "transitive, no CVSS published, fixed in 0.64.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GO-2026-7052",
+     "finding": "golang.org/x/net:GO-2026-7052",
+     "severity": "",
+     "first_seen": "2026-12-11",
+     "deducts": false
+    },
+    {
      "label": "golang.org/x/sys 0.40.0 \u2014 GO-2026-5024",
      "detail": "transitive, no CVSS published, fixed in 0.44.0",
      "path": "go.mod",
@@ -735,6 +759,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "636bb1ad87d1f1e4bb12755827454227f6addc0a7ed8c27a2178b38213e3e602",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

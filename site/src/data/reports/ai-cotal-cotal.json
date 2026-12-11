@@ -2,7 +2,7 @@
  "name": "ai.cotal/cotal",
  "version": "1.1.0",
  "slug": "ai-cotal-cotal",
- "scanned_at": "2026-12-10T02:33:48+00:00",
+ "scanned_at": "2026-12-11T02:31:01+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "032c5c5b8b9869e5b58cb756af6bc4d97566098c",
+ "repository_commit": "c966b49266a0bde7b95802afe07e9813da6f9051",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4431,
+ "files_scanned": 4453,
  "files_pruned": 6,
  "axes": {
   "code_safety": {
@@ -26,7 +26,7 @@
    "reason": "6 findings from checks whose precision is not yet measured are listed but not deducted; 17 findings in test code are listed but not deducted; 6 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 20 files could not be parsed and were not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 673,
+   "evidence_omitted": 676,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -251,7 +251,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/daemon-install-native.smoke.ts",
-     "line": 1934,
+     "line": 2095,
      "excerpt": "      const value = shell[key];\n      if (value === undefined) delete process.env[key];\n      else process.env[key] = value;\n    }\n    return serviceHomeMismatch(process.env, () => account);",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -323,7 +323,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/fixture-space-home.smoke.mjs",
-     "line": 33,
+     "line": 38,
      "excerpt": "  for (const key of keys) {\n    if (prior[key] === undefined) delete process.env[key];\n    else process.env[key] = prior[key];\n  }\n}",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -562,6 +562,18 @@
     {
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
+     "path": "implementations/auth/smoke/session-connection-sweep-at-rest.smoke.ts",
+     "line": 57,
+     "excerpt": "  for (const kind of [\"info\", \"walk\", \"ledger\"] as const) {\n    const sel = mine.filter((r) => r.kind === kind);\n    out[kind] = { requests: sel.length, errors: sel.filter((r) => r.failed).length, byName: Object.fromEntries(sweepers(space).map((n) => [n, sel.filter((r) => r.name === n).length])) };\n  }\n  return out;",
+     "url": "",
+     "finding": "mcp-js-prototype-pollution-merge-loop",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
+     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "implementations/auth/smoke/update-participant.fixture.ts",
      "line": 72,
      "excerpt": "    for (const key of pathKeys) {\n      if (prior[key] === undefined) delete process.env[key];\n      else process.env[key] = prior[key];\n    }\n    if (errors.length) throw new AggregateError(errors, \"update participant cleanup failed\");",
@@ -618,18 +630,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "implementations/cli/smoke/artifact-index-restore-live.smoke.ts",
-     "line": 79,
-     "excerpt": "      try {\n        const { config, state } = await jsm.streams.info(name);\n        out[name] = { messages: state.messages, allowDirect: config.allow_direct, storage: String(config.storage), history: config.max_msgs_per_subject, maxBytes: config.max_bytes };\n      } catch { out[name] = null; }\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -670,7 +670,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:421; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1106; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2477 more matches",
+     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:421; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1106; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2479 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-10",
+     "detail": "last commit 0 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 1.9 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 2.4 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a83369f94b30aad80c489e9f0e10065848a1e2922216a411cce49631e8bddbea",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "com.mnemopay/gridstamp",
  "version": "1.4.2",
  "slug": "com-mnemopay-gridstamp",
- "scanned_at": "2026-12-10T02:48:10+00:00",
+ "scanned_at": "2026-12-11T02:45:55+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -253,7 +253,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-10T02:48:11+00:00",
+  "fetched_at": "2026-12-11T02:45:56+00:00",
   "system": "npm",
   "package": "gridstamp",
   "version": "1.4.2",
@@ -261,48 +261,11 @@
   "direct": 8,
   "skipped_nodes": 0,
   "unresolved": 0,
-  "findings": [
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-ghv9-86vm-4v8m",
-    "cve_id": "CVE-2026-137199",
-    "severity": "critical",
-    "cvss": "9.2",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
-    "deducts": false
-   },
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-m6qr-m48x-3xhh",
-    "cve_id": "CVE-2026-137198",
-    "severity": "high",
-    "cvss": "8.3",
-    "relation": "indirect",
-    "fixed_version": "7.1.0",
-    "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
-    "deducts": false
-   },
-   {
-    "package": "cross-spawn",
-    "version": "7.0.6",
-    "osv_id": "GHSA-w3gc-668g-rf8f",
-    "cve_id": "CVE-2026-137197",
-    "severity": "high",
-    "cvss": "8.1",
-    "relation": "indirect",
-    "fixed_version": "7.1.1",
-    "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
-    "deducts": false
-   }
-  ],
-  "findings_total": 3,
+  "findings": [],
+  "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "43f9f39150991b06ec3b80c24a74073a67bf3ee9030ee94c5b1ba3680ed7ed32",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -1,8 +1,8 @@
 {
  "name": "io.usefulapi/youcanbookme",
- "version": "1.44.1",
+ "version": "1.45.0",
  "slug": "io-usefulapi-youcanbookme",
- "scanned_at": "2026-12-10T02:24:45+00:00",
+ "scanned_at": "2026-12-11T02:18:46+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "f585d07ad35c6166181bfd7e71a6dced322987ba",
+ "repository_commit": "c504bca438aa4983772c73d25e40b06de6bd81b5",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 0,
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-10",
+     "detail": "last commit 2 day(s) before 2026-12-11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +118,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 32.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 33.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,7 +251,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "af697d1c3031487ec47eeb7617c2fa06892903b9dbef6a0ca91977e7392c9687",
- "checked_at": "2026-12-10T02:05:08+00:00",
+ "registry_entry_hash": "653d2c5baf09003b17779cf399e774145e70976a81d7809fb75e441e5eb58190",
+ "checked_at": "2026-12-11T02:02:07+00:00",
  "findings_tracked_since": "2026-10-10"
 }
