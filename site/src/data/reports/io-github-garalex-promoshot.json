@@ -2,7 +2,7 @@
  "name": "io.github.GarAlex/promoshot",
  "version": "0.9.1",
  "slug": "io-github-garalex-promoshot",
- "scanned_at": "2026-12-11T02:21:50+00:00",
+ "scanned_at": "2026-12-12T02:25:06+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -525,7 +525,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 8 day(s) before 2026-12-11",
+     "detail": "last commit 9 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -537,7 +537,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 98.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 99.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -549,7 +549,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 8 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 9 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1078,6 +1078,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "28ca9858c52271b08b34e5918f5f5bd57fa4ee935b6a90dfa39331030bdf9446",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

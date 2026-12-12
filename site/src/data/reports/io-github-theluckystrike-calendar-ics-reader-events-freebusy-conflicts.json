@@ -2,7 +2,7 @@
  "name": "io.github.theluckystrike/calendar-ics-reader-events-freebusy-conflicts",
  "version": "0.23.0",
  "slug": "io-github-theluckystrike-calendar-ics-reader-events-freebusy-conflicts",
- "scanned_at": "2026-12-11T03:07:37+00:00",
+ "scanned_at": "2026-12-12T03:10:11+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "29c2f707310c04cd0c7b707af5dacb884b6e8e6cb6e723d350c2aa5b3fb3a0f9",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

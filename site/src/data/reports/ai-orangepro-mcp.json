@@ -1,13 +1,13 @@
 {
  "name": "ai.orangepro/mcp",
- "version": "0.2.64",
+ "version": "0.2.65",
  "slug": "ai-orangepro-mcp",
- "scanned_at": "2026-12-11T02:19:26+00:00",
+ "scanned_at": "2026-12-12T02:21:11+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/OrangeproAI/orangepro-mcp",
- "package": "npm:@orangepro/mcp-server@0.2.64",
+ "package": "npm:@orangepro/mcp-server@0.2.65",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
@@ -104,7 +104,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-11",
+     "detail": "last commit 1 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -128,7 +128,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -176,7 +176,7 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 8,
+   "score": 18,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -185,7 +185,7 @@
    "evidence": [
     {
      "label": "license",
-     "detail": "package.json declares 'MIT' but no LICENSE file ships with the source",
+     "detail": "LICENSE present with no SPDX-License-Identifier tag; identified as 'MIT' from its text",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -247,24 +247,24 @@
   }
  },
  "install_resolution": {
-  "status": "ok",
-  "reason": "",
-  "fault": null,
+  "status": "unavailable",
+  "reason": "deps.dev holds no resolved graph for this version",
+  "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-11T02:19:28+00:00",
+  "fetched_at": "2026-12-12T02:21:15+00:00",
   "system": "npm",
   "package": "@orangepro/mcp-server",
-  "version": "0.2.64",
-  "nodes": 99,
-  "direct": 1,
+  "version": "0.2.65",
+  "nodes": 0,
+  "direct": 0,
   "skipped_nodes": 0,
   "unresolved": 0,
   "findings": [],
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "b76d640e1cdec8d9a80951cd2eda0d505b328dc92ab109ed13529555a36aee58",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "registry_entry_hash": "b9d8af63ba522e1b10b654bad820613b2d3bee8a0aafc77e51e9417364616c84",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

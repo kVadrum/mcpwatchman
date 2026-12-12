@@ -2,7 +2,7 @@
  "name": "io.github.lexbritten/probe",
  "version": "0.1.0",
  "slug": "io-github-lexbritten-probe",
- "scanned_at": "2026-12-11T02:58:32+00:00",
+ "scanned_at": "2026-12-12T03:01:12+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 101 day(s) before 2026-12-11",
+     "detail": "last commit 102 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5b37195608ba051265e2af8c372b8b97be13a2a726f2c3f2e777f5e065bfdf9c",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

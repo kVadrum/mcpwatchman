@@ -2,7 +2,7 @@
  "name": "com.clauxel.chromedevtoolsmcp/chromedevtoolsmcp-mcp",
  "version": "1.0.0",
  "slug": "com-clauxel-chromedevtoolsmcp-chromedevtoolsmcp-mcp",
- "scanned_at": "2026-12-11T02:44:51+00:00",
+ "scanned_at": "2026-12-12T02:47:56+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 200 day(s) before 2026-12-11",
+     "detail": "last commit 201 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c8b40380c883bf3eb96d7589ef2942bee40b8e989ddf7b9d606b2ab8d19081ee",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

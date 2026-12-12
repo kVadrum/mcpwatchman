@@ -2,7 +2,7 @@
  "name": "io.github.Ninjabeam20/sportiq-mcp",
  "version": "0.4.1",
  "slug": "io-github-ninjabeam20-sportiq-mcp",
- "scanned_at": "2026-12-11T02:18:53+00:00",
+ "scanned_at": "2026-12-12T02:22:05+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-11",
+     "detail": "last commit 2 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -130,7 +130,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -256,7 +256,7 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-11T02:18:58+00:00",
+  "fetched_at": "2026-12-12T02:22:10+00:00",
   "system": "PyPI",
   "package": "sportiq-mcp",
   "version": "0.4.1",
@@ -269,6 +269,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "9c2003e5ce6babd9d2f51cf80bd2ba862def351cc5a0d6279ff095f6f398d247",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -1,20 +1,20 @@
 {
  "name": "com.mambabuilt/mcp-clay-to-instantly-smartlead-push",
- "version": "1.3.1",
+ "version": "1.3.3",
  "slug": "com-mambabuilt-mcp-clay-to-instantly-smartlead-push",
- "scanned_at": "2026-12-11T02:45:40+00:00",
+ "scanned_at": "2026-12-12T02:21:31+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/mambalabsdev/mcp-clay-to-instantly-smartlead-push",
- "package": "npm:@mambalabsdev/mcp-clay-to-instantly-smartlead-push@1.3.1",
+ "package": "npm:@mambalabsdev/mcp-clay-to-instantly-smartlead-push@1.3.3",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
- "transport": "stdio",
+ "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "898b6688be1b945931fb4c6ff10dbf1a3438f725",
+ "repository_commit": "8ffaa677d2c41a47f24e602f44a5ee298a2509db",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 1,
@@ -23,7 +23,7 @@
   "code_safety": {
    "axis": "code_safety",
    "score": 100,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release",
+   "reason": "scored on the declared repository at version 1.3.3, because the published package carries its code only as build output, which is not read as the server's own source",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -32,9 +32,9 @@
   },
   "auth_posture": {
    "axis": "auth_posture",
-   "score": 100,
+   "score": 80,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.25",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -43,7 +43,7 @@
    "evidence": [
     {
      "label": "authentication_model",
-     "detail": "stdio transport: the client launches the server as a subprocess, so the OS process boundary is the auth boundary \u2014 `03` \u00a74 does not penalise absent auth here",
+     "detail": "source was fetched but every file in it was oversized, unreadable or excluded, so no source text could be read, and no credential header is declared. An undeclared header is not an absent one \u2014 measured 2026-09-15, only 10 of 100 remotes declare one at all \u2014 so `03` \u00a74's \"no authentication\" band is not established.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -55,7 +55,7 @@
     },
     {
      "label": "transport_security",
-     "detail": "declared transport: stdio \u2014 launched as a subprocess by the client, so the security boundary is the client process, not a network port (`03` \u00a74)",
+     "detail": "declared endpoint(s) are HTTPS: https://mcp.mambabuilt.com/clay-to-instantly-smartlead-push/mcp; scored 80, not 100: `03` \u00a74 reserves 100 for HTTPS *with HSTS*, and an HSTS header can only be seen by connecting, which `04` \u00a79 does not do. This is an unverifiable band, not an observed absence.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-11",
+     "detail": "last commit 2 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,37 +250,24 @@
   }
  },
  "install_resolution": {
-  "status": "ok",
-  "reason": "",
-  "fault": null,
+  "status": "unavailable",
+  "reason": "deps.dev holds no resolved graph for this version",
+  "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-11T02:45:45+00:00",
+  "fetched_at": "2026-12-12T02:21:34+00:00",
   "system": "npm",
   "package": "@mambalabsdev/mcp-clay-to-instantly-smartlead-push",
-  "version": "1.3.1",
-  "nodes": 95,
-  "direct": 2,
+  "version": "1.3.3",
+  "nodes": 0,
+  "direct": 0,
   "skipped_nodes": 0,
   "unresolved": 0,
-  "findings": [
-   {
-    "package": "zod",
-    "version": "3.25.76",
-    "osv_id": "GHSA-mrhx-c7xc-m3w5",
-    "cve_id": "CVE-2023-54404",
-    "severity": "high",
-    "cvss": "8.2",
-    "relation": "direct",
-    "fixed_version": "4.6.6",
-    "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
-    "deducts": false
-   }
-  ],
-  "findings_total": 1,
+  "findings": [],
+  "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "194249387f284d0742d07362cf3b9315fd27a83f6215f7b978608230d424843e",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "registry_entry_hash": "b6f4ca98486436ad25b0da954daba4db7d0124ea15a04700c5eb3c5f60e089b1",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

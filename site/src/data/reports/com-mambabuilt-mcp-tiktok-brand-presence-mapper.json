@@ -1,8 +1,8 @@
 {
  "name": "com.mambabuilt/mcp-tiktok-brand-presence-mapper",
- "version": "1.2.2",
+ "version": "1.2.3",
  "slug": "com-mambabuilt-mcp-tiktok-brand-presence-mapper",
- "scanned_at": "2026-12-11T02:23:15+00:00",
+ "scanned_at": "2026-12-12T02:21:25+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -11,10 +11,10 @@
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
- "transport": "stdio",
+ "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "47d78251e043ddd481401de60b37139f30af73fe",
+ "repository_commit": "e47d1d5c60d4efd38df2127546bd40d064c558de",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 2,
@@ -45,9 +45,9 @@
   },
   "auth_posture": {
    "axis": "auth_posture",
-   "score": 100,
+   "score": 80,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.25",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -56,7 +56,7 @@
    "evidence": [
     {
      "label": "authentication_model",
-     "detail": "stdio transport: the client launches the server as a subprocess, so the OS process boundary is the auth boundary \u2014 `03` \u00a74 does not penalise absent auth here",
+     "detail": "source was fetched but every file in it was oversized, unreadable or excluded, so no source text could be read, and no credential header is declared. An undeclared header is not an absent one \u2014 measured 2026-09-15, only 10 of 100 remotes declare one at all \u2014 so `03` \u00a74's \"no authentication\" band is not established.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -68,7 +68,7 @@
     },
     {
      "label": "transport_security",
-     "detail": "declared transport: stdio \u2014 launched as a subprocess by the client, so the security boundary is the client process, not a network port (`03` \u00a74)",
+     "detail": "declared endpoint(s) are HTTPS: https://mcp.mambabuilt.com/tiktok-brand-presence-mapper/mcp; scored 80, not 100: `03` \u00a74 reserves 100 for HTTPS *with HSTS*, and an HSTS header can only be seen by connecting, which `04` \u00a79 does not do. This is an unverifiable band, not an observed absence.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-11",
+     "detail": "last commit 1 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -268,7 +268,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-11T02:23:20+00:00",
+  "fetched_at": "2026-12-12T02:21:30+00:00",
   "system": "npm",
   "package": "@mambalabsdev/mcp-tiktok-brand-presence-mapper",
   "version": "1.2.2",
@@ -280,7 +280,7 @@
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "25615a4b99242f8c004127a509d6ec0503240468cc220d9ec57bcd2642365670",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "registry_entry_hash": "1b2bdc34ed8c9e374508321facd6a60a7f537e43f9c52999c2c71a7678fb726e",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.mcp-dir/ecrvsp_processos_crlve-mcp",
  "version": "0.1.0",
  "slug": "io-github-mcp-dir-ecrvsp-processos-crlve-mcp",
- "scanned_at": "2026-12-11T02:59:12+00:00",
+ "scanned_at": "2026-12-12T03:01:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 113 day(s) before 2026-12-11",
+     "detail": "last commit 114 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5c2785089d86bf9c22105fcab4ab0610e335150695542b8fe18725ad1b58871c",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "ai.oobeprotocol.sap.mcp/sap-mcp",
  "version": "0.7.1",
  "slug": "ai-oobeprotocol-sap-mcp-sap-mcp",
- "scanned_at": "2026-12-11T02:41:32+00:00",
+ "scanned_at": "2026-12-12T02:44:39+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -94,9 +94,9 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 69,
+   "score": 81,
    "reason": "",
-   "assessed_weight": "0.75",
+   "assessed_weight": "0.9",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 61 day(s) before 2026-12-11",
+     "detail": "last commit 1 day(s) before 2026-12-12",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 5 issue(s) in the last 6 months: 56.7 day(s) to first maintainer comment",
+     "detail": "median over 5 issue(s) in the last 6 months: 57.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 87 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 88 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "this repository's 12-month history is longer than the bounded walk `04` \u00a77 performs, and the authors found so far span more than one of `03` \u00a75's bands. A limit of ours, not a finding about the server.",
+     "detail": "3 authors with >= 5 commits in 12 months",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -255,11 +255,11 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-11T02:41:37+00:00",
+  "fetched_at": "2026-12-12T02:44:45+00:00",
   "system": "npm",
   "package": "@oobe-protocol-labs/sap-mcp-server",
   "version": "0.7.1",
-  "nodes": 485,
+  "nodes": 486,
   "direct": 30,
   "skipped_nodes": 0,
   "unresolved": 0,
@@ -473,6 +473,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "101a8f2896ac12f1d91a070c68bde73806f753ff1af794d105feb33262f63f0c",
- "checked_at": "2026-12-11T02:02:07+00:00",
+ "checked_at": "2026-12-12T02:04:19+00:00",
  "findings_tracked_since": "2026-10-10"
 }
