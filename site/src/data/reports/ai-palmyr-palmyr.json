@@ -2,7 +2,7 @@
  "name": "ai.palmyr/palmyr",
  "version": "1.0.0",
  "slug": "ai-palmyr-palmyr",
- "scanned_at": "2026-12-12T02:45:23+00:00",
+ "scanned_at": "2026-12-13T02:50:45+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -694,7 +694,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 69,
+   "score": 61,
    "reason": "",
    "assessed_weight": "0.75",
    "fault": null,
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 90 day(s) before 2026-12-12",
+     "detail": "last commit 91 day(s) before 2026-12-13",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -717,7 +717,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 5 issue(s) in the last 6 months: 44.1 day(s) to first maintainer comment",
+     "detail": "median over 5 issue(s) in the last 6 months: 45.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 5 days (by releases), last release 202 day(s) ago",
+     "detail": "median release gap 5 days (by releases), last release 203 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1452,6 +1452,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "24228425623c8604af5af708b549778b9bd48509a3b41eaf21bbe066ed1a2f64",
- "checked_at": "2026-12-12T02:04:19+00:00",
+ "checked_at": "2026-12-13T02:07:42+00:00",
  "findings_tracked_since": "2026-10-10"
 }

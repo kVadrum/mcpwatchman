@@ -2,7 +2,7 @@
  "name": "com.mambabuilt/mcp-clay-to-instantly-smartlead-push",
  "version": "1.3.3",
  "slug": "com-mambabuilt-mcp-clay-to-instantly-smartlead-push",
- "scanned_at": "2026-12-12T02:21:31+00:00",
+ "scanned_at": "2026-12-13T02:25:40+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -93,9 +93,9 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 83,
+   "score": 88,
    "reason": "",
-   "assessed_weight": "0.45",
+   "assessed_weight": "0.65",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-12",
+     "detail": "last commit 2 day(s) before 2026-12-13",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "a release exists but fewer than two fall inside `03` \u00a75's 12-month window, so no median gap can be taken \u2014 and \u00a75's remaining bands are all defined on that median. A limit of the methodology, not of this repository.",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,24 +250,37 @@
   }
  },
  "install_resolution": {
-  "status": "unavailable",
-  "reason": "deps.dev holds no resolved graph for this version",
-  "fault": "project",
+  "status": "ok",
+  "reason": "",
+  "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-12T02:21:34+00:00",
+  "fetched_at": "2026-12-13T02:25:44+00:00",
   "system": "npm",
   "package": "@mambalabsdev/mcp-clay-to-instantly-smartlead-push",
   "version": "1.3.3",
-  "nodes": 0,
-  "direct": 0,
+  "nodes": 95,
+  "direct": 2,
   "skipped_nodes": 0,
   "unresolved": 0,
-  "findings": [],
-  "findings_total": 0,
+  "findings": [
+   {
+    "package": "zod",
+    "version": "3.25.76",
+    "osv_id": "GHSA-mrhx-c7xc-m3w5",
+    "cve_id": "CVE-2023-54404",
+    "severity": "high",
+    "cvss": "8.2",
+    "relation": "direct",
+    "fixed_version": "4.6.6",
+    "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
+    "deducts": false
+   }
+  ],
+  "findings_total": 1,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b6f4ca98486436ad25b0da954daba4db7d0124ea15a04700c5eb3c5f60e089b1",
- "checked_at": "2026-12-12T02:04:19+00:00",
+ "checked_at": "2026-12-13T02:07:42+00:00",
  "findings_tracked_since": "2026-10-10"
 }

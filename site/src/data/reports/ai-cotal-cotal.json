@@ -2,7 +2,7 @@
  "name": "ai.cotal/cotal",
  "version": "1.1.0",
  "slug": "ai-cotal-cotal",
- "scanned_at": "2026-12-12T02:33:41+00:00",
+ "scanned_at": "2026-12-13T02:38:33+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "b811ff724af7f7038548ff5aa20eff0a5b9a8ed5",
+ "repository_commit": "bc69d2aece54058cf53169eac81b90176654bd1e",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4499,
+ "files_scanned": 4532,
  "files_pruned": 6,
  "axes": {
   "code_safety": {
@@ -26,7 +26,7 @@
    "reason": "6 findings from checks whose precision is not yet measured are listed but not deducted; 17 findings in test code are listed but not deducted; 6 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 20 files could not be parsed and were not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 679,
+   "evidence_omitted": 680,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 0 day(s) before 2026-12-12",
+     "detail": "last commit 0 day(s) before 2026-12-13",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 3.3 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 4.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 0 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a83369f94b30aad80c489e9f0e10065848a1e2922216a411cce49631e8bddbea",
- "checked_at": "2026-12-12T02:04:19+00:00",
+ "checked_at": "2026-12-13T02:07:42+00:00",
  "findings_tracked_since": "2026-10-10"
 }
