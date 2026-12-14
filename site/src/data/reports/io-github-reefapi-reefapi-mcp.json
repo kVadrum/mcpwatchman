@@ -2,7 +2,7 @@
  "name": "io.github.reefapi/reefapi-mcp",
  "version": "1.27.2",
  "slug": "io-github-reefapi-reefapi-mcp",
- "scanned_at": "2026-12-13T03:10:23+00:00",
+ "scanned_at": "2026-12-14T03:04:54+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d229d7f7c4383a03e19bb88d8f00ce67b77451c76cd2a76c9d078124348d8d40",
- "checked_at": "2026-12-13T02:07:42+00:00",
+ "checked_at": "2026-12-14T02:02:49+00:00",
  "findings_tracked_since": "2026-10-10"
 }
