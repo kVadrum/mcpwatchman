@@ -1,49 +1,74 @@
 {
  "name": "ai.painspotter/painspotter",
- "version": "1.0.0",
+ "version": "1.1.0",
  "slug": "ai-painspotter-painspotter",
- "scanned_at": "2026-12-14T02:47:31+00:00",
+ "scanned_at": "2026-12-15T02:27:32+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
- "ruleset_version": "",
- "repository_url": "https://github.com/archoor/reddit-insight",
+ "ruleset_version": "0.1.4",
+ "repository_url": "https://github.com/archoor/painspotter-mcp",
  "package": "",
- "source_state": "unreachable",
- "source_subject": "repository",
- "source_reason": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+ "source_state": "fetched",
+ "source_subject": "",
+ "source_reason": "",
  "transport": "streamable-http",
  "transport_mismatch": false,
- "ref_matched_version": null,
- "repository_commit": null,
+ "ref_matched_version": true,
+ "repository_commit": "dce49462db598c95130632bedb2bafee7d877179",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 0,
+ "files_scanned": 1,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": null,
-   "reason": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
-   "assessed_weight": "0",
-   "fault": "publisher",
+   "score": 91,
+   "reason": "",
+   "assessed_weight": "1",
+   "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
-   "evidence": []
+   "evidence": [
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "painspotter_mcp.py",
+     "line": 76,
+     "excerpt": "        )\n    url = f\"{API_BASE}/api/v1{path}\"\n    resp = httpx.get(url, params=params, headers={\"X-API-Key\": API_KEY}, timeout=15)\n    if resp.status_code == 401:\n        raise PermissionError(\"API key \u65e0\u6548\u6216\u5df2\u64a4\u9500\uff0c\u8bf7\u68c0\u67e5 PAINSPOTTER_API_KEY\u3002\")",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "painspotter_mcp.py",
+     "line": 95,
+     "excerpt": "    \"\"\"\n    url = f\"{API_BASE}{path}\"\n    resp = httpx.get(url, params=params, timeout=15)\n    resp.raise_for_status()\n    return resp.json()",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    }
+   ]
   },
   "auth_posture": {
    "axis": "auth_posture",
-   "score": 80,
+   "score": 84,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.8",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
-    "publisher"
+    "project"
    ],
    "evidence": [
     {
      "label": "authentication_model",
-     "detail": "registry declares required credential header(s): X-API-Key; scored 80, not 100: `03` \u00a74's top band also requires that the server REFUSE an uncredentialed request, which cannot be established without connecting (`04` \u00a79). The requirement is declared; its enforcement is unverified.",
+     "detail": "credential requirement present; enforcement partially evidenced",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -55,7 +80,7 @@
     },
     {
      "label": "transport_security",
-     "detail": "declared endpoint(s) are HTTPS: https://painspotter.ai/mcp; scored 80, not 100: `03` \u00a74 reserves 100 for HTTPS *with HSTS*, and an HSTS header can only be seen by connecting, which `04` \u00a79 does not do. This is an unverifiable band, not an observed absence.",
+     "detail": "declared endpoint(s) are HTTPS: https://painspotter.ai/mcp/; scored 80, not 100: `03` \u00a74 reserves 100 for HTTPS *with HSTS*, and an HSTS header can only be seen by connecting, which `04` \u00a79 does not do. This is an unverifiable band, not an observed absence.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -67,7 +92,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "no source was fetched, so there is nothing to scan for committed credentials",
+     "detail": "detect-secrets matched 2 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at README.md:41; Secret Keyword at painspotter_mcp.py:28",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -79,7 +104,7 @@
     },
     {
      "label": "authorization_granularity",
-     "detail": "no source was fetched, so neither the tool count nor any access-control logic can be read",
+     "detail": "4 tool registrations with conditional access logic present in the same source",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -93,10 +118,10 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": null,
-   "reason": "this server's declared repository could not be read through the GitHub API, so `03` \u00a75's maintenance signals were not retrieved \u2014 note that a private repository and an absent one are indistinguishable from outside",
-   "assessed_weight": "0",
-   "fault": "publisher",
+   "score": 52,
+   "reason": "",
+   "assessed_weight": "0.65",
+   "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
     "project",
@@ -105,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "no last-commit date was retrieved for this repository",
+     "detail": "last commit 183 day(s) before 2026-12-15",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +142,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "no issue-response median was retrieved. An unanswered issue scores 0 under `03` \u00a75, but an absent measurement is not an unanswered issue.",
+     "detail": "this repository has no issues `03` \u00a75's window covers. An unanswered issue scores 0 under \u00a75, but a repository with no issues filed has not failed to answer one.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "no release history was retrieved for this repository",
+     "detail": "median release gap 11 days (by releases), last release 183 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +166,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "no contributor history was retrieved for this repository",
+     "detail": "sole maintainer, and no commit in over 90 days",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -168,7 +193,7 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+   "reason": "no lockfile in the fetched source; dependency versions are unresolved, so no vulnerability can be attributed",
    "assessed_weight": "0",
    "fault": "publisher",
    "evidence_omitted": 0,
@@ -177,18 +202,16 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": null,
-   "reason": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
-   "assessed_weight": "0",
-   "fault": "publisher",
+   "score": 43,
+   "reason": "",
+   "assessed_weight": "1",
+   "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [
-    "publisher"
-   ],
+   "unmeasured_faults": [],
    "evidence": [
     {
      "label": "license",
-     "detail": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+     "detail": "LICENSE present with no SPDX-License-Identifier tag; identified as 'MIT' from its text",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -200,7 +223,7 @@
     },
     {
      "label": "readme_quality",
-     "detail": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+     "detail": "README.md: installation instructions (+25), configuration documented (+25), exposed tools or resources enumerated (+30), states what the server does in the first 200 words (+20)",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -212,7 +235,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -224,7 +247,7 @@
     },
     {
      "label": "changelog",
-     "detail": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+     "detail": "no CHANGELOG in the fetched source. `03` \u00a77's partial credit for tagged releases carrying release notes is not applied here \u2014 that needs the forge API, which this check does not call",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -236,7 +259,7 @@
     },
     {
      "label": "security_contact",
-     "detail": "the repository this server declares (https://github.com/archoor/reddit-insight) is not publicly reachable, so its documentation could not be read \u2014 note that a private repository and an absent one are indistinguishable from outside",
+     "detail": "no SECURITY.md and no disclosure contact in the README, so a finder has no route to report a vulnerability privately",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +273,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "70dce29dfae7ea4b3d935e0b80f96947deb0eb08f4afcccb8d86a90598d0a0e7",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "registry_entry_hash": "7235f0730bd7cd96e19239197bc3ff53793791a9df335b648dd3496fc86da236",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.sandraschi/leanforge-mcp",
  "version": "0.1.1",
  "slug": "io-github-sandraschi-leanforge-mcp",
- "scanned_at": "2026-12-14T03:08:13+00:00",
+ "scanned_at": "2026-12-15T03:12:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -226,7 +226,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2026-12-14",
+     "detail": "last commit 1 day(s) before 2026-12-15",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -238,7 +238,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "this repository has no issues `03` \u00a75's window covers. An unanswered issue scores 0 under \u00a75, but a repository with no issues filed has not failed to answer one.",
+     "detail": "every issue read was filed by the project itself (1 by its maintainers or bots), so none is someone outside waiting for an answer, and `03` \u00a75's question \u2014 will anyone read an issue I file? \u2014 has nothing to measure.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +250,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 51 days (by releases), last release 56 day(s) ago",
+     "detail": "median release gap 51 days (by releases), last release 57 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -973,6 +973,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "2e4dfb54db5f0c19d12ba43ec674d937e7d983e461bf1ae500dddf3fab54ed4e",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.shashwatgtm/revenue-enablement-mcp",
  "version": "1.2.33",
  "slug": "io-github-shashwatgtm-revenue-enablement-mcp",
- "scanned_at": "2026-12-14T02:28:01+00:00",
+ "scanned_at": "2026-12-15T02:33:57+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -254,7 +254,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-14T02:28:08+00:00",
+  "fetched_at": "2026-12-15T02:34:04+00:00",
   "system": "npm",
   "package": "@shashwatgtmalpha/revenue-enablement-mcp",
   "version": "1.2.33",
@@ -267,6 +267,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "29d9bd93a9b15f9c80aaf8ab3ea7e5ffb0adef1788005515a83faf7d80afd2ea",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "com.octoparse/octoparse-mcp",
  "version": "1.0.0",
  "slug": "com-octoparse-octoparse-mcp",
- "scanned_at": "2026-12-14T02:51:06+00:00",
+ "scanned_at": "2026-12-15T02:54:56+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "3906b5edb3a7b638f0772cae6b911bf3a6d47bb9",
+ "repository_commit": "e65e625821999c600ede3950e3a1173ded422a5a",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 80,
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 139 day(s) before 2026-12-14",
+     "detail": "last commit 140 day(s) before 2026-12-15",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -865,6 +865,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "ccb4bb0bdbb9df2869fccfcab9375ffaf727616afaf27def65a86f3f00ae7eee",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }

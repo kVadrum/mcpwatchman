@@ -1,20 +1,20 @@
 {
  "name": "ai.arpi/arpi-mcp",
- "version": "1.0.0",
+ "version": "2.0.0",
  "slug": "ai-arpi-arpi-mcp",
- "scanned_at": "2026-12-14T02:31:40+00:00",
+ "scanned_at": "2026-12-15T02:27:20+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
- "repository_url": "https://github.com/arpi-ai/arpi-mcp",
+ "repository_url": "",
  "package": "",
- "source_state": "fetched",
+ "source_state": "not_declared",
  "source_subject": "",
- "source_reason": "",
+ "source_reason": "this server declares no source we know how to fetch",
  "transport": "streamable-http",
  "transport_mismatch": false,
- "ref_matched_version": false,
- "repository_commit": "2bc4d463b832257a5dfa165b70074d397453abd3",
+ "ref_matched_version": null,
+ "repository_commit": null,
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 0,
@@ -23,7 +23,7 @@
   "code_safety": {
    "axis": "code_safety",
    "score": null,
-   "reason": "the source this server declares holds no code \u2014 only documentation, configuration or data files \u2014 so there was nothing to scan (the ruleset covers python, javascript, typescript and go)",
+   "reason": "this server declares no source we know how to fetch",
    "assessed_weight": "0",
    "fault": "publisher",
    "evidence_omitted": 0,
@@ -32,19 +32,18 @@
   },
   "auth_posture": {
    "axis": "auth_posture",
-   "score": 89,
+   "score": 80,
    "reason": "",
-   "assessed_weight": "0.45",
+   "assessed_weight": "0.25",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
-    "project",
     "publisher"
    ],
    "evidence": [
     {
      "label": "authentication_model",
-     "detail": "no authentication appears in the source we fetched, but this server's network endpoint is a hosted remote, whose authentication can be enforced in front of its code \u2014 and no credential header is declared. An undeclared header is not an absent one, so `03` \u00a74's \"no authentication\" band is not established.",
+     "detail": "no source was fetched, and no credential header is declared. An undeclared header is not an absent one \u2014 measured 2026-09-15, only 10 of 100 remotes declare one at all \u2014 so `03` \u00a74's \"no authentication\" band is not established.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -68,7 +67,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "no committed credential found, and no environment variable with a credential-shaped name is read anywhere in the source",
+     "detail": "no source was fetched, so there is nothing to scan for committed credentials",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -80,7 +79,7 @@
     },
     {
      "label": "authorization_granularity",
-     "detail": "no tool registration was recognised anywhere in the source. An MCP server registers tools by definition, so this is a gap in our detection rather than a server with none, and `03` \u00a74's threshold cannot be applied to it.",
+     "detail": "no source was fetched, so neither the tool count nor any access-control logic can be read",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -94,10 +93,10 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 32,
-   "reason": "",
-   "assessed_weight": "0.7",
-   "fault": null,
+   "score": null,
+   "reason": "this server declares no repository, so `03` \u00a75's forge signals have nothing to read",
+   "assessed_weight": "0",
+   "fault": "publisher",
    "evidence_omitted": 0,
    "unmeasured_faults": [
     "project",
@@ -106,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 159 day(s) before 2026-12-14",
+     "detail": "no last-commit date was retrieved for this repository",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 63.8 day(s) to first maintainer comment",
+     "detail": "no issue-response median was retrieved. An unanswered issue scores 0 under `03` \u00a75, but an absent measurement is not an unanswered issue.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -130,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "this repository publishes neither releases nor version tags",
+     "detail": "no release history was retrieved for this repository",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (1 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
+     "detail": "no contributor history was retrieved for this repository",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -169,7 +168,7 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "the source this server declares holds no code and no dependency manifest, so there is no dependency to check",
+   "reason": "this server declares no source we know how to fetch",
    "assessed_weight": "0",
    "fault": "publisher",
    "evidence_omitted": 0,
@@ -178,16 +177,18 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 19,
-   "reason": "",
-   "assessed_weight": "1",
-   "fault": null,
+   "score": null,
+   "reason": "this server declares no source we know how to fetch",
+   "assessed_weight": "0",
+   "fault": "publisher",
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "publisher"
+   ],
    "evidence": [
     {
      "label": "license",
-     "detail": "no LICENSE file and no license field in any package manifest \u2014 `03` \u00a77: without a license, a consumer has no grant to use the server at all",
+     "detail": "this server declares no source we know how to fetch",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -199,7 +200,7 @@
     },
     {
      "label": "readme_quality",
-     "detail": "README.md: installation instructions (+25), exposed tools or resources enumerated (+30), states what the server does in the first 200 words (+20)",
+     "detail": "this server declares no source we know how to fetch",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -211,7 +212,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "this server declares no source we know how to fetch",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -223,7 +224,7 @@
     },
     {
      "label": "changelog",
-     "detail": "no CHANGELOG in the fetched source. `03` \u00a77's partial credit for tagged releases carrying release notes is not applied here \u2014 that needs the forge API, which this check does not call",
+     "detail": "this server declares no source we know how to fetch",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -235,7 +236,7 @@
     },
     {
      "label": "security_contact",
-     "detail": "no SECURITY.md and no disclosure contact in the README, so a finder has no route to report a vulnerability privately",
+     "detail": "this server declares no source we know how to fetch",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -249,7 +250,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "8eae56122c0bd5eb6052d8682901a75815c9a474e7baf3e2583aea24698ec3d5",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "registry_entry_hash": "933ca9c92ddb9ff5dfb3d88c4b2e4573ba2c2ecfad516f7c721d496609aa7a3a",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }

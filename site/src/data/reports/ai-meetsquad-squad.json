@@ -1,8 +1,8 @@
 {
  "name": "ai.meetsquad/squad",
- "version": "4.3.3",
+ "version": "4.3.4",
  "slug": "ai-meetsquad-squad",
- "scanned_at": "2026-12-14T02:45:55+00:00",
+ "scanned_at": "2026-12-15T02:27:25+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "cfe3ed346a4707368ad0de3e046fc666653340c6",
+ "repository_commit": "fd7c8ea782493f5c31a209563c6ee88ee75d34bc",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 63,
@@ -80,7 +80,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 543 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at .github/workflows/secret-scan.yml:35; Base64 High Entropy String at pnpm-lock.yaml:99; Base64 High Entropy String at pnpm-lock.yaml:104; Base64 High Entropy String at pnpm-lock.yaml:108; Base64 High Entropy String at pnpm-lock.yaml:112; Base64 High Entropy String at pnpm-lock.yaml:116; Base64 High Entropy String at pnpm-lock.yaml:120; Base64 High Entropy String at pnpm-lock.yaml:124; Base64 High Entropy String at pnpm-lock.yaml:128; Base64 High Entropy String at pnpm-lock.yaml:132; \u2026and 533 more matches",
+     "detail": "detect-secrets matched 600 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at .github/workflows/secret-scan.yml:35; Base64 High Entropy String at pnpm-lock.yaml:103; Base64 High Entropy String at pnpm-lock.yaml:108; Base64 High Entropy String at pnpm-lock.yaml:112; Base64 High Entropy String at pnpm-lock.yaml:116; Base64 High Entropy String at pnpm-lock.yaml:120; Base64 High Entropy String at pnpm-lock.yaml:124; Base64 High Entropy String at pnpm-lock.yaml:128; Base64 High Entropy String at pnpm-lock.yaml:132; Base64 High Entropy String at pnpm-lock.yaml:136; \u2026and 590 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 7 day(s) before 2026-12-14",
+     "detail": "last commit 1 day(s) before 2026-12-15",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 5 days (by releases), last release 42 day(s) ago",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -179,49 +179,13 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 49,
+   "score": 92,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": [
-    {
-     "label": "cross-spawn 7.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
-     "detail": "transitive, CVSS 9.2, fixed in 7.1.0",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
-     "finding": "cross-spawn:GHSA-ghv9-86vm-4v8m",
-     "severity": "critical",
-     "first_seen": "2026-12-02",
-     "deducts": true
-    },
-    {
-     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
-     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
-     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
-     "severity": "high",
-     "first_seen": "2026-12-04",
-     "deducts": true
-    },
-    {
-     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
-     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
-     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
-     "severity": "high",
-     "first_seen": "2026-12-06",
-     "deducts": true
-    },
     {
      "label": "ws 8.22.0 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
@@ -232,114 +196,6 @@
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
      "severity": "high",
      "first_seen": "2026-12-02",
-     "deducts": true
-    },
-    {
-     "label": "hono 4.13.13 \u2014 GHSA-46wx-v44x-9hh2",
-     "detail": "direct, CVSS 5.3, fixed in 4.13.16",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-46wx-v44x-9hh2",
-     "finding": "hono:GHSA-46wx-v44x-9hh2",
-     "severity": "medium",
-     "first_seen": "2026-11-13",
-     "deducts": true
-    },
-    {
-     "label": "hono 4.13.13 \u2014 GHSA-4h7h-rv7c-7m2v",
-     "detail": "direct, CVSS 5.3, fixed in 4.13.16",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-4h7h-rv7c-7m2v",
-     "finding": "hono:GHSA-4h7h-rv7c-7m2v",
-     "severity": "medium",
-     "first_seen": "2026-11-13",
-     "deducts": true
-    },
-    {
-     "label": "hono 4.13.13 \u2014 GHSA-4m76-xfj5-7975",
-     "detail": "direct, CVSS 5.3, fixed in 4.13.16",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-4m76-xfj5-7975",
-     "finding": "hono:GHSA-4m76-xfj5-7975",
-     "severity": "medium",
-     "first_seen": "2026-11-13",
-     "deducts": true
-    },
-    {
-     "label": "hono 4.13.13 \u2014 GHSA-h7mg-cq63-vhpq",
-     "detail": "direct, CVSS 5.3, fixed in 4.13.16",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-h7mg-cq63-vhpq",
-     "finding": "hono:GHSA-h7mg-cq63-vhpq",
-     "severity": "medium",
-     "first_seen": "2026-11-13",
-     "deducts": true
-    },
-    {
-     "label": "minimatch 10.2.4 \u2014 GHSA-g3hv-75wg-m249",
-     "detail": "transitive, CVSS 6.9, fixed in 11.0.1",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249",
-     "finding": "minimatch:GHSA-g3hv-75wg-m249",
-     "severity": "medium",
-     "first_seen": "2026-10-31",
-     "deducts": true
-    },
-    {
-     "label": "minimatch 10.2.4 \u2014 GHSA-c859-jr93-m5j4",
-     "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4",
-     "finding": "minimatch:GHSA-c859-jr93-m5j4",
-     "severity": "medium",
-     "first_seen": "2026-12-02",
-     "deducts": true
-    },
-    {
-     "label": "@hono/node-server 2.1.3 \u2014 GHSA-jpvv-r467-5p4w",
-     "detail": "transitive, CVSS 5.3, fixed in 2.1.6",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-jpvv-r467-5p4w",
-     "finding": "@hono/node-server:GHSA-jpvv-r467-5p4w",
-     "severity": "medium",
-     "first_seen": "2026-11-13",
-     "deducts": true
-    },
-    {
-     "label": "@hono/node-server 2.1.3 \u2014 GHSA-qv5m-9pm6-hqp3",
-     "detail": "transitive, CVSS 5.3, fixed in 2.1.6",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-qv5m-9pm6-hqp3",
-     "finding": "@hono/node-server:GHSA-qv5m-9pm6-hqp3",
-     "severity": "medium",
-     "first_seen": "2026-11-13",
-     "deducts": true
-    },
-    {
-     "label": "hono 4.13.13 \u2014 GHSA-3gg2-335m-rxc6",
-     "detail": "direct, CVSS 3.4, fixed in 4.13.16",
-     "path": "pnpm-lock.yaml",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-3gg2-335m-rxc6",
-     "finding": "hono:GHSA-3gg2-335m-rxc6",
-     "severity": "low",
-     "first_seen": "2026-11-13",
      "deducts": true
     }
    ]
@@ -417,7 +273,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "e446ce51732f60b4525242963a5f7e6fb499524c1c2a9fce52db6ff498274750",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "registry_entry_hash": "d09d56030ea23e333ad42ddfc0d85eb6fa353de00fbaa4a1c504e9f413dd7ca4",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }

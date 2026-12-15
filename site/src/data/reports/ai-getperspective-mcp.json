@@ -1,8 +1,8 @@
 {
  "name": "ai.getperspective/mcp",
- "version": "0.0.8",
+ "version": "0.0.9",
  "slug": "ai-getperspective-mcp",
- "scanned_at": "2026-12-14T02:42:46+00:00",
+ "scanned_at": "2026-12-15T02:27:20+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": true,
  "ref_matched_version": true,
- "repository_commit": "e75f785368137e79ba2bb72e261a8f6ccaaddaa6",
+ "repository_commit": "a57834eb15f1abc4e91dfe16d2d4c21e021efd2b",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 1,
+ "files_scanned": 2,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
@@ -94,7 +94,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 47,
+   "score": 64,
    "reason": "",
    "assessed_weight": "0.9",
    "fault": null,
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 104 day(s) before 2026-12-14",
+     "detail": "last commit 1 day(s) before 2026-12-15",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 61.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 62.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 230 day(s) ago",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "sole maintainer, and no commit in over 90 days",
+     "detail": "sole maintainer",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -671,7 +671,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "43c8f51bd38133390684404295fd3ee7423037d835e6b5ed4065516e9479362f",
- "checked_at": "2026-12-14T02:02:49+00:00",
+ "registry_entry_hash": "79c6864652fe14174f6d79ade5a3b0acb235be47a9969c599a210cca90a97c53",
+ "checked_at": "2026-12-15T02:09:29+00:00",
  "findings_tracked_since": "2026-10-10"
 }
