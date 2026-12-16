@@ -2,7 +2,7 @@
  "name": "ai.gregbenza/meet",
  "version": "1.0.1",
  "slug": "ai-gregbenza-meet",
- "scanned_at": "2026-12-15T02:46:03+00:00",
+ "scanned_at": "2026-12-16T02:38:48+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -132,7 +132,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 91 day(s) before 2026-12-15",
+     "detail": "last commit 92 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -144,7 +144,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 66.6 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 67.6 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -198,7 +198,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 0,
+   "evidence_omitted": 1,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -646,6 +646,18 @@
      "deducts": true
     },
     {
+     "label": "semver 7.8.5 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 7.8.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": true
+    },
+    {
      "label": "svgo 4.0.2 \u2014 GHSA-4vpr-x523-8j87",
      "detail": "transitive, CVSS 6.1, fixed in 4.1.0",
      "path": "package-lock.json",
@@ -788,18 +800,6 @@
      "severity": "low",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "vite 6.4.3 \u2014 GHSA-9jrq-w75r-8gcw",
-     "detail": "transitive, CVSS 2.1, fixed in 6.4.4",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-9jrq-w75r-8gcw",
-     "finding": "vite:GHSA-9jrq-w75r-8gcw",
-     "severity": "low",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -877,6 +877,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "95344cc92e36a55203c6a3975de5f7c3e05cce74d23c7ab3b4ef67dbcf93c669",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

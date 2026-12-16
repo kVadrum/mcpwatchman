@@ -2,7 +2,7 @@
  "name": "io.github.easytocloud/mac-letterhead",
  "version": "0.25.0",
  "slug": "io-github-easytocloud-mac-letterhead",
- "scanned_at": "2026-12-15T03:02:30+00:00",
+ "scanned_at": "2026-12-16T02:52:01+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -103,7 +103,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 27 day(s) before 2026-12-15",
+     "detail": "last commit 28 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -127,7 +127,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 48 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 49 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,11 +165,11 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 32,
+   "score": 29,
    "reason": "the dependencies in 1 requirements file (tools/requirements.txt) were not measured \u2014 it does not pin every requirement to one exact version, or could not be read whole; 1 dependency file (dxt/uv.lock) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 2 lockfiles that were",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 0,
+   "evidence_omitted": 1,
    "unmeasured_faults": [
     "project",
     "publisher"
@@ -560,6 +560,18 @@
      "deducts": true
     },
     {
+     "label": "semver 7.8.5 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "direct, CVSS 6.2, fixed in 7.8.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": true
+    },
+    {
      "label": "ip-address 10.5.0 \u2014 GHSA-2vr4-cq9g-pvrc",
      "detail": "transitive, CVSS 6.9, fixed in 10.5.1",
      "path": "package-lock.json",
@@ -762,18 +774,6 @@
      "severity": "medium",
      "first_seen": "2026-11-14",
      "deducts": true
-    },
-    {
-     "label": "undici 6.28.0 \u2014 GHSA-r53p-7pc4-xj5r",
-     "detail": "transitive, CVSS 3.7, fixed in 6.28.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-r53p-7pc4-xj5r",
-     "finding": "undici:GHSA-r53p-7pc4-xj5r",
-     "severity": "low",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -855,7 +855,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-15T03:02:40+00:00",
+  "fetched_at": "2026-12-16T02:52:09+00:00",
   "system": "PyPI",
   "package": "Mac-letterhead",
   "version": "0.25.0",
@@ -868,6 +868,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "4e5447d45e8da7d93bdeb0505267d8ff049667395a1ac742c08c8b4e54f7e8cc",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

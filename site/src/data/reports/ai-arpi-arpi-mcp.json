@@ -2,7 +2,7 @@
  "name": "ai.arpi/arpi-mcp",
  "version": "2.0.0",
  "slug": "ai-arpi-arpi-mcp",
- "scanned_at": "2026-12-15T02:27:20+00:00",
+ "scanned_at": "2026-12-16T02:22:10+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "933ca9c92ddb9ff5dfb3d88c4b2e4573ba2c2ecfad516f7c721d496609aa7a3a",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

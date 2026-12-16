@@ -2,7 +2,7 @@
  "name": "ai.dabyte/visibility-index",
  "version": "1.0.1",
  "slug": "ai-dabyte-visibility-index",
- "scanned_at": "2026-12-15T02:42:39+00:00",
+ "scanned_at": "2026-12-16T02:35:35+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "068b364d6d65ed49d1aae2d54c794da0b7b54b9d",
+ "repository_commit": "8de95164cb0a94cd79c9707a3be3e0ada1d50b38",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 2,
@@ -131,7 +131,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 7 day(s) before 2026-12-15",
+     "detail": "last commit 8 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -275,6 +275,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "331da601b32ada71948b5a3f37c4d92102bb9897653682d1f9110087c78c9ab4",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

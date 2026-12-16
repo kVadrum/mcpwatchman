@@ -2,7 +2,7 @@
  "name": "ai.mcpjunction/directory",
  "version": "1.0.0",
  "slug": "ai-mcpjunction-directory",
- "scanned_at": "2026-12-15T02:49:14+00:00",
+ "scanned_at": "2026-12-16T02:41:09+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "a89e11eff1e0b522fea91fe6954d911b94931875",
+ "repository_commit": "ba7949741b77bd754b4112fcee70aee6363cbc7a",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 14,
@@ -128,7 +128,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 2138 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at public/data/mcp_servers.json:66379; Base64 High Entropy String at public/data/mcp_servers.json:68016; Base64 High Entropy String at public/data/mcp_servers.json:68216; Base64 High Entropy String at public/data/mcp_servers.json:74442; Hex High Entropy String at state/lastmod.json:6; Hex High Entropy String at state/lastmod.json:10; Hex High Entropy String at state/lastmod.json:14; Hex High Entropy String at state/lastmod.json:18; Hex High Entropy String at state/lastmod.json:22; Hex High Entropy String at state/lastmod.json:26; \u2026and 2128 more matches",
+     "detail": "detect-secrets matched 2146 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at public/data/mcp_servers.json:66637; Base64 High Entropy String at public/data/mcp_servers.json:68176; Base64 High Entropy String at public/data/mcp_servers.json:68380; Base64 High Entropy String at public/data/mcp_servers.json:75003; Hex High Entropy String at state/lastmod.json:6; Hex High Entropy String at state/lastmod.json:10; Hex High Entropy String at state/lastmod.json:14; Hex High Entropy String at state/lastmod.json:18; Hex High Entropy String at state/lastmod.json:22; Hex High Entropy String at state/lastmod.json:26; \u2026and 2136 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 0 day(s) before 2026-12-15",
+     "detail": "last commit 1 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 69.5 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 70.5 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -228,7 +228,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 80,
+   "score": 79,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -257,6 +257,18 @@
      "finding": "astro:GHSA-r3h5-4585-7x3w",
      "severity": "medium",
      "first_seen": "2026-11-14",
+     "deducts": true
+    },
+    {
+     "label": "semver 7.8.5 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 7.8.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
      "deducts": true
     },
     {
@@ -383,6 +395,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "b29bad05e06b2ba8d8741101ebfd4aff6e9bb7cae0d6d05095ac8d7643387322",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

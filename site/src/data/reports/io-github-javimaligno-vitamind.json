@@ -2,7 +2,7 @@
  "name": "io.github.JaviMaligno/vitamind",
  "version": "1.0.0",
  "slug": "io-github-javimaligno-vitamind",
- "scanned_at": "2026-12-15T02:58:06+00:00",
+ "scanned_at": "2026-12-16T02:48:19+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 11 day(s) before 2026-12-15",
+     "detail": "last commit 12 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -770,7 +770,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 41,
+   "score": 40,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -934,6 +934,30 @@
      "deducts": true
     },
     {
+     "label": "semver 6.3.1 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 6.3.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": true
+    },
+    {
+     "label": "semver 7.8.5 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 7.8.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": true
+    },
+    {
      "label": "minimatch 10.2.5 \u2014 GHSA-c859-jr93-m5j4",
      "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
      "path": "package-lock.json",
@@ -1021,6 +1045,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "218d16893de2bbc76073102d52c6551a09423e517e35582e8451068bb311ace5",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.skyhook-io/radar",
  "version": "1.23.1",
  "slug": "io-github-skyhook-io-radar",
- "scanned_at": "2026-12-15T02:30:04+00:00",
+ "scanned_at": "2026-12-16T02:24:03+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-15",
+     "detail": "last commit 3 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -720,7 +720,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 26.1 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 27.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -732,7 +732,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 11 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 12 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -772,7 +772,7 @@
    "axis": "dependency_health",
    "score": 72,
    "reason": "2 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored; 1 dependency file (pkg/go.sum) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 2 lockfiles that were",
-   "assessed_weight": "0.54",
+   "assessed_weight": "0.55",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -825,6 +825,18 @@
      "finding": "github.com/prometheus/prometheus:GO-2026-5710",
      "severity": "high",
      "first_seen": "2026-11-26",
+     "deducts": true
+    },
+    {
+     "label": "semver 6.3.1 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 6.3.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
      "deducts": true
     },
     {
@@ -989,6 +1001,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d1fdfe678a6ad0c8f0ad372ca6336ba11ca28b47c43202b44880584bb6bce5ad",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

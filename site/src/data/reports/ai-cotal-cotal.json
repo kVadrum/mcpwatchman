@@ -2,7 +2,7 @@
  "name": "ai.cotal/cotal",
  "version": "1.1.0",
  "slug": "ai-cotal-cotal",
- "scanned_at": "2026-12-15T02:39:40+00:00",
+ "scanned_at": "2026-12-16T02:32:42+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "60ace2cb3ab5f00ab6833a076e1464052c6556a0",
+ "repository_commit": "65fa58c4974fc5b2f22514b267f4b6ee0c00ca1a",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4667,
+ "files_scanned": 4741,
  "files_pruned": 6,
  "axes": {
   "code_safety": {
@@ -26,7 +26,7 @@
    "reason": "6 findings from checks whose precision is not yet measured are listed but not deducted; 20 findings in test code are listed but not deducted; 6 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 20 files could not be parsed and were not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 687,
+   "evidence_omitted": 721,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -191,7 +191,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/scripts/write-seeded-installers.mjs",
-     "line": 34,
+     "line": 35,
      "excerpt": "    [\"darwin\", \"linux\"].flatMap((os) => (checked.installers[os] ? [[os, checked.installers[os].binDir]] : [])),\n  );\n  if (Object.keys(dirs).length) installers[name] = dirs;\n}\n",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -334,6 +334,18 @@
     {
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
+     "path": "bin/smoke/held-reader-measure.smoke.ts",
+     "line": 205,
+     "excerpt": "    const first = await firstPasses(pad);\n    const warm = await warmPasses(pad);\n    loads[pad] = first.fixture;\n    overBound = !report(`${pad}-first-reader-pass-after-fixture-creation`, first) || overBound;\n    overBound = !report(`${pad}-warm`, warm) || overBound;",
+     "url": "",
+     "finding": "mcp-js-prototype-pollution-merge-loop",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
+     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/manager-unit-supervisor-live.smoke.ts",
      "line": 370,
      "excerpt": "  for (const op of [\"stop\", \"hold-workflows\", \"hold-service\", \"prepare\", \"abort\"] as const) {\n    const o = await refusedWithoutEffect(m, () => command(join(root, \"pretender.sock\"), { op: \"frame\", socket: m.socket, line: line(m, op) }));\n    unattested[op] = o;\n    refusedFrames.push(o.refused && o.noEffect ? 0 : 1);\n  }",
@@ -347,7 +359,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "bin/smoke/manager-unit-supervisor.smoke.ts",
-     "line": 301,
+     "line": 303,
      "excerpt": "  for (const op of GUARDED) {\n    const o = await outcome(unit, () => attested.send(unit, frameFor(op)));\n    results[op] = !o.refused && o.effects.some((e) => op === \"stop\" ? e.kind === \"stop-signal\" : e.op === op);\n  }\n  check(\"G6 every guarded op from the attested supervisor takes effect\", Object.values(results).every(Boolean), results);",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -384,6 +396,18 @@
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "extensions/connector-claude-code/smoke/refresh-owed.smoke.ts",
      "line": 280,
+     "excerpt": "  for (const key of keys) {\n    if (before[key] === undefined) delete process.env[key];\n    else process.env[key] = before[key];\n  }\n  rmSync(root, { recursive: true, force: true });",
+     "url": "",
+     "finding": "mcp-js-prototype-pollution-merge-loop",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
+     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
+     "path": "extensions/connector-claude-code/smoke/setup-launch-path.smoke.ts",
+     "line": 94,
      "excerpt": "  for (const key of keys) {\n    if (before[key] === undefined) delete process.env[key];\n    else process.env[key] = before[key];\n  }\n  rmSync(root, { recursive: true, force: true });",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -606,30 +630,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "implementations/auth/smoke/update-participant.fixture.ts",
-     "line": 72,
-     "excerpt": "    for (const key of pathKeys) {\n      if (prior[key] === undefined) delete process.env[key];\n      else process.env[key] = prior[key];\n    }\n    if (errors.length) throw new AggregateError(errors, \"update participant cleanup failed\");",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "implementations/auth/smoke/user-spawn.smoke.ts",
-     "line": 155,
-     "excerpt": "  for (const k of [\"PATH\", \"HOME\", \"TMPDIR\", \"TMP\", \"TEMP\", \"XDG_CACHE_HOME\", \"LANG\", \"TERM\", \"NODE_EXTRA_CA_CERTS\"]) {\n    const v = process.env[k];\n    if (v) out[k] = v;\n  }\n  return out;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -670,7 +670,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:421; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1106; AWS Access Key at implementations/web/openapi.json:604; \u2026and 2517 more matches",
+     "detail": "AWS Access Key at docs/dashboard-api.mdx:1560; JSON Web Token at implementations/auth/smoke/grant-usage.smoke.ts:147; JSON Web Token at implementations/auth/smoke/login.smoke.ts:421; JSON Web Token at implementations/auth/smoke/login.smoke.ts:1106; AWS Access Key at implementations/web/openapi.json:604; JSON Web Token at scripts/evidence-secret-count.test.mjs:13; \u2026and 2522 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -696,7 +696,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 93,
+   "score": 87,
    "reason": "",
    "assessed_weight": "0.75",
    "fault": null,
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 0 day(s) before 2026-12-15",
+     "detail": "last commit 1 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 6.2 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 7.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -773,7 +773,7 @@
    "reason": "2 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored; 4 dependency files (desktop/src-tauri/Cargo.lock, remotion/pnpm-lock.yaml, website/package-lock.json) were not read as this server's \u2014 each sits inside a nested sub-project, a directory below this one with its own package manifest, and whether any of them also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.19",
    "fault": null,
-   "evidence_omitted": 114,
+   "evidence_omitted": 117,
    "unmeasured_faults": [
     "project"
    ],
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a83369f94b30aad80c489e9f0e10065848a1e2922216a411cce49631e8bddbea",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

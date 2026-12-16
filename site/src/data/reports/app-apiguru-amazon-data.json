@@ -1,13 +1,13 @@
 {
  "name": "app.apiguru/amazon-data",
- "version": "1.1.74",
+ "version": "1.1.76",
  "slug": "app-apiguru-amazon-data",
- "scanned_at": "2026-12-15T02:27:17+00:00",
+ "scanned_at": "2026-12-16T02:21:34+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
  "repository_url": "https://github.com/apiguru-app/agent-kit",
- "package": "pypi:apiguru-mcp@1.1.74",
+ "package": "pypi:apiguru-mcp@1.1.76",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
@@ -17,7 +17,7 @@
  "repository_commit": null,
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 16,
+ "files_scanned": 17,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
@@ -43,7 +43,7 @@
    "evidence": [
     {
      "label": "authentication_model",
-     "detail": "auth enforcement present at a call site in the source (auth middleware) and documented in the README; \"refused without credentials\" (`03` \u00a74) established by reading the code rather than by connecting",
+     "detail": "auth enforcement present at a call site in the source (inbound token verification) and documented in the README; \"refused without credentials\" (`03` \u00a74) established by reading the code rather than by connecting",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-15",
+     "detail": "last commit 2 day(s) before 2026-12-16",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -253,10 +253,10 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-15T02:27:20+00:00",
+  "fetched_at": "2026-12-16T02:21:37+00:00",
   "system": "PyPI",
   "package": "apiguru-mcp",
-  "version": "1.1.74",
+  "version": "1.1.76",
   "nodes": 0,
   "direct": 0,
   "skipped_nodes": 0,
@@ -265,7 +265,7 @@
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "e83cf050117ed5b0be5bf3eb2c8404d8526de90715c04b0fe92e657a82b26e2b",
- "checked_at": "2026-12-15T02:09:29+00:00",
+ "registry_entry_hash": "7cbb15bab1b02fa50b4ab8c7261c2aa93a50dcc74d1f6bc72bf7a607942c60a6",
+ "checked_at": "2026-12-16T02:03:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }
