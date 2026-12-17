@@ -2,7 +2,7 @@
  "name": "ai.exa/exa",
  "version": "3.5.1",
  "slug": "ai-exa-exa",
- "scanned_at": "2026-12-16T02:30:20+00:00",
+ "scanned_at": "2026-12-17T02:30:02+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-16",
+     "detail": "last commit 4 day(s) before 2026-12-17",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -130,7 +130,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 40 issue(s) in the last 6 months: 81.4 day(s) to first maintainer comment",
+     "detail": "median over 41 issue(s) in the last 6 months: 76.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -184,7 +184,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 97,
+   "evidence_omitted": 98,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -219,6 +219,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-jqcg-44mw-7w3h",
      "finding": "proxy-addr:GHSA-jqcg-44mw-7w3h",
+     "severity": "critical",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "vite 6.4.2 \u2014 GHSA-p4f5-76q4-ffq7",
+     "detail": "transitive, CVSS 9.1, fixed in 6.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7",
+     "finding": "vite:GHSA-p4f5-76q4-ffq7",
      "severity": "critical",
      "first_seen": null,
      "deducts": true
@@ -774,18 +786,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "tar 7.5.13 \u2014 GHSA-mhqm-9wj8-w7r4",
-     "detail": "transitive, CVSS 7.2, fixed in 8.0.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-mhqm-9wj8-w7r4",
-     "finding": "tar:GHSA-mhqm-9wj8-w7r4",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -863,6 +863,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f59a4feabdbca327fbdafa476dde8172107f979b1bf7b7f7b5eea41c4110462e",
- "checked_at": "2026-12-16T02:03:46+00:00",
+ "checked_at": "2026-12-17T02:02:11+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "com.averray/mcp",
  "version": "1.1.0",
  "slug": "com-averray-mcp",
- "scanned_at": "2026-12-16T02:43:56+00:00",
+ "scanned_at": "2026-12-17T02:45:52+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-16",
+     "detail": "last commit 4 day(s) before 2026-12-17",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 14 issue(s) in the last 6 months: 86.9 day(s) to first maintainer comment",
+     "detail": "median over 14 issue(s) in the last 6 months: 87.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -773,7 +773,7 @@
    "reason": "1 dependency file (indexer/package-lock.json) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 138,
+   "evidence_omitted": 139,
    "unmeasured_faults": [
     "project"
    ],
@@ -858,6 +858,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-jqcg-44mw-7w3h",
      "finding": "proxy-addr:GHSA-jqcg-44mw-7w3h",
+     "severity": "critical",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "vite 8.0.13 \u2014 GHSA-p4f5-76q4-ffq7",
+     "detail": "transitive, CVSS 9.1, fixed in 8.1.7",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7",
+     "finding": "vite:GHSA-p4f5-76q4-ffq7",
      "severity": "critical",
      "first_seen": null,
      "deducts": true
@@ -1365,18 +1377,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "devalue 5.8.1 \u2014 GHSA-j22f-vq7h-c4qm",
-     "detail": "transitive, CVSS 7.5, fixed in 5.9.3",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-j22f-vq7h-c4qm",
-     "finding": "devalue:GHSA-j22f-vq7h-c4qm",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d93c99216ced7738499d71e9680416c1ff008fcd439dc9d4d04caa77aa90e5f2",
- "checked_at": "2026-12-16T02:03:46+00:00",
+ "checked_at": "2026-12-17T02:02:11+00:00",
  "findings_tracked_since": "2026-10-10"
 }

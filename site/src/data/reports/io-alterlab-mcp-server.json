@@ -2,7 +2,7 @@
  "name": "io.alterlab/mcp-server",
  "version": "1.13.41",
  "slug": "io-alterlab-mcp-server",
- "scanned_at": "2026-12-16T02:22:32+00:00",
+ "scanned_at": "2026-12-17T02:23:07+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -155,9 +155,9 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 95,
+   "score": 86,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.9",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-16",
+     "detail": "last commit 6 day(s) before 2026-12-17",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "only 2 issue(s) from outside the project fall inside `03` \u00a75's 6-month window, which is under \u00a75's floor of 3, and \u00a75's lifetime-median fallback needs this repository's whole issue history \u2014 more of it than `04` \u00a77's bounded fetch reads. A limit of ours, not a finding about the server.",
+     "detail": "median over 3 issue(s) in the last 6 months: 9.4 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +190,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 5 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 6 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -314,7 +314,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-16T02:22:37+00:00",
+  "fetched_at": "2026-12-17T02:23:13+00:00",
   "system": "npm",
   "package": "alterlab-mcp-server",
   "version": "1.13.41",
@@ -340,6 +340,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "5b7ced523f976190860a21b7bc588c0b682190ac8a533bc01dd6ae2c32a7df23",
- "checked_at": "2026-12-16T02:03:46+00:00",
+ "checked_at": "2026-12-17T02:02:11+00:00",
  "findings_tracked_since": "2026-10-10"
 }

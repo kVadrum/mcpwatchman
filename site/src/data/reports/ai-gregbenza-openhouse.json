@@ -2,7 +2,7 @@
  "name": "ai.gregbenza/openhouse",
  "version": "1.0.0",
  "slug": "ai-gregbenza-openhouse",
- "scanned_at": "2026-12-16T02:39:19+00:00",
+ "scanned_at": "2026-12-17T02:40:22+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -132,7 +132,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 92 day(s) before 2026-12-16",
+     "detail": "last commit 93 day(s) before 2026-12-17",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -144,7 +144,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 67.6 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 68.6 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -194,11 +194,11 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 2,
+   "score": 0,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 1,
+   "evidence_omitted": 2,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -209,6 +209,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-26w7-cxv4-gfx2",
      "finding": "astro:GHSA-26w7-cxv4-gfx2",
+     "severity": "critical",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "vite 6.4.3 \u2014 GHSA-p4f5-76q4-ffq7",
+     "detail": "transitive, CVSS 9.1, fixed in 6.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7",
+     "finding": "vite:GHSA-p4f5-76q4-ffq7",
      "severity": "critical",
      "first_seen": null,
      "deducts": true
@@ -788,18 +800,6 @@
      "severity": "low",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "devalue 5.8.2 \u2014 GHSA-wf3x-273g-mvxv",
-     "detail": "transitive, CVSS 2.3, fixed in 5.9.3",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-wf3x-273g-mvxv",
-     "finding": "devalue:GHSA-wf3x-273g-mvxv",
-     "severity": "low",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -877,6 +877,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "299f92baec39b474c3bf00135e05ca8c397a3670080cf93c179d4a69db5661f1",
- "checked_at": "2026-12-16T02:03:46+00:00",
+ "checked_at": "2026-12-17T02:02:11+00:00",
  "findings_tracked_since": "2026-10-10"
 }
