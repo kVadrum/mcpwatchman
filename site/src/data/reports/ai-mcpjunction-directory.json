@@ -2,7 +2,7 @@
  "name": "ai.mcpjunction/directory",
  "version": "1.0.0",
  "slug": "ai-mcpjunction-directory",
- "scanned_at": "2026-12-17T02:42:27+00:00",
+ "scanned_at": "2026-12-18T02:43:15+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "b892696e1ac3eb23ac4701b3974d55df3249a2f2",
+ "repository_commit": "a841ec09ad96f57850457bc5e34526355205fccf",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 14,
@@ -128,7 +128,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 2148 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at public/data/mcp_servers.json:66807; Base64 High Entropy String at public/data/mcp_servers.json:67764; Base64 High Entropy String at public/data/mcp_servers.json:68607; Base64 High Entropy String at public/data/mcp_servers.json:75169; Hex High Entropy String at state/lastmod.json:6; Hex High Entropy String at state/lastmod.json:10; Hex High Entropy String at state/lastmod.json:14; Hex High Entropy String at state/lastmod.json:18; Hex High Entropy String at state/lastmod.json:22; Hex High Entropy String at state/lastmod.json:26; \u2026and 2138 more matches",
+     "detail": "detect-secrets matched 2150 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at public/data/mcp_servers.json:66982; Base64 High Entropy String at public/data/mcp_servers.json:67512; Base64 High Entropy String at public/data/mcp_servers.json:68873; Base64 High Entropy String at public/data/mcp_servers.json:75483; Hex High Entropy String at state/lastmod.json:6; Hex High Entropy String at state/lastmod.json:10; Hex High Entropy String at state/lastmod.json:14; Hex High Entropy String at state/lastmod.json:18; Hex High Entropy String at state/lastmod.json:22; Hex High Entropy String at state/lastmod.json:26; \u2026and 2140 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-17",
+     "detail": "last commit 1 day(s) before 2026-12-18",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 71.5 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 72.5 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -407,6 +407,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "b29bad05e06b2ba8d8741101ebfd4aff6e9bb7cae0d6d05095ac8d7643387322",
- "checked_at": "2026-12-17T02:02:11+00:00",
+ "checked_at": "2026-12-18T02:00:59+00:00",
  "findings_tracked_since": "2026-10-10"
 }

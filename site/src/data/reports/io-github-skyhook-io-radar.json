@@ -1,8 +1,8 @@
 {
  "name": "io.github.skyhook-io/radar",
- "version": "1.24.0",
+ "version": "1.24.1",
  "slug": "io-github-skyhook-io-radar",
- "scanned_at": "2026-12-17T02:20:46+00:00",
+ "scanned_at": "2026-12-18T02:19:05+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "ad08104af6664eefd6035200dc58ec492ac98c77",
+ "repository_commit": "aa6674cd903be22d120843edde7605f8dcae7ac6",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4080,
+ "files_scanned": 4121,
  "files_pruned": 4,
  "axes": {
   "code_safety": {
@@ -95,7 +95,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "packages/k8s-ui/src/components/topology/layout.ts",
-     "line": 1154,
+     "line": 1275,
      "excerpt": "    for (const i of fitted[si]) {\n      const s = size(si, widths[i])\n      out[i] = at(si, (offset + s / 2) / seg.len)\n      offset += s\n    }",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -107,7 +107,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "packages/k8s-ui/src/components/topology/layout.ts",
-     "line": 1165,
+     "line": 1286,
      "excerpt": "    for (const i of overflow) {\n      const s = size(spill, widths[i])\n      out[i] = at(spill, Math.min(offset + s / 2, len) / len)\n      offset += s\n    }",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -671,7 +671,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "GitHub Token at internal/helm/manifest_redaction_test.go:51; AWS Access Key at internal/server/trivy_reports_access_test.go:27; AWS Access Key at pkg/ai/context/redact_auth_test.go:25; AWS Access Key at pkg/ai/context/redact_auth_test.go:26; Private Key at pkg/ai/context/redact_formats_test.go:11; JSON Web Token at pkg/ai/context/redact_formats_test.go:26; Private Key at pkg/ai/context/redact_formats_test.go:28; AWS Access Key at pkg/ai/context/redact_formats_test.go:57; AWS Access Key at pkg/ai/context/redact_formats_test.go:103; GitHub Token at pkg/ai/context/redact_test.go:20; \u2026and 890 more matches",
+     "detail": "GitHub Token at internal/helm/manifest_redaction_test.go:51; AWS Access Key at internal/server/trivy_reports_access_test.go:27; AWS Access Key at pkg/ai/context/redact_auth_test.go:25; AWS Access Key at pkg/ai/context/redact_auth_test.go:26; Private Key at pkg/ai/context/redact_formats_test.go:11; JSON Web Token at pkg/ai/context/redact_formats_test.go:26; Private Key at pkg/ai/context/redact_formats_test.go:28; AWS Access Key at pkg/ai/context/redact_formats_test.go:57; AWS Access Key at pkg/ai/context/redact_formats_test.go:103; Private Key at pkg/ai/context/redact_known_test.go:28; \u2026and 903 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-17",
+     "detail": "last commit 2 day(s) before 2026-12-18",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -720,7 +720,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 21.4 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 22.4 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -732,7 +732,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -952,7 +952,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "d1cb20604315e4a44d732cddd64c9ae4ecf76445338344dcd56e5bd0f48213c6",
- "checked_at": "2026-12-17T02:02:11+00:00",
+ "registry_entry_hash": "7e686ac432311b56fa8ad82b226d4818eb78d54b1f0948727820e82085bbb6fd",
+ "checked_at": "2026-12-18T02:00:59+00:00",
  "findings_tracked_since": "2026-10-10"
 }
