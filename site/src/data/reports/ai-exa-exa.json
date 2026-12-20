@@ -1,8 +1,8 @@
 {
  "name": "ai.exa/exa",
- "version": "3.5.1",
+ "version": "3.7.0",
  "slug": "ai-exa-exa",
- "scanned_at": "2026-12-19T02:33:01+00:00",
+ "scanned_at": "2026-12-20T02:23:07+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": true,
  "ref_matched_version": false,
- "repository_commit": "bbe98d3bafe9f6ed08e76d549e6947c34775296b",
+ "repository_commit": "54f2e2d196b21b4cfc6d6464aed220cdb7b16752",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 38,
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2026-12-19",
+     "detail": "last commit 7 day(s) before 2026-12-20",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -130,7 +130,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 43 issue(s) in the last 6 months: 66.2 day(s) to first maintainer comment",
+     "detail": "median over 43 issue(s) in the last 6 months: 67.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -862,7 +862,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "f59a4feabdbca327fbdafa476dde8172107f979b1bf7b7f7b5eea41c4110462e",
- "checked_at": "2026-12-19T02:00:04+00:00",
+ "registry_entry_hash": "506d6c8b87586236b06b7418ac14470d8e36b21061933ba842e32a799c7d0f5c",
+ "checked_at": "2026-12-20T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }

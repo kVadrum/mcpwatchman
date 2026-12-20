@@ -2,7 +2,7 @@
  "name": "dev.uptimepage/uptimepage",
  "version": "1.9.0",
  "slug": "dev-uptimepage-uptimepage",
- "scanned_at": "2026-12-19T02:27:07+00:00",
+ "scanned_at": "2026-12-20T02:31:39+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.48.3",
  "ruleset_version": "0.1.4",
@@ -466,7 +466,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 93,
+   "score": 87,
    "reason": "",
    "assessed_weight": "0.75",
    "fault": null,
@@ -477,7 +477,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-19",
+     "detail": "last commit 3 day(s) before 2026-12-20",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -489,7 +489,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 6.5 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 7.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -501,7 +501,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 19 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 20 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1044,6 +1044,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "1ddb085cb5632e6a76754a66721303643cdb85b41584c23bb825fab8a5a6104c",
- "checked_at": "2026-12-19T02:00:04+00:00",
+ "checked_at": "2026-12-20T02:04:22+00:00",
  "findings_tracked_since": "2026-10-10"
 }
