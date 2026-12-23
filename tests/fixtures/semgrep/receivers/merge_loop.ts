@@ -14,6 +14,7 @@ const NAMES = ["a", "b"];
 export function fixed(caps: any, t: any) {
   for (const k of ["setImage", "restart"] as const) { t[k] = caps[k]; }
   for (const k of Object.keys(caps).map(() => "fixed")) { t[k] = 1; }
+  for (const k of Reflect.keys(caps)) { t[k] = 1; }
   for (let k of NAMES) { t[k] = caps[k]; }
   for (var k of NAMES) { t[k] = caps[k]; }
 }

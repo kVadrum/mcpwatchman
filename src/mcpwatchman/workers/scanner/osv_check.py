@@ -1086,6 +1086,13 @@ def run_osv(
         )
 
     declared: dict[str | None, tuple[set[str], set[str]]] = {}
+    # One pass, however many servers a manifestless root holds.
+    files_of: dict[str, list[FileRecord]] = {}
+    if inventory is not None and projects.servers:
+        for record in inventory.files:
+            for above in PurePosixPath(record.path).parents:
+                if str(above) in projects.servers:
+                    files_of.setdefault(str(above), []).append(record)
 
     def declared_for(rel: str) -> tuple[set[str], set[str]]:
         """Direct dependency names and known ecosystems for one lockfile.
@@ -1100,9 +1107,9 @@ def run_osv(
         if owner not in projects.servers:
             owner = None
         if owner not in declared:
-            own = inventory if owner is None else replace(inventory, files=tuple(
-                f for f in inventory.files if f.path.startswith(f"{owner}/")
-            ))
+            own = inventory if owner is None else replace(
+                inventory, files=tuple(files_of.get(owner, ()))
+            )
             declared[owner] = (
                 direct_dependencies(root, own, projects), parsed_ecosystems(own, projects)
             )

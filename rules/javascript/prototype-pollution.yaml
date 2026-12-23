@@ -41,15 +41,17 @@ rules:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-either:
                   - pattern-inside: |
-                      for (const $KEY of $OBJ.$KEYS(...)) { ... }
+                      for (const $KEY of Object.keys(...)) { ... }
                   - pattern-inside: |
-                      for (const $KEY of $OBJ.$KEYS(...) as $TYPE) { ... }
-              - metavariable-regex:
-                  metavariable: $OBJ
-                  regex: ^(Object|Reflect)$
-              - metavariable-regex:
-                  metavariable: $KEYS
-                  regex: ^(keys|getOwnPropertyNames|ownKeys)$
+                      for (const $KEY of Object.keys(...) as $TYPE) { ... }
+                  - pattern-inside: |
+                      for (const $KEY of Object.getOwnPropertyNames(...)) { ... }
+                  - pattern-inside: |
+                      for (const $KEY of Object.getOwnPropertyNames(...) as $TYPE) { ... }
+                  - pattern-inside: |
+                      for (const $KEY of Reflect.ownKeys(...)) { ... }
+                  - pattern-inside: |
+                      for (const $KEY of Reflect.ownKeys(...) as $TYPE) { ... }
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-inside: |
@@ -60,15 +62,17 @@ rules:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-either:
                   - pattern-inside: |
-                      for (let $KEY of $OBJ.$KEYS(...)) { ... }
+                      for (let $KEY of Object.keys(...)) { ... }
                   - pattern-inside: |
-                      for (let $KEY of $OBJ.$KEYS(...) as $TYPE) { ... }
-              - metavariable-regex:
-                  metavariable: $OBJ
-                  regex: ^(Object|Reflect)$
-              - metavariable-regex:
-                  metavariable: $KEYS
-                  regex: ^(keys|getOwnPropertyNames|ownKeys)$
+                      for (let $KEY of Object.keys(...) as $TYPE) { ... }
+                  - pattern-inside: |
+                      for (let $KEY of Object.getOwnPropertyNames(...)) { ... }
+                  - pattern-inside: |
+                      for (let $KEY of Object.getOwnPropertyNames(...) as $TYPE) { ... }
+                  - pattern-inside: |
+                      for (let $KEY of Reflect.ownKeys(...)) { ... }
+                  - pattern-inside: |
+                      for (let $KEY of Reflect.ownKeys(...) as $TYPE) { ... }
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-inside: |
@@ -79,15 +83,17 @@ rules:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-either:
                   - pattern-inside: |
-                      for (var $KEY of $OBJ.$KEYS(...)) { ... }
+                      for (var $KEY of Object.keys(...)) { ... }
                   - pattern-inside: |
-                      for (var $KEY of $OBJ.$KEYS(...) as $TYPE) { ... }
-              - metavariable-regex:
-                  metavariable: $OBJ
-                  regex: ^(Object|Reflect)$
-              - metavariable-regex:
-                  metavariable: $KEYS
-                  regex: ^(keys|getOwnPropertyNames|ownKeys)$
+                      for (var $KEY of Object.keys(...) as $TYPE) { ... }
+                  - pattern-inside: |
+                      for (var $KEY of Object.getOwnPropertyNames(...)) { ... }
+                  - pattern-inside: |
+                      for (var $KEY of Object.getOwnPropertyNames(...) as $TYPE) { ... }
+                  - pattern-inside: |
+                      for (var $KEY of Reflect.ownKeys(...)) { ... }
+                  - pattern-inside: |
+                      for (var $KEY of Reflect.ownKeys(...) as $TYPE) { ... }
       - pattern-not-inside: |
           for (const $K in $S) {
             ...

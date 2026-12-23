@@ -999,7 +999,19 @@ def test_a_malformed_client_manifest_reads_as_the_servers(tmp_path: Path, doc: s
     ("wrangler.toml", 'name = "x"\nmain = "src/worker.ts"\n', False),
     ("wrangler.json", '{"name": "x", "main": "w.ts"}', False),
     ("wrangler.jsonc", '{\n  "main": "src/worker.ts"\n}', False),
-    ("wrangler.toml", 'name = "x"\npages_build_output_dir = "dist"\n', True),
+    ("wrangler.toml", 'pages_build_output_dir = "dist"\n[vars]\nmain = "blue"\n', True),
+    ("wrangler.toml", '[env.prod]\nmain = "w.ts"\n', False),
+    ("wrangler.jsonc", '{ // pages\n "name": "x"}', False),
+    ("wrangler.toml", 'env = 1\n', True),
+    ("functions/hello.ts", "export const onRequest = () => fetch(u)", False),
+    ("src/functions/hello.ts", "export const x = 1", True),
+    ("api.ts", "import { type A, type B } from 'hono'", True),
+    ("api.ts", "import type{ A } from 'hono'", True),
+    ("api.ts", "import { type A, Hono } from 'hono'", False),
+    ("api.ts", "import { render } from 'hono/jsx/dom'", True),
+    ("api.cjs", "const { Hono } = require('hono')", False),
+    # Neither a test nor another package speaks for this one.
+    ("api.test.ts", "import { Hono } from 'hono'", True),
 ])
 def test_a_project_that_serves_is_not_a_client(
     tmp_path: Path, name: str, text: str, client: bool
@@ -1008,8 +1020,18 @@ def test_a_project_that_serves_is_not_a_client(
     (tmp_path / "package.json").write_text(
         '{"dependencies": {"react-dom": "1", "hono": "1", "wrangler": "1"}}')
     (tmp_path / "help.ts").write_text("fetch(u)")
+    (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / name).write_text(text)
     assert _client_code(tmp_path).holds("help.ts") is client
+
+
+def test_another_packages_server_does_not_speak_for_this_one(tmp_path: Path) -> None:
+    for name, deps in ((".", {"expo": "1", "hono": "1"}), ("srv", {"hono": "1"})):
+        (tmp_path / name).mkdir(exist_ok=True)
+        (tmp_path / name / "package.json").write_text(json.dumps({"dependencies": deps}))
+    (tmp_path / "srv/i.ts").write_text("import { Hono } from 'hono'")
+    (tmp_path / "a.ts").write_text("fetch(u)")
+    assert _client_code(tmp_path).holds("a.ts") is True
 
 
 def test_client_code_is_told_without_an_inventory(tmp_path: Path) -> None:

@@ -51,6 +51,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import tomllib
 from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 from enum import StrEnum
@@ -63,6 +64,7 @@ from mcpwatchman.workers.bounded import run_bounded, untrusted_env
 from mcpwatchman.workers.excluded import EXCLUDED_DIRS, HOSTILE_CONFIG_FILES
 from mcpwatchman.workers.scanner.inventory import (
     UNREAD_CODE_SUFFIXES,
+    FileRecord,
     Inventory,
     Language,
     Role,
@@ -165,38 +167,111 @@ _NODE_GLOBAL = re.compile(r"\brequire\(|\bprocess\.")
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
 # A project that also declares one of these can run its code on a server. `hono`
 # and `wrangler` are not proof: a web app declares hono for its typed API client
-# and wrangler to upload its pages. `_ClientCode._serves` asks how each is used.
+# and wrangler to upload its pages. `_ClientCode._serving` asks how each is used.
 _SERVER_RUNTIMES = frozenset({
     "next", "nuxt", "astro", "express", "fastify", "koa", "electron", "@sveltejs/kit",
     "@hono/node-server", "@cloudflare/workers-types", "@modelcontextprotocol/sdk", "fastmcp",
 })
-# `import type` never runs: a web app takes its API's types from hono itself.
-_HONO_SERVER = re.compile(
-    r"(?:\bimport\s+(?!type\b)(?:(?!\bimport\b)[^;\"']){0,500}\bfrom\s+"
-    r"|\brequire\(\s*|\bimport\s+)[\"']hono(?!/client[\"'])(?:/[\w./-]+)?[\"']"
+_HONO_IMPORT = re.compile(
+    r"\bimport\s+((?:(?!\bimport\b)[^;\"']){0,500}?)\s*\bfrom\s+[\"']hono(/[\w./-]+)?[\"']"
 )
+_HONO_REQUIRE = re.compile(r"\brequire\(\s*[\"']hono(?!/client|/jsx)[\"'/]")
 _WRANGLER_CONFIGS = ("wrangler.toml", "wrangler.json", "wrangler.jsonc")
-# A Worker's entry point. A project that only uploads pages has none.
-_WORKER_MAIN = re.compile(r"(?:^|[{,])[ \t]*\"?main\"?[ \t]*[=:]", re.MULTILINE)
+# Where hosts look for functions they run beside a site's pages.
+_FUNCTION_DIRS = ("functions/", "netlify/functions/", "api/")
+
+
+def _imports_hono_server(text: str) -> bool:
+    """Whether a file runs hono's server side.
+
+    Its typed client and its JSX renderer run in a page, and an import of types
+    alone does not run at all.
+    """
+    for clause, module in _HONO_IMPORT.findall(text):
+        names = [n.strip() for n in clause.strip().removeprefix("{").removesuffix("}").split(",")]
+        if module.startswith(("/client", "/jsx")) or re.match(r"type\b", clause):
+            continue
+        if not all(n.startswith("type ") for n in names if n):
+            return True
+    return bool(_HONO_REQUIRE.search(text))
+
+
+def _worker_entry(root: Path, config: str) -> bool:
+    """Whether a wrangler config names a Worker to run, and not only pages.
+
+    One that cannot be parsed (a `.jsonc` with comments) reads as naming one.
+    """
+    text = read_text(root, config, truncate=False)
+    try:
+        doc = tomllib.loads(text) if config.endswith(".toml") else json.loads(text)
+    except (ValueError, RecursionError):
+        return True
+    if not isinstance(doc, dict):
+        return False
+    environments = doc.get("env")
+    return "main" in doc or isinstance(environments, dict) and any(
+        isinstance(e, dict) and "main" in e for e in environments.values()
+    )
 
 
 class _ClientCode:
     """Tells a repository's browser and mobile code from its server's.
 
-    Manifests come from the inventory and each is read once: looking for one in
-    every parent directory of every file is work a hostile tree could multiply.
+    Everything here is one pass over the inventory, cached: work repeated per
+    file or per manifest is work a hostile tree could multiply.
     """
 
     def __init__(self, root: Path, inventory: Inventory | None) -> None:
         self._root = root
         self._inventory = inventory
-        self._projects: dict[str, bool] = {}
         self._files: dict[str, bool] = {}
 
     @cached_property
-    def _paths(self) -> frozenset[str]:
+    def _files_in_tree(self) -> tuple[FileRecord, ...]:
         inventory = self._inventory if self._inventory is not None else enumerate_tree(self._root)
-        return frozenset(f.path for f in inventory.files)
+        return inventory.files
+
+    @cached_property
+    def _packages(self) -> dict[str, set[str]]:
+        """What each `package.json` declares, by its directory ("." at the root)."""
+        return {
+            str(PurePosixPath(f.path).parent): _declared_packages(self._root, f.path)
+            for f in self._files_in_tree if PurePosixPath(f.path).name == "package.json"
+        }
+
+    def _project_of(self, rel: str) -> str | None:
+        """The nearest directory above a file that holds a `package.json`."""
+        above = (str(p) for p in PurePosixPath(rel).parents)
+        return next((d for d in above if d in self._packages), None)
+
+    @cached_property
+    def _serving(self) -> frozenset[str]:
+        """Projects whose own production code runs on a server.
+
+        One pass over the tree, however many projects it holds. Each file
+        speaks only for its nearest project, and test code for none.
+        """
+        found = set()
+        for f in self._files_in_tree:
+            path = PurePosixPath(f.path)
+            project = self._project_of(f.path)
+            if project is None or project in found or f.role is Role.TEST:
+                continue
+            names = self._packages[project]
+            if not names & _CLIENT_FRAMEWORKS:
+                continue
+            if path.name in _WRANGLER_CONFIGS:
+                serves = _worker_entry(self._root, f.path)
+            elif path.suffix in _MINIFIABLE_SUFFIXES:
+                inside = f.path if project == "." else f.path.removeprefix(project + "/")
+                serves = inside.startswith(_FUNCTION_DIRS) or (
+                    "hono" in names and _imports_hono_server(read_text(self._root, f.path))
+                )
+            else:
+                serves = False
+            if serves:
+                found.add(project)
+        return frozenset(found)
 
     def holds(self, rel: str) -> bool:
         """Whether a JavaScript file runs in a browser or a mobile app.
@@ -209,7 +284,7 @@ class _ClientCode:
         if rel not in self._files:
             text = read_text(self._root, rel)
             self._files[rel] = not (
-                _SERVER_IMPORT.search(text) or _HONO_SERVER.search(text)
+                _SERVER_IMPORT.search(text) or _imports_hono_server(text)
             ) and (
                 self._in_client_project(rel)
                 or bool(_BROWSER.search(text) and not _NODE_GLOBAL.search(text))
@@ -217,36 +292,15 @@ class _ClientCode:
         return self._files[rel]
 
     def _in_client_project(self, rel: str) -> bool:
-        for parent in PurePosixPath(rel).parents:
-            manifest = str(parent / "package.json")
-            if manifest in self._paths:
-                if manifest not in self._projects:
-                    names = _declared_packages(self._root, manifest)
-                    self._projects[manifest] = (
-                        bool(names & _CLIENT_FRAMEWORKS)
-                        and not names & _SERVER_RUNTIMES
-                        and not any(n.startswith("@remix-run/") for n in names)
-                        and not self._serves(manifest.removesuffix("package.json"), names)
-                    )
-                return self._projects[manifest]
-        return False
-
-    def _serves(self, prefix: str, names: set[str]) -> bool:
-        """Whether a project that declares hono or wrangler uses it to serve."""
-        if "wrangler" in names and any(
-            _WORKER_MAIN.search(read_text(self._root, prefix + name))
-            for name in _WRANGLER_CONFIGS if prefix + name in self._paths
-        ):
-            return True
-        return "hono" in names and any(p.startswith(prefix) for p in self._hono_servers)
-
-    @cached_property
-    def _hono_servers(self) -> tuple[str, ...]:
-        """One pass over the tree, however many manifests ask."""
-        return tuple(
-            path for path in self._paths
-            if PurePosixPath(path).suffix in _MINIFIABLE_SUFFIXES
-            and _HONO_SERVER.search(read_text(self._root, path))
+        project = self._project_of(rel)
+        if project is None:
+            return False
+        names = self._packages[project]
+        return (
+            bool(names & _CLIENT_FRAMEWORKS)
+            and not names & _SERVER_RUNTIMES
+            and not any(n.startswith("@remix-run/") for n in names)
+            and project not in self._serving
         )
 
 

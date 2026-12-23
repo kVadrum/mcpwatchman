@@ -1,3 +1,3 @@
 """mcpwatchman — independent security and quality audit for MCP servers."""
 
-__version__ = "0.48.10"
+__version__ = "0.48.11"
