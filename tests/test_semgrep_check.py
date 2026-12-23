@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import time
 import types
 from pathlib import Path
 
@@ -1001,7 +1002,17 @@ def test_a_malformed_client_manifest_reads_as_the_servers(tmp_path: Path, doc: s
     ("wrangler.jsonc", '{\n  "main": "src/worker.ts"\n}', False),
     ("wrangler.toml", 'pages_build_output_dir = "dist"\n[vars]\nmain = "blue"\n', True),
     ("wrangler.toml", '[env.prod]\nmain = "w.ts"\n', False),
-    ("wrangler.jsonc", '{ // pages\n "name": "x"}', False),
+    ("wrangler.jsonc",
+     '{ // "main": 1\n "name": "http://x", /* a */ "vars": {"a": 1,}, // b\n}', True),
+    ("wrangler.jsonc", '{ // worker\n "main": "w.ts", }', False),
+    ("wrangler.jsonc", '{ "name": ', False),
+    ("api/requests.ts", "export const load = () => fetch(u)", True),
+    ("api/theme.css", "a {}", True),
+    ("api/hello.ts", "export default function handler(req, res) {}", False),
+    ("api/hello.ts", "export async function GET() {}", False),
+    ("netlify/functions/a.js", "exports.handler = async () => {}", False),
+    ("api.tsx", "import { jsxRenderer } from 'hono/jsx-renderer'", False),
+    ("api.cjs", "const { hc } = require('hono/client')", True),
     ("wrangler.toml", 'env = 1\n', True),
     ("functions/hello.ts", "export const onRequest = () => fetch(u)", False),
     ("src/functions/hello.ts", "export const x = 1", True),
@@ -1023,6 +1034,22 @@ def test_a_project_that_serves_is_not_a_client(
     (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / name).write_text(text)
     assert _client_code(tmp_path).holds("help.ts") is client
+
+
+@pytest.mark.parametrize("text", [
+    "import" + " " * 400_000 + "x", "import a" + " " * 400_000 + "from 'x'",
+    "import {" + "a, " * 150_000, "import a from" * 30_000, "require(" * 50_000,
+    "export " * 60_000, "export" + " " * 400_000, '"' + '\\\\"' * 100_000, "/*" * 200_000,
+])
+def test_the_project_checks_stay_linear_on_hostile_source(text: str) -> None:
+    """They run in our process, where semgrep's timeout does not reach."""
+    started = time.process_time()
+    sc._imports_hono_server(text)
+    sc._HANDLER.search(text)
+    sc._SERVER_IMPORT.search(text)
+    for jsonc in (text, text.replace("import", '"/*,'), text.replace("import", "/*,")):
+        sc._JSONC_EXTRAS.sub("", jsonc)
+    assert time.process_time() - started < 2
 
 
 def test_another_packages_server_does_not_speak_for_this_one(tmp_path: Path) -> None:

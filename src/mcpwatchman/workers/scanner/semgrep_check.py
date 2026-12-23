@@ -172,13 +172,28 @@ _SERVER_RUNTIMES = frozenset({
     "next", "nuxt", "astro", "express", "fastify", "koa", "electron", "@sveltejs/kit",
     "@hono/node-server", "@cloudflare/workers-types", "@modelcontextprotocol/sdk", "fastmcp",
 })
+# ⚠ Every repeat here is bounded or cannot overlap its neighbour: this runs in
+# our process, outside semgrep's timeout.
 _HONO_IMPORT = re.compile(
-    r"\bimport\s+((?:(?!\bimport\b)[^;\"']){0,500}?)\s*\bfrom\s+[\"']hono(/[\w./-]+)?[\"']"
+    r"\bimport\b((?:(?!\bimport\b)[^;\"']){1,500}?)\bfrom\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']"
 )
-_HONO_REQUIRE = re.compile(r"\brequire\(\s*[\"']hono(?!/client|/jsx)[\"'/]")
+_HONO_REQUIRE = re.compile(r"\brequire\(\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']")
+# The two that run in a page. `hono/jsx-renderer` is server middleware.
+_HONO_IN_A_PAGE = ("/client", "/jsx/dom")
 _WRANGLER_CONFIGS = ("wrangler.toml", "wrangler.json", "wrangler.jsonc")
-# Where hosts look for functions they run beside a site's pages.
+# Where hosts look for functions they run beside a site's pages, and what such a
+# file exports. A web app's own `api/` holds request helpers, so the directory
+# alone proves nothing.
 _FUNCTION_DIRS = ("functions/", "netlify/functions/", "api/")
+_HANDLER = re.compile(
+    r"\bexport\s{1,50}default\b|\bmodule\.exports\b|\bonRequest(?:[A-Z][a-z]+)?\b"
+    r"|\bexports?\b[^;\n]{0,40}\b(?:handler|GET|POST|PUT|PATCH|DELETE)\b"
+)
+# A string, else a comment, else a comma that closes nothing. One left open runs
+# to the end of the file, so no character is scanned twice.
+_JSONC_EXTRAS = re.compile(
+    r'("(?:[^"\\]|\\.)*+(?:"|\Z))|//[^\n]*|/\*(?s:.*?)(?:\*/|\Z)|,(?=\s*+[}\]])', re.DOTALL
+)
 
 
 def _imports_hono_server(text: str) -> bool:
@@ -188,22 +203,28 @@ def _imports_hono_server(text: str) -> bool:
     alone does not run at all.
     """
     for clause, module in _HONO_IMPORT.findall(text):
-        names = [n.strip() for n in clause.strip().removeprefix("{").removesuffix("}").split(",")]
-        if module.startswith(("/client", "/jsx")) or re.match(r"type\b", clause):
+        clause = clause.strip()
+        if module in _HONO_IN_A_PAGE or re.match(r"type\b", clause):
             continue
+        names = [n.strip() for n in clause.removeprefix("{").removesuffix("}").split(",")]
         if not all(n.startswith("type ") for n in names if n):
             return True
-    return bool(_HONO_REQUIRE.search(text))
+    return any(m not in _HONO_IN_A_PAGE for m in _HONO_REQUIRE.findall(text))
 
 
 def _worker_entry(root: Path, config: str) -> bool:
     """Whether a wrangler config names a Worker to run, and not only pages.
 
-    One that cannot be parsed (a `.jsonc` with comments) reads as naming one.
+    One that cannot be parsed reads as naming one.
     """
     text = read_text(root, config, truncate=False)
     try:
-        doc = tomllib.loads(text) if config.endswith(".toml") else json.loads(text)
+        if config.endswith(".toml"):
+            doc = tomllib.loads(text)
+        else:  # Comments first: a comma may be followed by one.
+            for _ in range(2):
+                text = _JSONC_EXTRAS.sub(lambda m: m[1] or "", text)
+            doc = json.loads(text)
     except (ValueError, RecursionError):
         return True
     if not isinstance(doc, dict):
@@ -262,11 +283,11 @@ class _ClientCode:
                 continue
             if path.name in _WRANGLER_CONFIGS:
                 serves = _worker_entry(self._root, f.path)
-            elif path.suffix in _MINIFIABLE_SUFFIXES:
+            elif f.language in (Language.JAVASCRIPT, Language.TYPESCRIPT):
                 inside = f.path if project == "." else f.path.removeprefix(project + "/")
-                serves = inside.startswith(_FUNCTION_DIRS) or (
-                    "hono" in names and _imports_hono_server(read_text(self._root, f.path))
-                )
+                hosted = inside.startswith(_FUNCTION_DIRS)
+                text = read_text(self._root, f.path) if hosted or "hono" in names else ""
+                serves = bool(hosted and _HANDLER.search(text)) or _imports_hono_server(text)
             else:
                 serves = False
             if serves:
