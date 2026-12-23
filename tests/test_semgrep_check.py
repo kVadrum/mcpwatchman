@@ -962,7 +962,10 @@ def test_no_covered_source_says_what_the_tree_holds_and_whose_gap_it_is(
     ("fetch(u)", {"react-dom": "1", "next": "1"}, False),
     # `usekaneo/kaneo`'s web app declares hono for its typed client.
     ("fetch(u)", {"react-dom": "1", "hono": "1"}, True),
-    ("fetch(u)", {"react-dom": "1", "hono": "1", "wrangler": "1"}, False),
+    ("import {hc} from 'hono/client'; fetch(u)", {"react-dom": "1", "hono": "1"}, True),
+    ("import {createFactory} from 'hono/factory'; fetch(u)", {"expo": "1", "hono": "1"}, False),
+    ("fetch(u)", {"react-dom": "1", "wrangler": "1"}, True),
+    ("import {Hono} from 'hono'; document.body; fetch(u)", None, False),
     ("import {Hono} from 'hono'; fetch(u)", {"react-dom": "1", "hono": "1"}, False),
     ("fetch(u)", {"zod": "1"}, False),
 ])
@@ -986,6 +989,33 @@ def test_a_malformed_client_manifest_reads_as_the_servers(tmp_path: Path, doc: s
     (tmp_path / "package.json").write_text(doc)
     (tmp_path / "a.ts").write_text("fetch(u)")
     assert _client_code(tmp_path).holds("a.ts") is False
+
+
+@pytest.mark.parametrize(("name", "text", "client"), [
+    ("api.ts", "import { Hono } from 'hono'", False),
+    ("api.ts", "import { hc } from 'hono/client'", True),
+    ("api.ts", "import x from 'x'\nimport type {\n  InferRequestType,\n} from 'hono'", True),
+    ("api.ts", "import type { A } from 'a'\nimport {\n  Hono,\n} from 'hono'", False),
+    ("wrangler.toml", 'name = "x"\nmain = "src/worker.ts"\n', False),
+    ("wrangler.json", '{"name": "x", "main": "w.ts"}', False),
+    ("wrangler.jsonc", '{\n  "main": "src/worker.ts"\n}', False),
+    ("wrangler.toml", 'name = "x"\npages_build_output_dir = "dist"\n', True),
+])
+def test_a_project_that_serves_is_not_a_client(
+    tmp_path: Path, name: str, text: str, client: bool
+) -> None:
+    """A request helper names no server itself; its project does."""
+    (tmp_path / "package.json").write_text(
+        '{"dependencies": {"react-dom": "1", "hono": "1", "wrangler": "1"}}')
+    (tmp_path / "help.ts").write_text("fetch(u)")
+    (tmp_path / name).write_text(text)
+    assert _client_code(tmp_path).holds("help.ts") is client
+
+
+def test_client_code_is_told_without_an_inventory(tmp_path: Path) -> None:
+    (tmp_path / "package.json").write_text('{"dependencies": {"expo": "1"}}')
+    (tmp_path / "a.ts").write_text("fetch(u)")
+    assert sc._ClientCode(tmp_path, None).holds("a.ts") is True
 
 
 def test_a_hostile_tree_reads_each_client_manifest_once(tmp_path: Path, monkeypatch) -> None:

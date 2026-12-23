@@ -433,20 +433,22 @@ class OtherProjects:
     others: frozenset[str] = frozenset()
     servers: frozenset[str] = frozenset()
 
+    def nearest(self, path: str) -> str | None:
+        """The innermost project directory holding `path`, if any."""
+        parts = path.split("/")[:-1]
+        for depth in range(len(parts), 0, -1):
+            candidate = "/".join(parts[:depth])
+            if candidate in self.servers or candidate in self.others:
+                return candidate
+        return None
+
     def hold(self, path: str) -> bool:
         """Whether `path` belongs to a project not known to be the server.
 
         The NEAREST project directory decides: a workspace manifest that names
         no MCP dependency does not take the server below it out of the score.
         """
-        parts = path.split("/")[:-1]
-        for depth in range(len(parts), 0, -1):
-            candidate = "/".join(parts[:depth])
-            if candidate in self.servers:
-                return False
-            if candidate in self.others:
-                return True
-        return False
+        return self.nearest(path) in self.others
 
 
 def other_projects(root: Path, inventory: Inventory) -> OtherProjects:
@@ -1083,8 +1085,29 @@ def run_osv(
             methodology_version=version,
         )
 
-    direct = direct_dependencies(root, inventory, projects) if inventory is not None else set()
-    known = parsed_ecosystems(inventory, projects) if inventory is not None else set()
+    declared: dict[str | None, tuple[set[str], set[str]]] = {}
+
+    def declared_for(rel: str) -> tuple[set[str], set[str]]:
+        """Direct dependency names and known ecosystems for one lockfile.
+
+        Two servers side by side under a manifestless root declare their own
+        dependencies: one's direct package can be the other's transitive one,
+        so each lockfile reads its own project's manifests, members included.
+        """
+        if inventory is None:
+            return set(), set()
+        owner = projects.nearest(rel)
+        if owner not in projects.servers:
+            owner = None
+        if owner not in declared:
+            own = inventory if owner is None else replace(inventory, files=tuple(
+                f for f in inventory.files if f.path.startswith(f"{owner}/")
+            ))
+            declared[owner] = (
+                direct_dependencies(root, own, projects), parsed_ecosystems(own, projects)
+            )
+        return declared[owner]
+
     findings: list[DependencyFinding] = []
     unattributed = 0
     loose_seen: set[str] = set(loose)
@@ -1149,6 +1172,7 @@ def run_osv(
                 pinned = got[0]
                 if not got[1]:
                     loose_seen.add(rel)
+        direct, known = declared_for(rel)
         for package in result.get("packages", []):
             info = package.get("package", {}) or {}
             name = info.get("name", "")

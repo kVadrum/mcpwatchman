@@ -7,6 +7,7 @@ export function own(src: any, t: any) {
   for (const k of Reflect.ownKeys(src)) { t[k] = src[k]; } // FIRE: mcp-js-prototype-pollution-merge-loop
   for (const k of Object.keys(src) as string[]) { t[k] = src[k]; } // FIRE: mcp-js-prototype-pollution-merge-loop
   for (const k of Object.keys(src ?? {})) { t[k] = src[k]; } // FIRE: mcp-js-prototype-pollution-merge-loop
+  for (const k of Object.keys(src.a(src.b(src.c())))) { t[k] = src[k]; } // FIRE: mcp-js-prototype-pollution-merge-loop
   for (const k of Object.keys(src.a(1)) as (keyof T)[]) { t[k] = src[k]; } // FIRE: mcp-js-prototype-pollution-merge-loop
 }
 const NAMES = ["a", "b"];

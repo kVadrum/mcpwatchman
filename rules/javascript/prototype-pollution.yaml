@@ -39,11 +39,17 @@ rules:
                   for (const $KEY of $LIST) { ... }
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
-              - pattern-inside: |
-                  for (const $KEY of $SRC) { ... }
+              - pattern-either:
+                  - pattern-inside: |
+                      for (const $KEY of $OBJ.$KEYS(...)) { ... }
+                  - pattern-inside: |
+                      for (const $KEY of $OBJ.$KEYS(...) as $TYPE) { ... }
               - metavariable-regex:
-                  metavariable: $SRC
-                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\([^()]*(\([^()]*\)[^()]*)*\)(\s*\))?(\s+as\s[^.]+)?$
+                  metavariable: $OBJ
+                  regex: ^(Object|Reflect)$
+              - metavariable-regex:
+                  metavariable: $KEYS
+                  regex: ^(keys|getOwnPropertyNames|ownKeys)$
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-inside: |
@@ -52,11 +58,17 @@ rules:
                   for (let $KEY of $LIST) { ... }
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
-              - pattern-inside: |
-                  for (let $KEY of $SRC) { ... }
+              - pattern-either:
+                  - pattern-inside: |
+                      for (let $KEY of $OBJ.$KEYS(...)) { ... }
+                  - pattern-inside: |
+                      for (let $KEY of $OBJ.$KEYS(...) as $TYPE) { ... }
               - metavariable-regex:
-                  metavariable: $SRC
-                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\([^()]*(\([^()]*\)[^()]*)*\)(\s*\))?(\s+as\s[^.]+)?$
+                  metavariable: $OBJ
+                  regex: ^(Object|Reflect)$
+              - metavariable-regex:
+                  metavariable: $KEYS
+                  regex: ^(keys|getOwnPropertyNames|ownKeys)$
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-inside: |
@@ -65,11 +77,17 @@ rules:
                   for (var $KEY of $LIST) { ... }
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
-              - pattern-inside: |
-                  for (var $KEY of $SRC) { ... }
+              - pattern-either:
+                  - pattern-inside: |
+                      for (var $KEY of $OBJ.$KEYS(...)) { ... }
+                  - pattern-inside: |
+                      for (var $KEY of $OBJ.$KEYS(...) as $TYPE) { ... }
               - metavariable-regex:
-                  metavariable: $SRC
-                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\([^()]*(\([^()]*\)[^()]*)*\)(\s*\))?(\s+as\s[^.]+)?$
+                  metavariable: $OBJ
+                  regex: ^(Object|Reflect)$
+              - metavariable-regex:
+                  metavariable: $KEYS
+                  regex: ^(keys|getOwnPropertyNames|ownKeys)$
       - pattern-not-inside: |
           for (const $K in $S) {
             ...

@@ -1372,3 +1372,24 @@ def test_a_gitignore_listing_the_lockfile_cannot_hide_it(tmp_path: Path) -> None
     result = oc.run_osv(tmp_path, inv)
     assert result.status is oc.OsvStatus.OK, result.reason
     assert any(f.package == "lodash" for f in result.findings)
+
+
+def test_directness_is_read_from_the_project_that_owns_the_lockfile(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """Two servers side by side: what one declares is transitive in the other."""
+    inv = _tree(tmp_path, {
+        "a/package.json": _MCP_PKG, "a/package-lock.json": "{}",
+        "b/package.json": '{"dependencies": {"@modelcontextprotocol/sdk": "1", "qs": "1"}}',
+        "b/package-lock.json": "{}",
+    })
+    monkeypatch.setattr(oc.shutil, "which", lambda _: "/usr/bin/osv-scanner")
+    _fake_run(monkeypatch, json.dumps({"results": [
+        {"source": {"path": str(tmp_path / d / "package-lock.json"), "type": "lockfile"},
+         "packages": [{"package": {"name": "qs", "version": "1", "ecosystem": "npm"},
+                       "vulnerabilities": [],
+                       "groups": [{"ids": [f"GHSA-{d}"], "max_severity": "7.5"}]}]}
+        for d in ("a", "b")
+    ]}), returncode=1)
+    found = {f.osv_id: f.direct for f in oc.run_osv(tmp_path, inv).findings}
+    assert found == {"GHSA-a": False, "GHSA-b": True}

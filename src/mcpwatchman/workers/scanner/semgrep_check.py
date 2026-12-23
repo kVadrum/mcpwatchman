@@ -54,6 +54,7 @@ import shutil
 from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 from enum import StrEnum
+from functools import cached_property
 from pathlib import Path, PurePosixPath
 
 import yaml
@@ -65,6 +66,7 @@ from mcpwatchman.workers.scanner.inventory import (
     Inventory,
     Language,
     Role,
+    enumerate_tree,
     read_text,
 )
 from mcpwatchman.workers.scanner.reachability import Fault, redact_paths
@@ -154,20 +156,28 @@ _BROWSER = re.compile(
 _SERVER_IMPORT = re.compile(
     r"[\"']node:|@modelcontextprotocol/(?:sdk/)?(?:server|node|express|hono)\b"
     r"|(?:\bfrom\s+|\brequire\(\s*|\bimport\s+)[\"']"
-    r"(?:fs|fs/promises|http|https|net|child_process|express|fastify|hono|koa)[\"']"
+    r"(?:fs|fs/promises|http|https|net|child_process|express|fastify|koa)[\"']"
 )
 # Nor does a plain page have these, though an app's bundler may supply them. A
 # server that drives a browser (`page.evaluate(() => document.body)`) names
 # both kinds, and keeps its finding deducting.
 _NODE_GLOBAL = re.compile(r"\brequire\(|\bprocess\.")
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
-# A project that also declares one of these can run its code on a server. Not
-# `hono`, which a web app declares for its typed API client; its hosts are here.
+# A project that also declares one of these can run its code on a server. `hono`
+# and `wrangler` are not proof: a web app declares hono for its typed API client
+# and wrangler to upload its pages. `_ClientCode._serves` asks how each is used.
 _SERVER_RUNTIMES = frozenset({
     "next", "nuxt", "astro", "express", "fastify", "koa", "electron", "@sveltejs/kit",
-    "@hono/node-server", "wrangler", "@cloudflare/workers-types",
-    "@modelcontextprotocol/sdk", "fastmcp",
+    "@hono/node-server", "@cloudflare/workers-types", "@modelcontextprotocol/sdk", "fastmcp",
 })
+# `import type` never runs: a web app takes its API's types from hono itself.
+_HONO_SERVER = re.compile(
+    r"(?:\bimport\s+(?!type\b)(?:(?!\bimport\b)[^;\"']){0,500}\bfrom\s+"
+    r"|\brequire\(\s*|\bimport\s+)[\"']hono(?!/client[\"'])(?:/[\w./-]+)?[\"']"
+)
+_WRANGLER_CONFIGS = ("wrangler.toml", "wrangler.json", "wrangler.jsonc")
+# A Worker's entry point. A project that only uploads pages has none.
+_WORKER_MAIN = re.compile(r"(?:^|[{,])[ \t]*\"?main\"?[ \t]*[=:]", re.MULTILINE)
 
 
 class _ClientCode:
@@ -179,12 +189,14 @@ class _ClientCode:
 
     def __init__(self, root: Path, inventory: Inventory | None) -> None:
         self._root = root
-        self._manifests = frozenset(
-            f.path for f in (inventory.files if inventory is not None else ())
-            if PurePosixPath(f.path).name == "package.json"
-        )
+        self._inventory = inventory
         self._projects: dict[str, bool] = {}
         self._files: dict[str, bool] = {}
+
+    @cached_property
+    def _paths(self) -> frozenset[str]:
+        inventory = self._inventory if self._inventory is not None else enumerate_tree(self._root)
+        return frozenset(f.path for f in inventory.files)
 
     def holds(self, rel: str) -> bool:
         """Whether a JavaScript file runs in a browser or a mobile app.
@@ -196,7 +208,9 @@ class _ClientCode:
         """
         if rel not in self._files:
             text = read_text(self._root, rel)
-            self._files[rel] = not _SERVER_IMPORT.search(text) and (
+            self._files[rel] = not (
+                _SERVER_IMPORT.search(text) or _HONO_SERVER.search(text)
+            ) and (
                 self._in_client_project(rel)
                 or bool(_BROWSER.search(text) and not _NODE_GLOBAL.search(text))
             )
@@ -205,24 +219,45 @@ class _ClientCode:
     def _in_client_project(self, rel: str) -> bool:
         for parent in PurePosixPath(rel).parents:
             manifest = str(parent / "package.json")
-            if manifest in self._manifests:
+            if manifest in self._paths:
                 if manifest not in self._projects:
-                    self._projects[manifest] = _declares_a_client(self._root, manifest)
+                    names = _declared_packages(self._root, manifest)
+                    self._projects[manifest] = (
+                        bool(names & _CLIENT_FRAMEWORKS)
+                        and not names & _SERVER_RUNTIMES
+                        and not any(n.startswith("@remix-run/") for n in names)
+                        and not self._serves(manifest.removesuffix("package.json"), names)
+                    )
                 return self._projects[manifest]
         return False
 
+    def _serves(self, prefix: str, names: set[str]) -> bool:
+        """Whether a project that declares hono or wrangler uses it to serve."""
+        if "wrangler" in names and any(
+            _WORKER_MAIN.search(read_text(self._root, prefix + name))
+            for name in _WRANGLER_CONFIGS if prefix + name in self._paths
+        ):
+            return True
+        return "hono" in names and any(p.startswith(prefix) for p in self._hono_servers)
 
-def _declares_a_client(root: Path, manifest: str) -> bool:
+    @cached_property
+    def _hono_servers(self) -> tuple[str, ...]:
+        """One pass over the tree, however many manifests ask."""
+        return tuple(
+            path for path in self._paths
+            if PurePosixPath(path).suffix in _MINIFIABLE_SUFFIXES
+            and _HONO_SERVER.search(read_text(self._root, path))
+        )
+
+
+def _declared_packages(root: Path, manifest: str) -> set[str]:
     try:
         doc = json.loads(read_text(root, manifest, truncate=False))
     except (ValueError, RecursionError):
-        return False
+        return set()
     tables = [doc.get(k) for k in ("dependencies", "devDependencies")] \
         if isinstance(doc, dict) else []
-    names = {n for t in tables if isinstance(t, dict) for n in t}
-    return bool(names & _CLIENT_FRAMEWORKS) and not (
-        names & _SERVER_RUNTIMES or any(n.startswith("@remix-run/") for n in names)
-    )
+    return {n for t in tables if isinstance(t, dict) for n in t}
 
 
 @dataclass(frozen=True, slots=True)
