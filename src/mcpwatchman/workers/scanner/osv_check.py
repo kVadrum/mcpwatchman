@@ -49,7 +49,6 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import tomllib
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
@@ -64,6 +63,7 @@ from mcpwatchman.workers.scanner.inventory import (
     FileRecord,
     Inventory,
     Role,
+    load_toml,
     read_manifest,
 )
 from mcpwatchman.workers.scanner.reachability import Fault, redact_paths
@@ -578,7 +578,7 @@ def _declared_by(root: Path, records: Iterable[FileRecord]) -> set[str]:
                 names.update(_keys(doc.get(table)))
         elif name == "pyproject.toml":
             try:
-                doc = tomllib.loads(text)
+                doc = load_toml(text)
             except (ValueError, RecursionError):
                 continue
             project = _mapping(doc.get("project"))
@@ -727,7 +727,7 @@ def _declares_nothing(
                 )
         elif name == "pyproject.toml":
             try:
-                doc = tomllib.loads(text)
+                doc = load_toml(text)
             except (ValueError, RecursionError):
                 return None
             project = doc.get("project")
@@ -1086,6 +1086,8 @@ def run_osv(
         )
 
     declared: dict[str | None, tuple[set[str], set[str]]] = {}
+    # Servers can nest, and each reads its members' manifests: parse one once.
+    names_in: dict[str, set[str]] = {}
     # One pass, however many servers a manifestless root holds.
     files_of: dict[str, list[FileRecord]] = {}
     if inventory is not None and projects.servers:
@@ -1110,9 +1112,12 @@ def run_osv(
             own = inventory if owner is None else replace(
                 inventory, files=tuple(files_of.get(owner, ()))
             )
-            declared[owner] = (
-                direct_dependencies(root, own, projects), parsed_ecosystems(own, projects)
-            )
+            direct: set[str] = set()
+            for record in _servers_own(own, projects):
+                if record.path not in names_in:
+                    names_in[record.path] = _declared_by(root, (record,))
+                direct |= names_in[record.path]
+            declared[owner] = (direct, parsed_ecosystems(own, projects))
         return declared[owner]
 
     findings: list[DependencyFinding] = []

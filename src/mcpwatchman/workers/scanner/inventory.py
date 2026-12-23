@@ -36,6 +36,7 @@ import tomllib
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
+from typing import Any
 
 from mcpwatchman.workers.excluded import BUILD_OUTPUT_DIRS, EXCLUDED_DIRS
 
@@ -48,6 +49,9 @@ LARGE_FILE_BYTES = 1024 * 1024
 # archive caps in `source.py` bound what lands on disk, but a git clone is not an
 # archive — nothing upstream bounds a repository's file count.
 MAX_FILES = 100_000
+# Directories below this depth are not entered. Work done per file on its parent
+# directories is multiplied by depth, and git allows a path thousands deep.
+MAX_DEPTH = 64
 # A SEPARATE budget for looking inside build-output directories, deliberately
 # not shared with MAX_FILES: the probe only has to establish whether covered
 # code is there at all, and charging it to the main cap would make a repository
@@ -372,6 +376,9 @@ _TEST_DIRS = {
 }
 
 
+_NODE_TEST_SUFFIXES = tuple(f"-test.{e}" for e in ("js", "cjs", "mjs", "ts", "cts", "mts"))
+
+
 def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
     return bool(
         parts_lower & _TEST_DIRS
@@ -379,6 +386,8 @@ def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
         or lower.endswith(_TEST_SUFFIXES)
         # A suffix only: `smoke-detector.js` names a product, not a test.
         or lower.split(".", 1)[0].endswith(("-smoke", "_smoke"))
+        # Node's own runner collects `*-test.js` and its siblings as tests.
+        or lower.endswith(_NODE_TEST_SUFFIXES)
     )
 
 
@@ -496,7 +505,7 @@ def _entry_points(root: Path) -> tuple[str, ...]:
     pyproject = root / "pyproject.toml"
     if pyproject.is_file() and not pyproject.is_symlink():
         try:
-            data = tomllib.loads(_read_manifest(pyproject))
+            data = load_toml(_read_manifest(pyproject))
         except (ValueError, OSError, RecursionError):
             data = {}
         # ⚠ Each level is checked separately. `data.get("project", {}).get(...)`
@@ -631,6 +640,10 @@ def enumerate_tree(root: Path) -> Inventory:
                     continue
                 try:
                     if entry.is_dir(follow_symlinks=False):
+                        if len(rel.parts) > MAX_DEPTH:
+                            skip("too deep")
+                            truncated = True
+                            continue
                         stack.append((path, False))
                         continue
                     if not entry.is_file(follow_symlinks=False):
@@ -688,6 +701,24 @@ def enumerate_tree(root: Path) -> Inventory:
 # gets its own bound. Generous enough that no realistic entry point is truncated
 # and small enough that a hostile 2 GB "source file" cannot be read into memory.
 SOURCE_READ_MAX_BYTES = 512 * 1024
+
+
+# 64 parts of one dotted key. The parser keeps every prefix of a key, so its
+# memory grows with the SQUARE of the parts: half a megabyte of `a.a.a…=1` asks
+# for hundreds of gigabytes. A real key has a handful.
+_ENDLESS_TOML_KEY = re.compile(
+    r"""(?<![\w\\-])(?:(?:[\w-]++|"(?:[^"\\\n]|\\.)*+"|'[^'\n]*+')[ \t]*+\.[ \t]*+){64}"""
+)
+
+
+def load_toml(text: str) -> dict[str, Any]:
+    """Parse TOML a publisher wrote. The only door to `tomllib` for such text.
+
+    Raises ValueError for a document it refuses, as for a malformed one.
+    """
+    if _ENDLESS_TOML_KEY.search(text):
+        raise ValueError("a dotted key has too many parts to parse safely")
+    return tomllib.loads(text)
 
 
 def read_text(

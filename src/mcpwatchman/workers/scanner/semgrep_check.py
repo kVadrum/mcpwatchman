@@ -51,7 +51,6 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import tomllib
 from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 from enum import StrEnum
@@ -69,6 +68,7 @@ from mcpwatchman.workers.scanner.inventory import (
     Language,
     Role,
     enumerate_tree,
+    load_toml,
     read_text,
 )
 from mcpwatchman.workers.scanner.reachability import Fault, redact_paths
@@ -217,7 +217,7 @@ def _worker_entry(root: Path, config: str) -> bool:
     if not config.endswith(".toml"):
         return bool(re.search(r"[\"']main[\"']\s{0,50}:", text))
     try:
-        doc = tomllib.loads(text)
+        doc = load_toml(text)
     except (ValueError, RecursionError):
         return True
     environments = doc.get("env")
@@ -237,6 +237,7 @@ class _ClientCode:
         self._root = root
         self._inventory = inventory
         self._files: dict[str, bool] = {}
+        self._nearest: dict[PurePosixPath, str | None] = {}
 
     @cached_property
     def _files_in_tree(self) -> tuple[FileRecord, ...]:
@@ -253,8 +254,11 @@ class _ClientCode:
 
     def _project_of(self, rel: str) -> str | None:
         """The nearest directory above a file that holds a `package.json`."""
-        above = (str(p) for p in PurePosixPath(rel).parents)
-        return next((d for d in above if d in self._packages), None)
+        folder = PurePosixPath(rel).parent
+        if folder not in self._nearest:
+            above = (str(p) for p in (folder, *folder.parents))
+            self._nearest[folder] = next((d for d in above if d in self._packages), None)
+        return self._nearest[folder]
 
     @cached_property
     def _serving(self) -> frozenset[str]:
@@ -304,12 +308,13 @@ class _ClientCode:
         return self._files[rel]
 
     def _in_client_project(self, rel: str) -> bool:
-        project = self._project_of(rel)
-        if project is None:
-            return False
-        names = self._packages[project]
-        return (
-            bool(names & _CLIENT_FRAMEWORKS)
+        return self._project_of(rel) in self._clients
+
+    @cached_property
+    def _clients(self) -> frozenset[str]:
+        return frozenset(
+            project for project, names in self._packages.items()
+            if names & _CLIENT_FRAMEWORKS
             and not names & _SERVER_RUNTIMES
             and not any(n.startswith("@remix-run/") for n in names)
             and project not in self._serving

@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import time
 from pathlib import Path
 from unittest import mock
 
@@ -22,6 +23,7 @@ from mcpwatchman.workers.scanner.inventory import (
     Language,
     Role,
     enumerate_tree,
+    load_toml,
     read_text,
 )
 
@@ -756,8 +758,10 @@ def test_a_repository_with_source_is_unchanged_by_its_build_output(tree):
 
 @pytest.mark.parametrize(("path", "is_test"), [
     ("bin/smoke/repair.ts", True), ("ext/pi.smoke.ts", True), ("src/smoke-detector.js", False),
+    ("apps/seller-entry-test.js", True), ("scripts/contract-test.mjs", True),
+    ("src/latest.js", False), ("src/speed-test.py", False),
     ("src/compose-smoke.js", True), ("scripts/proof.selftest.mjs", True),
-    ("src/smokescreen.ts", False), ("src/smoke.ts", False), ("src/seller-entry-test.js", False),
+    ("src/smokescreen.ts", False), ("src/smoke.ts", False),
 ])
 def test_smoke_and_self_tests_are_test_code(path: str, is_test: bool) -> None:
     """`ai.cotal/cotal` was charged for 40 findings in its smoke tests."""
@@ -770,3 +774,38 @@ def test_a_symlink_loop_reads_as_empty(tmp_path: Path) -> None:
     """Python 3.12 raises RuntimeError here, which escaped the whole scan."""
     (tmp_path / "package.json").symlink_to("package.json")
     assert read_text(tmp_path, "package.json") == ""
+
+
+@pytest.mark.parametrize("text", [
+    "a" + ".a" * 5000 + " = 1", '"a"' + '."a"' * 5000 + " = 1", "'a'" + " . 'a'" * 5000 + "=1",
+    "[a" + ".a" * 5000 + "]", 'x = {a' + ".a" * 5000 + "=1}", r'"\""' + r'."\""' * 5000 + "=1",
+])
+def test_an_endless_dotted_key_is_refused_before_it_is_parsed(text: str) -> None:
+    with pytest.raises(ValueError, match="too many parts"):
+        load_toml(text)
+
+
+def test_ordinary_toml_is_parsed_and_the_guard_is_linear() -> None:
+    assert load_toml('a.b."c.d" = "' + "Two words. " * 500 + '"')["a"]["b"]["c.d"].startswith("Two")
+    started = time.process_time()
+    for text in ("a" * 500_000, '"' + '\\"' * 250_000, "a " * 250_000, "a.b " * 125_000,
+                 "." * 500_000, '"a"' * 160_000, " " * 500_000, ("a." * 60 + "=") * 4_000):
+        with contextlib.suppress(ValueError, RecursionError):
+            load_toml(text)
+    assert time.process_time() - started < 5
+
+
+def test_nothing_but_the_guarded_loader_parses_a_publishers_toml() -> None:
+    src = Path(__file__).parents[1] / "src/mcpwatchman/workers"
+    users = {p.name for p in src.rglob("*.py") if "tomllib.load" in p.read_text()}
+    assert users == {"inventory.py"}
+
+
+def test_a_very_deep_tree_is_cut_off_and_says_so(tmp_path: Path) -> None:
+    deep = tmp_path.joinpath(*"d" * 80)
+    deep.mkdir(parents=True)
+    (deep / "a.js").write_text("x")
+    (tmp_path.joinpath(*"d" * 60) / "b.js").write_text("x")
+    inv = enumerate_tree(tmp_path)
+    assert [f.path[-4:] for f in inv.files] == ["b.js"]
+    assert inv.truncated

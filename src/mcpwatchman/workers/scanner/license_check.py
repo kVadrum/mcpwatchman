@@ -24,13 +24,13 @@ from __future__ import annotations
 
 import json
 import re
-import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
 from mcpwatchman.workers.scanner.inventory import (
     Inventory,
     Role,
+    load_toml,
     read_manifest,
     read_text,
 )
@@ -330,7 +330,7 @@ def _manifest_license(root: Path, inventory: Inventory) -> tuple[str | None, str
             value = raw if isinstance(raw, str) else None
         elif name in ("pyproject.toml", "Cargo.toml"):
             try:
-                data = tomllib.loads(text)
+                data = load_toml(text)
             except (ValueError, RecursionError):
                 continue
             # `[workspace.package]` is where a Cargo workspace root puts the
