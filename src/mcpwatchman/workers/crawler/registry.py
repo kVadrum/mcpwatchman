@@ -956,8 +956,9 @@ def fetch_all(
                 if fetched * 100 >= max_pages * _PAGE_CAP_WARN_PERCENT:
                     _log.warning(
                         "the registry took %d of the %d pages a crawl may "
-                        "follow; past that every run refuses. Raise MAX_PAGES "
-                        "in workers/crawler/registry.py, and sync it, before then",
+                        "follow; past that every run refuses. Raise max_pages "
+                        "(default MAX_PAGES in workers/crawler/registry.py, live "
+                        "in the nightly once synced) before then",
                         fetched,
                         max_pages,
                     )
