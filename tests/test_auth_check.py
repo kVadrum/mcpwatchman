@@ -988,7 +988,9 @@ def test_a_detect_secrets_RUNTIME_failure_is_attributed_and_named_honestly(
 
 @pytest.mark.parametrize(("name", "is_credential"), [
     ("MCP_ALLOW_PRIVATE_HOSTS", False), ("PRIVATE_NETWORK_ACCESS", False),
-    ("APPLE_PRIVATE_KEY", True), ("WALLET_PRIVATE", True),
+    ("APPLE_PRIVATE_KEY", True), ("WALLET_PRIVATE", True), ("ALLOW_PRIVATE_IPS", False),
+    ("PRIVATE_PEM", True), ("PRIVATE_JWK", True), ("PRIVATE_ADDRESSES", False),
+    ("ALLOW_PRIVATE_URLS", False), ("PRIVATE_MODE", False), ("ENABLE_PRIVATE_REPOS", False),
 ])
 def test_a_private_network_switch_is_not_a_credential(name: str, is_credential: bool) -> None:
     found = ac._env_credential_names(f"const x = process.env.{name};")

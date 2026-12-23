@@ -41,7 +41,13 @@ from pathlib import Path
 
 from mcpwatchman.workers.bounded import run_bounded
 from mcpwatchman.workers.crawler.registry import RegistryEntry
-from mcpwatchman.workers.scanner.inventory import Inventory, Role, is_test_path, read_text
+from mcpwatchman.workers.scanner.inventory import (
+    Inventory,
+    Role,
+    entry_paths,
+    is_test_path,
+    read_text,
+)
 from mcpwatchman.workers.scanner.reachability import Fault
 from mcpwatchman.workers.scanner.transport_check import Transport, TransportAssessment
 from mcpwatchman.workers.scoring.axes import AxisResult, SubCheck, score_axis
@@ -293,8 +299,11 @@ _ENV_ACCESS_RE = re.compile(
 # use. Word-segment anchored so `KEYBOARD` and `TOKENIZER` do not match.
 _CREDENTIAL_NAME_RE = re.compile(
     r"(?:^|_)(?:KEY|KEYS|TOKEN|TOKENS|SECRET|SECRETS|PASSWORD|PASSWD|PASS|PWD"
-    r"|CREDENTIAL|CREDENTIALS|CREDS|AUTH|APIKEY|PAT|PRIVATE(?=$)|CERT|SIGNING|DSN"
-    r"|SESSION|COOKIE|SALT)(?:$|_)",
+    r"|CREDENTIAL|CREDENTIALS|CREDS|AUTH|APIKEY|PAT|CERT|SIGNING|DSN"
+    r"|SESSION|COOKIE|SALT"
+    # Key material only: `ALLOW_PRIVATE_HOSTS` and `PRIVATE_MODE` are switches.
+    # `PRIVATE_KEY` matches above.
+    r"|PRIVATE(?=$|_(?:PEM|DER|PKCS8|JWKS?|B64|BASE64|HEX|SEED|MNEMONIC)(?:$|_)))(?:$|_)",
     re.IGNORECASE,
 )
 # A secrets-loading library. `dotenv` reads a `.env` file, which is where a
@@ -914,6 +923,7 @@ def _secret_handling(
     absent_reason: str = NO_SOURCE_FETCHED,
     *,
     tool_reason: str = CREDENTIAL_SCAN_ABSENT,
+    declared: frozenset[str] = frozenset(),
 ) -> SubCheck:
     """`03` §4's secret-handling sub-check, over the code a user runs.
 
@@ -924,7 +934,7 @@ def _secret_handling(
     served: list[SecretFinding] = []
     in_test: list[SecretFinding] = []
     for f in secrets or ():
-        (in_test if is_test_path(f.path) else served).append(f)
+        (in_test if is_test_path(f.path, declared) else served).append(f)
     result = _served_secret_handling(
         None if secrets is None else served, source, readme, absent_reason, tool_reason
     )
@@ -1169,7 +1179,8 @@ def assess_auth(
             _authentication_model(entry, transport, source, readme, absent_reason),
             transport.subcheck,
             _secret_handling(
-                secrets, source, readme, absent_reason, tool_reason=tool_reason
+                secrets, source, readme, absent_reason, tool_reason=tool_reason,
+                declared=entry_paths(inventory.entry_points if inventory is not None else ()),
             ),
             _authorization_granularity(source, inventory, absent_reason),
         ],

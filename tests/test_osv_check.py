@@ -6,6 +6,7 @@ import json
 import shutil
 import subprocess
 import types
+from dataclasses import replace
 from decimal import Decimal
 from pathlib import Path
 
@@ -653,8 +654,6 @@ def test_under_a_root_with_no_manifest_the_mcp_project_is_the_server(
 
 def test_one_advisory_under_two_names_is_still_one() -> None:
     """Two versions' groups can lead with different ids for one advisory."""
-    from dataclasses import replace
-
     found = oc.mark_repeats([
         replace(_finding(Severity.HIGH, osv_id="GHSA-a"), aliases=("CVE-1",)),
         replace(_finding(Severity.HIGH, osv_id="PYSEC-9"), aliases=("CVE-1",)),
@@ -1313,7 +1312,6 @@ def test_holds_no_code_has_one_definition(tmp_path: Path, files, expected) -> No
 
 
 def test_build_output_or_an_unfinished_probe_is_never_no_code() -> None:
-    from dataclasses import replace
     base = _inventory(("README.md", Role.DOCS))
     assert base.holds_no_code()
     assert not replace(base, build_output={"javascript": 3}).holds_no_code()
@@ -1393,3 +1391,46 @@ def test_directness_is_read_from_the_project_that_owns_the_lockfile(
     ]}), returncode=1)
     found = {f.osv_id: f.direct for f in oc.run_osv(tmp_path, inv).findings}
     assert found == {"GHSA-a": False, "GHSA-b": True}
+
+
+@pytest.mark.parametrize("files", [
+    {"README.md": "# x\n"},
+    {"package.json": '{"name": "x"}'},
+    {"package.json": '{"dependencies": {"a": "1"}}', "index.js": "run()\n"},
+])
+def test_a_walk_that_stopped_early_never_blames_the_publisher(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, files: dict[str, str]
+) -> None:
+    """"No lockfile", "holds no code" and "declares nothing" are absences."""
+    _no_osv_run(monkeypatch)
+    inv = replace(_tree(tmp_path, files), truncated=True)
+    result = oc.run_osv(tmp_path, inv)
+    assert result.fault is Fault.PROJECT
+    assert "whether one is there is unknown" in result.reason
+    assert not inv.holds_no_code()
+
+
+def test_deeply_nested_servers_cost_one_pass_over_the_files(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Files times nested servers once took minutes on a tree within our bounds."""
+    import time
+
+    files, folder = {"z/package.json": "{}"}, ""
+    for i in range(60):
+        folder += f"{i:02d}{'d' * 40}/"
+        files[f"{folder}package.json"] = '{"dependencies": {"mcp": "1"}}'
+        files[f"{folder}package-lock.json"] = "{}"
+    inv = _tree(tmp_path, files)
+    inv = replace(inv, files=inv.files + tuple(
+        FileRecord(path=f"{folder}f{i}.js", language=Language.JAVASCRIPT, role=Role.SOURCE,
+                   size_bytes=1, sha256="0" * 64)
+        for i in range(30_000)
+    ))
+    _fake_run(monkeypatch, json.dumps({"results": [
+        {"source": {"path": str(tmp_path / f)}, "packages": []}
+        for f in files if f.endswith("-lock.json")
+    ]}))
+    started = time.perf_counter()
+    assert oc.run_osv(tmp_path, inv).status is oc.OsvStatus.OK
+    assert time.perf_counter() - started < 2

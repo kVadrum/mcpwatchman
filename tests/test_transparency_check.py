@@ -481,3 +481,20 @@ def test_a_documentation_lookup_is_linear_in_the_file_count(tmp_path: Path) -> N
     started = time.monotonic()
     _find(Inventory(files=files), "changelog")
     assert time.monotonic() - started < 1.0  # was 11.7 s
+
+
+def test_a_walk_that_stopped_early_scores_no_absence(tmp_path: Path) -> None:
+    """What was found still scores; what was not found is unknown, and ours."""
+    from dataclasses import replace
+
+    (tmp_path / "CHANGELOG.md").write_text("# 1.0\n")
+    (tmp_path / "server.py").write_text("run()\n")
+    whole = enumerate_tree(tmp_path)
+    before = {c.name: c.score for c in assess_transparency(tmp_path, whole).subchecks}
+    assert before["license"] == before["security_contact"] == before["readme_quality"] == 0
+    after = assess_transparency(tmp_path, replace(whole, truncated=True)).subchecks
+    assert {c.name: c.score for c in after} == {
+        "license": None, "readme_quality": None, "declared_scopes": None,
+        "changelog": 100, "security_contact": None,
+    }
+    assert {c.fault for c in after if c.score is None} == {"project"}

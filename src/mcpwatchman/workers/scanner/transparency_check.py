@@ -416,10 +416,33 @@ def assess_transparency(
         ])
 
     facts = documentation_facts(root, inventory)
-    return score_axis(AXIS, [
+    checks = [
         assess_license(root, inventory),
         score_readme(facts),
         score_declared_scopes(facts),
         score_changelog(facts),
         score_security_contact(facts),
-    ])
+    ]
+    if inventory.truncated:
+        checks = [_unless_absent(c, facts, inventory) for c in checks]
+    return score_axis(AXIS, checks)
+
+
+def _unless_absent(
+    check: SubCheck, facts: DocumentationFacts, inventory: Inventory
+) -> SubCheck:
+    """A sub-check from a walk that stopped early, minus any claim of absence."""
+    found = {
+        "license": bool(inventory.by_role(Role.LICENSE)),
+        "changelog": facts.changelog_path is not None,
+        "security_contact": facts.security_path is not None,
+    }.get(check.name, facts.readme_path is not None)
+    if found or check.score is None or check.score == 100:
+        return check
+    return SubCheck(
+        check.name, None,
+        reason=("the file this checks was not found, and this scanner's bounded walk "
+                "of the source tree stopped before it finished — so whether it is "
+                "there is unknown"),
+        fault=Fault.PROJECT.value,
+    )

@@ -809,6 +809,14 @@ def _no_lockfile(
             methodology_version=version,
         )
 
+    if inventory.truncated:
+        # Every claim below is an absence, and the walk stopped early.
+        return unassessed(
+            "no lockfile was found, and this scanner's bounded walk of the source "
+            "tree stopped before it finished — so whether one is there is unknown",
+            Fault.PROJECT,
+            loose,
+        )
     # "No dependency manifest" is an absence claim about a named publisher, so
     # every file that can DECLARE dependencies counts, not only the roles the
     # inventory parses: a code-free wheel's METADATA, an sdist's PKG-INFO or
@@ -1005,6 +1013,7 @@ def run_osv(
             status=OsvStatus.UNAVAILABLE,
             reason=(
                 f"the only lockfile{'' if n == 1 else 's'} "
+                f"{'found before the walk stopped ' if inventory.truncated else ''}"
                 f"({', '.join(nested_candidates[:3])}) "
                 + ("sits" if n == 1 else "each sit")
                 + " inside a nested sub-project — a directory below this one "
@@ -1087,10 +1096,16 @@ def run_osv(
     declared: dict[str | None, tuple[set[str], set[str]]] = {}
     # Servers can nest, and each reads its members' manifests: parse one once.
     names_in: dict[str, set[str]] = {}
-    # One pass, however many servers a manifestless root holds.
+    # One pass, however many servers a manifestless root holds, and only the
+    # manifests: every file under every nested server is a product of the two.
     files_of: dict[str, list[FileRecord]] = {}
     if inventory is not None and projects.servers:
         for record in inventory.files:
+            if (
+                Path(record.path).name not in _MANIFEST_ECOSYSTEM
+                or projects.hold(record.path)
+            ):
+                continue
             folders = record.path.split("/")[:-1]
             for depth in range(1, len(folders) + 1):
                 above = "/".join(folders[:depth])
@@ -1110,17 +1125,17 @@ def run_osv(
         if owner not in projects.servers:
             owner = None
         if owner not in declared:
-            own = inventory if owner is None else replace(
-                inventory, files=tuple(files_of.get(owner, ()))
-            )
-            own = replace(own, files=_servers_own(own, projects))
-            direct: set[str] = set()
-            for record in own.files:
-                if Path(record.path).name not in _MANIFEST_ECOSYSTEM:
-                    continue
-                if record.path not in names_in:
-                    names_in[record.path] = _declared_by(root, (record,))
-                direct |= names_in[record.path]
+            if owner is None:
+                # The whole tree, read once: nothing here is worth keeping.
+                own = replace(inventory, files=_servers_own(inventory, projects))
+                direct = _declared_by(root, own.files)
+            else:
+                own = replace(inventory, files=tuple(files_of.get(owner, ())))
+                direct = set()
+                for record in own.files:
+                    if record.path not in names_in:
+                        names_in[record.path] = _declared_by(root, (record,))
+                    direct |= names_in[record.path]
             declared[owner] = (direct, parsed_ecosystems(own, OtherProjects()))
         return declared[owner]
 

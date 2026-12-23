@@ -54,7 +54,7 @@ import shutil
 from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 from enum import StrEnum
-from functools import cached_property
+from functools import cache, cached_property
 from pathlib import Path, PurePosixPath
 
 import yaml
@@ -67,8 +67,11 @@ from mcpwatchman.workers.scanner.inventory import (
     Inventory,
     Language,
     Role,
+    entry_paths,
     enumerate_tree,
+    is_test_path,
     load_toml,
+    read_manifest,
     read_text,
 )
 from mcpwatchman.workers.scanner.reachability import Fault, redact_paths
@@ -117,6 +120,7 @@ EVIDENCE_CONTEXT_LINES = 2
 # lints at 100) and far below a minified bundle, which routinely runs to tens of
 # thousands of characters on one line.
 MINIFIED_LINE_CHARS = 500
+_SCRIPT_SUFFIXES = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx"}
 _MINIFIABLE_SUFFIXES = {".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx", ".css"}
 # Only the head is read: a bundle's first line is already over the threshold,
 # and this runs per file on trees of a few hundred.
@@ -213,9 +217,12 @@ def _worker_entry(root: Path, config: str) -> bool:
     """Whether a wrangler config names a Worker to run, and not only pages.
 
     JSON configs may hold comments, so one is searched for the key, never
-    parsed; a `main` that is something else reads as a Worker, the safe way.
+    parsed; a `main` that is something else reads as a Worker, the safe way. So
+    does a config too large to read.
     """
-    text = read_text(root, config, truncate=False)
+    text = read_manifest(root, config)
+    if not text:
+        return True
     if not config.endswith(".toml"):
         return bool(re.search(r"[\"']main[\"']\s{0,50}:", text))
     try:
@@ -325,7 +332,7 @@ class _ClientCode:
 
 def _declared_packages(root: Path, manifest: str) -> set[str]:
     try:
-        doc = json.loads(read_text(root, manifest, truncate=False))
+        doc = json.loads(read_manifest(root, manifest))
     except (ValueError, RecursionError):
         return set()
     if not isinstance(doc, dict):
@@ -1032,9 +1039,14 @@ def run_semgrep(
 
     ceiling = Confidence(confidence_ceiling(version))
     order = [Confidence.LOW, Confidence.MEDIUM, Confidence.HIGH]
-    test_paths = frozenset(
-        f.path for f in inventory.files if f.role is Role.TEST
-    ) if inventory is not None else frozenset()
+    # By path, not by inventory record: semgrep walks the tree itself and reaches
+    # files past the inventory's bounds.
+    declared_paths = entry_paths(inventory.entry_points if inventory is not None else ())
+
+    @cache
+    def in_test(rel: str | None) -> bool:
+        return inventory is not None and rel is not None and is_test_path(rel, declared_paths)
+
     findings: list[CodeFinding] = []
     client_code = _ClientCode(root, inventory)
     for result in payload.get("results", []):
@@ -1071,7 +1083,7 @@ def run_semgrep(
         line = int(result.get("start", {}).get("line", 0))
         client = (
             meta.get("mcp_pattern") == "value-to-fetch"
-            and candidate.suffix in _MINIFIABLE_SUFFIXES
+            and candidate.suffix.lower() in _SCRIPT_SUFFIXES
             and client_code.holds(rel)
         )
         findings.append(
@@ -1086,7 +1098,7 @@ def run_semgrep(
                 mcp_pattern=str(meta.get("mcp_pattern", "")),
                 cwe=str(meta.get("cwe", "")),
                 declared_confidence=declared if effective is not declared else None,
-                in_test=rel in test_paths,
+                in_test=in_test(rel),
                 listed=bool(entry.get("listed", False)),
                 client_side=client,
             )
@@ -1113,9 +1125,9 @@ def run_semgrep(
             return None
 
     scanned_tests = sum(
-        1 for p in payload.get("paths", {}).get("scanned", []) if _rel(p) in test_paths
+        1 for p in payload.get("paths", {}).get("scanned", []) if in_test(_rel(p))
     )
-    unparsed = {p for p in unparsed if _rel(p) not in test_paths}
+    unparsed = {p for p in unparsed if not in_test(_rel(p))}
     total = max(0, scanned - scanned_tests)
     parsed = max(0, total - len(unparsed))
     # ⚠ ROUND DOWN. 1276 of 1277 files parsed quantizes to "1.00" under

@@ -1079,6 +1079,8 @@ def test_a_hostile_tree_reads_each_client_manifest_once(tmp_path: Path, monkeypa
     code, read = _client_code(tmp_path), []
     real = sc.read_text
     monkeypatch.setattr(sc, "read_text", lambda r, p, **k: read.append(p) or real(r, p, **k))
+    whole = sc.read_manifest
+    monkeypatch.setattr(sc, "read_manifest", lambda r, p: read.append(p) or whole(r, p))
     assert all(code.holds(n) for n in [*names, *names])
     assert sorted(read) == sorted([*names, "app/package.json"])
 
@@ -1088,3 +1090,78 @@ def test_a_client_side_finding_is_listed_not_deducted() -> None:
                 message="", path="a.ts", line=1, excerpt="")
     assert sc.CodeFinding(**base).deducts is True
     assert sc.CodeFinding(**base, client_side=True).deducts is False
+
+
+def test_a_test_file_past_the_inventorys_bounds_is_still_test_code(
+    tree: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """semgrep walks the tree itself, so it reaches files the inventory stopped
+    short of; the inventory's own records cannot say what those are."""
+    from mcpwatchman.workers.scanner import inventory
+
+    monkeypatch.setattr(inventory, "MAX_DEPTH", 1)
+    deep = "a/b/c/tests/test_server.py"
+    (tree / deep).parent.mkdir(parents=True)
+    (tree / deep).write_text("import pickle\n")
+    inv = enumerate_tree(tree)
+    assert inv.truncated and deep not in {f.path for f in inv.files}
+    _fake_run(monkeypatch, _payload([
+        _result("mcp-python-tool-arg-to-shell", path=deep, line=1),
+    ], scanned=("server.py", deep)))
+    result = sc.run_semgrep(tree, rules=RULES, inventory=inv)
+    assert [f.in_test for f in result.findings] == [True]
+
+
+def test_a_declared_entry_point_named_like_a_test_is_deducted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "package.json").write_text('{"main": "./speed-test.js"}')
+    for name in ("speed-test.js", "other-test.js"):
+        (tmp_path / name).write_text("run()\n")
+    _fake_run(monkeypatch, _payload([
+        _result("mcp-python-tool-arg-to-shell", path=n, line=1)
+        for n in ("speed-test.js", "other-test.js")
+    ], scanned=("speed-test.js", "other-test.js")))
+    result = sc.run_semgrep(tmp_path, rules=RULES, inventory=enumerate_tree(tmp_path))
+    assert {f.path: f.in_test for f in result.findings} == {
+        "speed-test.js": False, "other-test.js": True,
+    }
+
+
+def test_a_module_typescript_file_in_a_web_app_is_client_code(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """And a manifest past the source-read bound still declares what it does."""
+    (tmp_path / "package.json").write_text(
+        json.dumps({"description": "x" * 600_000, "dependencies": {"react-dom": "19"}})
+    )
+    (tmp_path / "api.mts").write_text("export const get = (u: string) => fetch(u);\n")
+    found = _result("mcp-python-ssrf-nonliteral-url", path="api.mts", line=1)
+    found["extra"]["metadata"]["mcp_pattern"] = "value-to-fetch"
+    _fake_run(monkeypatch, _payload([found], scanned=("api.mts",)))
+    result = sc.run_semgrep(tmp_path, rules=RULES, inventory=enumerate_tree(tmp_path))
+    assert [f.client_side for f in result.findings] == [True]
+
+
+def test_a_finding_in_one_project_reads_no_other_projects_code(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for project, deps in (("api", {"express": "5"}), ("web", {"react-dom": "19", "hono": "4"})):
+        (tmp_path / project).mkdir()
+        (tmp_path / project / "package.json").write_text(json.dumps({"dependencies": deps}))
+        (tmp_path / project / "a.js").write_text("run()\n")
+    code = sc._ClientCode(tmp_path, enumerate_tree(tmp_path))
+    read: list[str] = []
+    real = sc.read_text
+    monkeypatch.setattr(sc, "read_text", lambda r, p, **k: read.append(p) or real(r, p, **k))
+    assert not code.holds("api/a.js")
+    assert read == ["api/a.js"]
+
+
+def test_a_padded_worker_config_does_not_hide_the_worker(tmp_path: Path) -> None:
+    (tmp_path / "package.json").write_text('{"dependencies": {"react-dom": "19"}}')
+    (tmp_path / "w.js").write_text("export default { fetch: (r) => fetch(r.url) }\n")
+    assert _client_code(tmp_path).holds("w.js") is True
+    for size in (600_000, 1_200_000):
+        (tmp_path / "wrangler.toml").write_text('main = "w.js"\n#' + "x" * size)
+        assert _client_code(tmp_path).holds("w.js") is False

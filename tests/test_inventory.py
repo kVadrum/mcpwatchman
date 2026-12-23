@@ -809,3 +809,93 @@ def test_a_very_deep_tree_is_cut_off_and_says_so(tmp_path: Path) -> None:
     inv = enumerate_tree(tmp_path)
     assert [f.path[-4:] for f in inv.files] == ["b.js"]
     assert inv.truncated
+
+
+@pytest.mark.parametrize(("manifest", "path"), [
+    ('{"bin": {"x": "./speed-test.js"}}', "speed-test.js"),
+    ('{"main": "tests/server.js"}', "tests/server.js"),
+    ('{"bin": "bin/net-smoke"}', "bin/net-smoke.js"),
+    ('{"bin": "/tests/server.js"}', "tests/server.js"),
+    ('{"bin": "../tests/server.js"}', "tests/server.js"),
+    (r'{"bin": "tests\\server.js"}', "tests/server.js"),
+    ('{"bin": "tests:server.js"}', "tests/server.js"),
+    ('{"main": "./tests"}', "tests/index.js"),
+    ('{"main": "./tests/a:b.js"}', "tests/a:b.js"),
+    ('{"exports": "./tests/server.js"}', "tests/server.js"),
+    ('{"exports": {".": {"import": ["./tests/server.js"]}}}', "tests/server.js"),
+    ('[project.scripts]\nx = "test_server:main"\n', "test_server.py"),
+    ('[project.scripts]\nx = "spec.server:main"\n', "src/spec/server.py"),
+    ('[project.scripts]\nx = "spec:main"\n', "spec/__init__.py"),
+])
+def test_a_declared_entry_point_is_never_test_code(
+    tmp_path: Path, manifest: str, path: str
+) -> None:
+    from mcpwatchman.workers.scanner.inventory import entry_paths, is_test_path
+
+    kind = "package.json" if manifest.startswith("{") else "pyproject.toml"
+    (tmp_path / kind).write_text(manifest)
+    for name in (path, "tests/other-test.js"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("run()\n")
+    inv = enumerate_tree(tmp_path)
+    roles = {f.path: f.role for f in inv.files}
+    assert roles[path] is Role.SOURCE
+    assert roles["tests/other-test.js"] is Role.TEST
+    assert not is_test_path(path, entry_paths(inv.entry_points))
+
+
+_DOTS = ".".join(["a"] * 80)
+
+
+@pytest.mark.parametrize("text", [
+    f"# {_DOTS}\nx = 1\n",
+    f'x = "{_DOTS}"\n',
+    f"x = '{_DOTS}'\n",
+    f'x = """\n{_DOTS} = "1"\n"""\n',
+    f"x = '''\n{_DOTS}\n'''\n",
+])
+def test_dots_in_a_comment_or_a_string_are_not_a_key(text: str) -> None:
+    from mcpwatchman.workers.scanner.inventory import load_toml
+
+    load_toml(text)
+
+
+@pytest.mark.parametrize("before", [
+    'x = """a""""', 'x = """a"""""', 'x = """"a"""', 'x = """\\""""""', "x = '''a'''''",
+    'x = "\\""', 'x = "#"', "x = '\\'", 'x = "" # "',
+])
+@pytest.mark.parametrize("key", [_DOTS, ".".join(['"a"'] * 80), " . ".join(["'#'"] * 80)])
+def test_no_string_before_a_long_key_hides_it(before: str, key: str) -> None:
+    """Each prefix is valid TOML, so the parser would reach the key."""
+    import tomllib
+
+    from mcpwatchman.workers.scanner.inventory import load_toml
+
+    tomllib.loads(before + "\n")
+    for text in (f"{before}\n{key} = 1\n", f"t = {{ {before.split(' # ')[0]}, {key} = \"\" }}\n"):
+        with pytest.raises(ValueError, match="too many parts"):
+            load_toml(text)
+
+
+@pytest.mark.parametrize("text", [
+    '"""' + '\\"""' * 120_000, '"' + '\\"' * 250_000, '"""' + '""a' * 160_000,
+    "'''" + "''a" * 160_000, "a " * 250_000, '""' * 250_000, "a." * 40 + " " * 400_000,
+])
+def test_the_key_guard_is_linear_on_unclosed_text(text: str) -> None:
+    import time
+
+    from mcpwatchman.workers.scanner.inventory import _ENDLESS_TOML_KEY, _TOML_TEXT
+
+    started = time.perf_counter()
+    _ENDLESS_TOML_KEY.search(_TOML_TEXT.sub('""', text))
+    assert time.perf_counter() - started < 2
+
+
+@pytest.mark.parametrize("root_export", ['".": "./index.js", ', ""])
+def test_an_exported_test_helper_is_still_test_code(tmp_path: Path, root_export: str) -> None:
+    (tmp_path / "package.json").write_text(
+        f'{{"exports": {{{root_export}"./testing": "./tests/helper.js"}}}}'
+    )
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests/helper.js").write_text("run()\n")
+    assert {f.role for f in enumerate_tree(tmp_path).files if "helper" in f.path} == {Role.TEST}

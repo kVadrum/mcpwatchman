@@ -31,8 +31,10 @@ import contextlib
 import hashlib
 import json
 import os
+import posixpath
 import re
 import tomllib
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
@@ -261,10 +263,10 @@ class Inventory:
         The claim Code Safety and Dependency Health both publish about a named
         publisher ("holds no code"), so it has one definition. A Dockerfile is
         a build recipe, not the server's code; test files are not the served
-        artifact. Build output counts as code, and a build-output probe that
-        ran out of budget may not assert an absence (CLAUDE.md).
+        artifact. Build output counts as code, and a walk or a build-output
+        probe that stopped early may not assert an absence (CLAUDE.md).
         """
-        if not self.files or self.build_output or self.build_output_truncated:
+        if not self.files or self.truncated or self.build_output or self.build_output_truncated:
             return False
         return not any(
             (f.role in (Role.SOURCE, Role.ENTRY_POINT) and f.language is not Language.DOCKERFILE)
@@ -389,17 +391,44 @@ def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
     )
 
 
-def is_test_path(path: str) -> bool:
+def is_test_path(path: str, declared: frozenset[str] = frozenset()) -> bool:
     """Whether a tree-relative path is test code, as the inventory classifies it.
 
     For a check whose tool walks the tree itself and names files the inventory
-    may not list (detect-secrets).
+    may not list (detect-secrets, semgrep). `declared` is `entry_paths`: a file
+    the root manifest declares is what a user runs, whatever its name says.
     """
     rel = Path(path)
-    return _is_test(rel, rel.name.lower(), {p.lower() for p in rel.parts[:-1]})
+    return _is_test(
+        rel, rel.name.lower(), {p.lower() for p in rel.parts[:-1]}
+    ) and rel.as_posix() not in declared
 
 
-def _role_of(rel: Path, language: Language) -> Role:
+_PYTHON_SCRIPT = re.compile(r"\s*([\w.]+)\s*:\s*[\w.]+\s*(?:\[.*\]\s*)?")
+
+
+def entry_paths(entry_points: Iterable[str]) -> frozenset[str]:
+    """The files declared entry points name.
+
+    Resolved the way npm and Node do: `bin` may use backslashes or colons and
+    cannot climb out of the package, `x` also means `x.js`, and a directory
+    means its `index.js`. A Python script names a module (`pkg.cli:main`),
+    which may sit under `src/`.
+    """
+    paths: set[str] = set()
+    for entry in entry_points:
+        if script := _PYTHON_SCRIPT.fullmatch(entry):
+            stem = script[1].replace(".", "/")
+            for base in (stem, f"src/{stem}"):
+                paths |= {f"{base}.py", f"{base}/__init__.py", f"{base}/__main__.py"}
+        slashed = entry.replace("\\", "/")
+        for form in {slashed, slashed.replace(":", "/")}:
+            path = posixpath.normpath("/" + form).lstrip("/")
+            paths |= {path, f"{path}.js", f"{path}/index.js".lstrip("/")}
+    return frozenset(paths)
+
+
+def _role_of(rel: Path, language: Language, declared: frozenset[str] = frozenset()) -> Role:
     name = rel.name
     lower = name.lower()
     parts_lower = {p.lower() for p in rel.parts[:-1]}
@@ -412,7 +441,9 @@ def _role_of(rel: Path, language: Language) -> Role:
     # tests are separated at all: `03` §3 grades what runs, and a fixture is
     # evidence of testing, not of risk. Same for a lockfile or a README under a
     # test tree — none of them is the served artifact.
-    if _is_test(rel, lower, parts_lower):
+    # A declared entry point is the exception: it is what runs, by the
+    # publisher's own word.
+    if _is_test(rel, lower, parts_lower) and rel.as_posix() not in declared:
         return Role.TEST
 
     if name in _MCP_MANIFEST_NAMES:
@@ -468,6 +499,24 @@ def _read_manifest(path: Path) -> str:
     return raw.decode("utf-8", "replace")
 
 
+def _main_export(exports: object) -> list[str]:
+    """What `import "<package>"` runs, under every condition. Subpaths are not
+    entry points: a package may export its own test helpers."""
+    if isinstance(exports, dict) and "." in exports:
+        exports = exports["."]
+    found: list[str] = []
+    pending = [exports]
+    while pending:
+        value = pending.pop()
+        if isinstance(value, str):
+            found.append(value)
+        elif isinstance(value, dict):
+            pending.extend(v for k, v in value.items() if not k.startswith("."))
+        elif isinstance(value, list):
+            pending.extend(value)
+    return found
+
+
 def _entry_points(root: Path) -> tuple[str, ...]:
     """Declared executables: `package.json` bin, `pyproject.toml` scripts.
 
@@ -494,6 +543,7 @@ def _entry_points(root: Path) -> tuple[str, ...]:
             main = data.get("main")
             if isinstance(main, str):
                 found.append(main)
+            found.extend(_main_export(data.get("exports")))
 
     pyproject = root / "pyproject.toml"
     if pyproject.is_file() and not pyproject.is_symlink():
@@ -531,6 +581,8 @@ def enumerate_tree(root: Path) -> Inventory:
     """
     root = root.resolve()
     records: list[FileRecord] = []
+    entry_points = _entry_points(root)
+    declared = entry_paths(entry_points)
     skipped: dict[str, int] = {}
     total = 0
     truncated = False
@@ -656,7 +708,7 @@ def enumerate_tree(root: Path) -> Inventory:
                     FileRecord(
                         path=rel.as_posix(),
                         language=language,
-                        role=_role_of(rel, language),
+                        role=_role_of(rel, language, declared),
                         size_bytes=size,
                         sha256=digest,
                         oversized=oversized,
@@ -680,7 +732,7 @@ def enumerate_tree(root: Path) -> Inventory:
     return Inventory(
         files=tuple(records),
         mcp_manifest=manifest,
-        entry_points=_entry_points(root),
+        entry_points=entry_points,
         total_bytes=total,
         skipped=skipped,
         truncated=truncated,
@@ -696,11 +748,24 @@ def enumerate_tree(root: Path) -> Inventory:
 SOURCE_READ_MAX_BYTES = 512 * 1024
 
 
-# 64 parts of one dotted key. The parser keeps every prefix of a key, so its
+# 16 parts of one dotted key. The parser keeps every prefix of a key, so its
 # memory grows with the SQUARE of the parts: half a megabyte of `a.a.a…=1` asks
-# for hundreds of gigabytes. A real key has a handful.
+# for hundreds of gigabytes. A real key has under ten. Matched after
+# `_TOML_TEXT` has emptied every string, so a quoted part reads as `""`.
 _ENDLESS_TOML_KEY = re.compile(
-    r"""(?<![\w\\-])(?:(?:[\w-]++|"(?:[^"\\\n]|\\.)*+"|'[^'\n]*+')[ \t]*+\.[ \t]*+){64}"""
+    r"""(?<![\w"-])(?:(?:[\w-]++|"")[ \t]*+\.[ \t]*+){16}"""
+)
+# Comments and strings, whose dots separate nothing. ⚠ Every alternative also
+# matches unterminated text (a later scan from each quote would be quadratic),
+# and a multi-line string's close takes up to two extra quotes, as the parser's
+# does: a stray one left behind would pair with the next and hide a key.
+_TOML_TEXT = re.compile(
+    r'''#[^\n]*+'''
+    r'''|"""(?:[^"\\]|\\.|"{1,2}(?!"))*+(?:"{3,5})?'''
+    r"""|'''(?:[^']|'{1,2}(?!'))*+(?:'{3,5})?"""
+    r'''|"(?:[^"\\\n]|\\[^\n])*+"?'''
+    r"""|'[^'\n]*+'?""",
+    re.DOTALL,
 )
 
 
@@ -709,7 +774,8 @@ def load_toml(text: str) -> dict[str, Any]:
 
     Raises ValueError for a document it refuses, as for a malformed one.
     """
-    if _ENDLESS_TOML_KEY.search(text):
+    bare = _TOML_TEXT.sub(lambda m: "" if m[0].startswith("#") else '""', text)
+    if _ENDLESS_TOML_KEY.search(bare):
         raise ValueError("a dotted key has too many parts to parse safely")
     return tomllib.loads(text)
 
