@@ -69,7 +69,6 @@ from mcpwatchman.workers.crawler.registry import (
     RegistryEntry,
     current_entries,
     fetch_all,
-    page_cap_warning,
     resolve_source,
 )
 from mcpwatchman.workers.scanner.forge import TOKEN_ENV_VARS, token_from_env
@@ -479,8 +478,6 @@ def main() -> int:
         f"({time.time() - started:.0f}s)",
         flush=True,
     )
-    if warning := page_cap_warning(len(manifest)):
-        print(warning, flush=True)
 
     previous: dict[str, dict] = {}
     if store.exists(args.out):

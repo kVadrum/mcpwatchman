@@ -11,9 +11,7 @@ from __future__ import annotations
 import pytest
 
 from mcpwatchman.workers.crawler.registry import (
-    MAX_PAGES,
     OFFICIAL_META_KEY,
-    PAGE_LIMIT,
     RegistryUnavailableError,
     Repository,
     SourceKind,
@@ -24,7 +22,6 @@ from mcpwatchman.workers.crawler.registry import (
     fetch_all,
     hashes_of,
     manifest_hash,
-    page_cap_warning,
     parse_entry,
     parse_page,
     resolve_source,
@@ -417,13 +414,18 @@ def test_the_default_cap_reads_a_registry_past_a_thousand_pages():
     assert len(entries) == 1001 and entries[-1].name == "n/last"
 
 
-def test_the_page_cap_is_announced_before_it_refuses():
-    threshold = MAX_PAGES * PAGE_LIMIT * 80 // 100
-    assert page_cap_warning(99_148) is None
-    assert page_cap_warning(threshold - PAGE_LIMIT) is None
-    # A part-filled page is still a page the crawl has to follow.
-    warning = page_cap_warning(threshold - PAGE_LIMIT + 1)
-    assert warning and str(MAX_PAGES) in warning
+@pytest.mark.parametrize(("pages", "warned"), [(7, False), (8, True), (10, True)])
+def test_a_crawl_near_its_page_cap_says_so_and_still_succeeds(pages, warned, caplog):
+    """Counted in pages fetched. Every page here is nearly empty, so a count
+    worked out from the entries would stay silent on all three."""
+    served = [
+        {"servers": [make_raw(name=f"n/{i}")], "metadata": {"nextCursor": f"c{i}"}}
+        for i in range(pages - 1)
+    ]
+    served.append({"servers": [make_raw(name="n/last")], "metadata": {}})
+    entries = fetch_all(client=_FakeClient(served), max_pages=10, pause=0)
+    assert len(entries) == pages
+    assert (f"took {pages} of the 10 pages" in caplog.text) is warned
 
 
 def test_default_pause_is_nonzero():

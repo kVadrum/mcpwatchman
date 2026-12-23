@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import time
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
@@ -37,6 +38,8 @@ from mcpwatchman.workers.scanner.reachability import (
     SourceAvailability,
     SourceState,
 )
+
+_log = logging.getLogger(__name__)
 
 REGISTRY_BASE_URL = "https://registry.modelcontextprotocol.io"
 SERVERS_PATH = "/v0/servers"
@@ -102,8 +105,9 @@ DEFAULT_PAUSE = 1.0
 # clock starts before the crawl: check that limit before raising this one.
 MAX_PAGES = 3000
 
-# The share of `MAX_PAGES` past which `page_cap_warning` speaks: weeks of notice
-# at the growth above.
+# The share of its page cap past which a crawl that still succeeded says so:
+# weeks of notice at the growth above. The refusal itself is right and arrives
+# too late to act on, being the night that publishes nothing.
 _PAGE_CAP_WARN_PERCENT = 80
 
 
@@ -874,22 +878,6 @@ class RegistryUnavailableError(RuntimeError):
     """The registry could not be read. `02` §146 owns the retry policy."""
 
 
-def page_cap_warning(entries: int) -> str | None:
-    """A line to log when a manifest is close to the cap `fetch_all` refuses at.
-
-    The refusal is right and arrives too late to act on: it is the night that
-    publishes nothing. `None` while there is room.
-    """
-    pages = -(-entries // PAGE_LIMIT)
-    if pages * 100 < MAX_PAGES * _PAGE_CAP_WARN_PERCENT:
-        return None
-    return (
-        f"WARNING: the registry fills {pages} of the {MAX_PAGES} pages a crawl "
-        "may follow; past that every run refuses. Raise MAX_PAGES in "
-        "workers/crawler/registry.py, and sync it, before then"
-    )
-
-
 def fetch_all(
     *,
     base_url: str = REGISTRY_BASE_URL,
@@ -949,7 +937,7 @@ def fetch_all(
     cursor: str | None = None
     seen_cursors: set[str] = set()
     try:
-        for _ in range(max_pages):
+        for fetched in range(1, max_pages + 1):
             params: dict[str, Any] = {"limit": limit}
             if latest_only:
                 params["version"] = "latest"
@@ -963,6 +951,16 @@ def fetch_all(
             page, cursor = parse_page(payload)
             entries.extend(page)
             if not cursor:
+                # Pages, never entries / PAGE_LIMIT: the cap counts requests, and
+                # a short page or a row `parse_page` drops still costs one.
+                if fetched * 100 >= max_pages * _PAGE_CAP_WARN_PERCENT:
+                    _log.warning(
+                        "the registry took %d of the %d pages a crawl may "
+                        "follow; past that every run refuses. Raise MAX_PAGES "
+                        "in workers/crawler/registry.py, and sync it, before then",
+                        fetched,
+                        max_pages,
+                    )
                 return entries
             # A repeated cursor means the server is looping us; stopping with a
             # partial result would silently delist the tail, so this is an error.
