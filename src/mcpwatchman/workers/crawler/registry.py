@@ -98,11 +98,12 @@ DEFAULT_PAUSE = 1.0
 #
 # 3000 pages is 300,000 entries against 99,148 on 2026-12-19, growing by about
 # 1,100 a day. A crawl that ran all the way to it would take about 55 minutes,
-# inside the nightly unit's 3 h.
+# and that comes out of the nightly's scan deadline (`ops/nightly.sh`), whose
+# clock starts before the crawl: check that limit before raising this one.
 MAX_PAGES = 3000
 
-# The share of `MAX_PAGES` past which `page_cap_warning` speaks: at 80% and
-# 1,100 entries a day, about 50 nights before the crawl would refuse.
+# The share of `MAX_PAGES` past which `page_cap_warning` speaks: weeks of notice
+# at the growth above.
 _PAGE_CAP_WARN_PERCENT = 80
 
 
