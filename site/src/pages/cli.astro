@@ -77,7 +77,9 @@ mcpwatchman check @scope/some-mcp-server --format json</code></pre>
     <h3>Compact output</h3>
     <p>
       One line per server: each axis as <code>score@measured-share</code>, or{" "}
-      <code>null</code> when not assessed. A real record:
+      <code>null</code> when not assessed. When the scanned package's version
+      is not the registry entry's, <code>package=</code> names it. A real
+      record:
     </p>
     <pre><code>{compact}</code></pre>
 

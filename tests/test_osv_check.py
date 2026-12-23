@@ -651,6 +651,28 @@ def test_under_a_root_with_no_manifest_the_mcp_project_is_the_server(
     assert result.nested_lockfiles == ("clients/n8n/package-lock.json",)
 
 
+def test_one_advisory_under_two_names_is_still_one() -> None:
+    """Two versions' groups can lead with different ids for one advisory."""
+    from dataclasses import replace
+
+    found = oc.mark_repeats([
+        replace(_finding(Severity.HIGH, osv_id="GHSA-a"), aliases=("CVE-1",)),
+        replace(_finding(Severity.HIGH, osv_id="PYSEC-9"), aliases=("CVE-1",)),
+        _finding(Severity.HIGH, osv_id="GHSA-a", package="other"),
+    ])
+    assert [f.repeat for f in found] == [False, True, False]
+
+
+def test_a_workspace_manifest_does_not_hide_the_server_below_it(tmp_path: Path) -> None:
+    others = oc.other_projects(tmp_path, _tree(tmp_path, {
+        "work/package.json": '{"private": true}', "work/server/package.json": _MCP_PKG,
+        "work/server/examples/x/package.json": "{}",
+    }))
+    assert not others.hold("work/server/package-lock.json")
+    assert others.hold("work/package-lock.json")
+    assert others.hold("work/server/examples/x/package-lock.json")
+
+
 @pytest.mark.parametrize(("files", "is_server"), [
     ({"srv/Cargo.toml": '[dependencies]\nrmcp = "0.8"\n'}, True),
     ({"srv/setup.py": 'setup(install_requires=["fastmcp"])'}, True),
@@ -662,7 +684,7 @@ def test_a_server_in_a_subdirectory_is_found_by_any_manifest(
     tmp_path: Path, files: dict[str, str], is_server: bool
 ) -> None:
     others = oc.other_projects(tmp_path, _tree(tmp_path, files))
-    assert others == (frozenset() if is_server else frozenset({"srv"}))
+    assert others.hold("srv/package-lock.json") is not is_server
 
 
 def test_a_lone_project_that_is_not_an_mcp_server_is_our_gap(
@@ -696,7 +718,7 @@ def test_one_advisory_in_two_installed_versions_deducts_once() -> None:
         _finding(None, osv_id="GHSA-a"),
     ])
     assert [f.deducts for f in found] == [False, True, True, False]
-    assert [f.repeat for f in found] == [True, False, False, False]
+    assert [f.repeat for f in found] == [True, False, False, True]
     # 15 + 8 * 0.75 = 21
     assert oc.dependency_axis_score(found) == 79
 

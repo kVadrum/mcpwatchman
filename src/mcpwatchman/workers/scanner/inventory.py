@@ -375,8 +375,9 @@ _TEST_DIRS = {
 def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
     return bool(
         parts_lower & _TEST_DIRS
-        or lower.startswith(("test_", "spec_", "smoke_", "smoke-"))
+        or lower.startswith(("test_", "spec_"))
         or lower.endswith(_TEST_SUFFIXES)
+        # A suffix only: `smoke-detector.js` names a product, not a test.
         or lower.split(".", 1)[0].endswith(("-smoke", "_smoke"))
     )
 
@@ -722,7 +723,7 @@ def read_text(
     try:
         candidate = (root / rel_path).resolve()
         candidate.relative_to(root)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RuntimeError):  # RuntimeError: a symlink loop, to 3.12
         return ""
     try:
         if candidate.is_symlink() or not candidate.is_file():

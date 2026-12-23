@@ -35,6 +35,7 @@ from mcpwatchman.cli.api import (
     clean,
     load,
     package_note,
+    scanned_package,
     unicode_ok,
 )
 from mcpwatchman.cli.api import weight as _weight
@@ -128,6 +129,9 @@ def render_compact(server: dict[str, Any]) -> str:
             else f"{short}={axis['score']}@{_weight(axis):.2f}"
         )
     parts.append("composite=withheld")
+    spec, version = scanned_package(server)
+    if spec and version != server["version"]:
+        parts.append(f"package={clean(spec, one_line=True)}")
     return "  ".join(parts)
 
 

@@ -953,9 +953,17 @@ def test_no_covered_source_says_what_the_tree_holds_and_whose_gap_it_is(
     # A server that drives a browser names both, and is a server.
     ("const p = require('puppeteer'); p.evaluate(() => document.body); fetch(u)", None, False),
     ("import x from 'node:http'; fetch(u)", {"expo": "1"}, False),
+    ("const h = require('http'); fetch(u)", {"react-dom": "1"}, False),
+    ("import {S} from '@modelcontextprotocol/sdk/server/mcp.js'; fetch(u)", {"expo": "1"}, False),
+    # An MCP Apps panel is a page.
+    ("import {u} from '@modelcontextprotocol/ext-apps/react'; document.body; fetch(u)", None, True),
     ("fetch(process.env.EXPO_PUBLIC_API + p)", {"expo": "1"}, True),
     ("fetch(u)", {"react-dom": "1", "vite": "1"}, True),
     ("fetch(u)", {"react-dom": "1", "next": "1"}, False),
+    # `usekaneo/kaneo`'s web app declares hono for its typed client.
+    ("fetch(u)", {"react-dom": "1", "hono": "1"}, True),
+    ("fetch(u)", {"react-dom": "1", "hono": "1", "wrangler": "1"}, False),
+    ("import {Hono} from 'hono'; fetch(u)", {"react-dom": "1", "hono": "1"}, False),
     ("fetch(u)", {"zod": "1"}, False),
 ])
 def test_a_clients_own_request_is_told_from_the_servers(
@@ -966,14 +974,33 @@ def test_a_clients_own_request_is_told_from_the_servers(
     (app / "a.ts").write_text(source)
     if manifest is not None:
         (app / "package.json").write_text(json.dumps({"dependencies": manifest}))
-    assert sc._client_side(tmp_path, "apps/x/a.ts") is client
+    assert _client_code(tmp_path).holds("apps/x/a.ts") is client
+
+
+def _client_code(root: Path) -> sc._ClientCode:
+    return sc._ClientCode(root, enumerate_tree(root))
 
 
 @pytest.mark.parametrize("doc", ["[]", "{", '{"dependencies": ["expo"]}', "null"])
 def test_a_malformed_client_manifest_reads_as_the_servers(tmp_path: Path, doc: str) -> None:
     (tmp_path / "package.json").write_text(doc)
     (tmp_path / "a.ts").write_text("fetch(u)")
-    assert sc._client_side(tmp_path, "a.ts") is False
+    assert _client_code(tmp_path).holds("a.ts") is False
+
+
+def test_a_hostile_tree_reads_each_client_manifest_once(tmp_path: Path, monkeypatch) -> None:
+    """A manifest is parsed once, and is never looked for where none exists."""
+    deep = tmp_path.joinpath("app", *("d" * 40))
+    deep.mkdir(parents=True)
+    (tmp_path / "app/package.json").write_text('{"dependencies": {"expo": "1"}}')
+    names = [f"app/{'d/' * 40}{i}.ts" for i in range(5)]
+    for name in names:
+        (tmp_path / name).write_text("fetch(u)")
+    code, read = _client_code(tmp_path), []
+    real = sc.read_text
+    monkeypatch.setattr(sc, "read_text", lambda r, p, **k: read.append(p) or real(r, p, **k))
+    assert all(code.holds(n) for n in [*names, *names])
+    assert sorted(read) == sorted([*names, "app/package.json"])
 
 
 def test_a_client_side_finding_is_listed_not_deducted() -> None:

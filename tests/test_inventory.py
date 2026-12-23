@@ -22,6 +22,7 @@ from mcpwatchman.workers.scanner.inventory import (
     Language,
     Role,
     enumerate_tree,
+    read_text,
 )
 
 
@@ -754,7 +755,7 @@ def test_a_repository_with_source_is_unchanged_by_its_build_output(tree):
 
 
 @pytest.mark.parametrize(("path", "is_test"), [
-    ("bin/smoke/repair.ts", True), ("ext/pi.smoke.ts", True), ("scripts/smoke-buy.mjs", True),
+    ("bin/smoke/repair.ts", True), ("ext/pi.smoke.ts", True), ("src/smoke-detector.js", False),
     ("src/compose-smoke.js", True), ("scripts/proof.selftest.mjs", True),
     ("src/smokescreen.ts", False), ("src/smoke.ts", False), ("src/seller-entry-test.js", False),
 ])
@@ -763,3 +764,9 @@ def test_smoke_and_self_tests_are_test_code(path: str, is_test: bool) -> None:
     from mcpwatchman.workers.scanner.inventory import is_test_path
 
     assert is_test_path(path) is is_test
+
+
+def test_a_symlink_loop_reads_as_empty(tmp_path: Path) -> None:
+    """Python 3.12 raises RuntimeError here, which escaped the whole scan."""
+    (tmp_path / "package.json").symlink_to("package.json")
+    assert read_text(tmp_path, "package.json") == ""

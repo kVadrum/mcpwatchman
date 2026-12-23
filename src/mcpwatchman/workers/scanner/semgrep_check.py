@@ -152,53 +152,77 @@ _BROWSER = re.compile(
 )
 # Only a server process has these.
 _SERVER_IMPORT = re.compile(
-    r"[\"']node:|@modelcontextprotocol/"
-    r"|\bfrom\s+[\"'](?:fs|http|https|net|child_process|express|fastify|hono|koa)[\"']"
+    r"[\"']node:|@modelcontextprotocol/(?:sdk/)?(?:server|node|express|hono)\b"
+    r"|(?:\bfrom\s+|\brequire\(\s*|\bimport\s+)[\"']"
+    r"(?:fs|fs/promises|http|https|net|child_process|express|fastify|hono|koa)[\"']"
 )
 # Nor does a plain page have these, though an app's bundler may supply them. A
 # server that drives a browser (`page.evaluate(() => document.body)`) names
 # both kinds, and keeps its finding deducting.
 _NODE_GLOBAL = re.compile(r"\brequire\(|\bprocess\.")
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
-# A project that also declares one of these can run its code on a server.
+# A project that also declares one of these can run its code on a server. Not
+# `hono`, which a web app declares for its typed API client; its hosts are here.
 _SERVER_RUNTIMES = frozenset({
-    "next", "nuxt", "astro", "express", "fastify", "hono", "koa", "electron",
-    "@sveltejs/kit", "@hono/node-server", "@modelcontextprotocol/sdk", "fastmcp",
+    "next", "nuxt", "astro", "express", "fastify", "koa", "electron", "@sveltejs/kit",
+    "@hono/node-server", "wrangler", "@cloudflare/workers-types",
+    "@modelcontextprotocol/sdk", "fastmcp",
 })
 
 
-def _client_side(root: Path, rel: str) -> bool:
-    """Whether a JavaScript file runs in a browser or a mobile app.
+class _ClientCode:
+    """Tells a repository's browser and mobile code from its server's.
 
-    Two kinds of evidence: the nearest package manifest declares a client
-    framework and no server runtime, or the file names a browser-only global
-    and nothing of a server process. Anything less certain is read as the
-    server's. The finding stays listed either way.
+    Manifests come from the inventory and each is read once: looking for one in
+    every parent directory of every file is work a hostile tree could multiply.
     """
-    text = read_text(root, rel)
-    if _SERVER_IMPORT.search(text):
-        return False
-    return _in_client_project(root, rel) or bool(
-        _BROWSER.search(text) and not _NODE_GLOBAL.search(text)
-    )
 
-
-def _in_client_project(root: Path, rel: str) -> bool:
-    for parent in PurePosixPath(rel).parents:
-        manifest = read_text(root, str(parent / "package.json"), truncate=False)
-        if not manifest:
-            continue
-        try:
-            doc = json.loads(manifest)
-        except (ValueError, RecursionError):
-            return False
-        tables = [doc.get(k) for k in ("dependencies", "devDependencies")] \
-            if isinstance(doc, dict) else []
-        names = {n for t in tables if isinstance(t, dict) for n in t}
-        return bool(names & _CLIENT_FRAMEWORKS) and not (
-            names & _SERVER_RUNTIMES or any(n.startswith("@remix-run/") for n in names)
+    def __init__(self, root: Path, inventory: Inventory | None) -> None:
+        self._root = root
+        self._manifests = frozenset(
+            f.path for f in (inventory.files if inventory is not None else ())
+            if PurePosixPath(f.path).name == "package.json"
         )
-    return False
+        self._projects: dict[str, bool] = {}
+        self._files: dict[str, bool] = {}
+
+    def holds(self, rel: str) -> bool:
+        """Whether a JavaScript file runs in a browser or a mobile app.
+
+        Two kinds of evidence: the nearest package manifest declares a client
+        framework and no server runtime, or the file names a browser-only
+        global and nothing of a server process. Anything less certain is read
+        as the server's. The finding stays listed either way.
+        """
+        if rel not in self._files:
+            text = read_text(self._root, rel)
+            self._files[rel] = not _SERVER_IMPORT.search(text) and (
+                self._in_client_project(rel)
+                or bool(_BROWSER.search(text) and not _NODE_GLOBAL.search(text))
+            )
+        return self._files[rel]
+
+    def _in_client_project(self, rel: str) -> bool:
+        for parent in PurePosixPath(rel).parents:
+            manifest = str(parent / "package.json")
+            if manifest in self._manifests:
+                if manifest not in self._projects:
+                    self._projects[manifest] = _declares_a_client(self._root, manifest)
+                return self._projects[manifest]
+        return False
+
+
+def _declares_a_client(root: Path, manifest: str) -> bool:
+    try:
+        doc = json.loads(read_text(root, manifest, truncate=False))
+    except (ValueError, RecursionError):
+        return False
+    tables = [doc.get(k) for k in ("dependencies", "devDependencies")] \
+        if isinstance(doc, dict) else []
+    names = {n for t in tables if isinstance(t, dict) for n in t}
+    return bool(names & _CLIENT_FRAMEWORKS) and not (
+        names & _SERVER_RUNTIMES or any(n.startswith("@remix-run/") for n in names)
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -232,7 +256,7 @@ class CodeFinding:
     listed: bool = False
     # A request made by a browser or mobile client in the same repository. SSRF
     # is a server aimed at hosts its caller cannot reach; a client's own request
-    # reaches only what its user already can. See `_client_side`.
+    # reaches only what its user already can. See `_ClientCode`.
     client_side: bool = False
 
     @property
@@ -903,7 +927,7 @@ def run_semgrep(
         f.path for f in inventory.files if f.role is Role.TEST
     ) if inventory is not None else frozenset()
     findings: list[CodeFinding] = []
-    client_files: dict[str, bool] = {}
+    client_code = _ClientCode(root, inventory)
     for result in payload.get("results", []):
         rule_id = result.get("check_id", "").rsplit(".", 1)[-1]
         entry = mapping.get(rule_id)
@@ -936,11 +960,11 @@ def run_semgrep(
         except ValueError:
             continue
         line = int(result.get("start", {}).get("line", 0))
-        client = False
-        if meta.get("mcp_pattern") == "value-to-fetch" and candidate.suffix in _MINIFIABLE_SUFFIXES:
-            if rel not in client_files:
-                client_files[rel] = _client_side(root, rel)
-            client = client_files[rel]
+        client = (
+            meta.get("mcp_pattern") == "value-to-fetch"
+            and candidate.suffix in _MINIFIABLE_SUFFIXES
+            and client_code.holds(rel)
+        )
         findings.append(
             CodeFinding(
                 rule_id=rule_id,

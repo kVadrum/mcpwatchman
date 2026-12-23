@@ -146,6 +146,8 @@ def test_a_package_name_is_checked_at_the_packages_version(monkeypatch) -> None:
         assert run(asked, "--version", version).exit_code == code, (asked, version)
     shown = run("@example/tool")
     assert "Scanned package: npm:@example/tool@1.1.9" in shown.output
+    assert run("@example/tool", "--format", "compact").output.rstrip().endswith(
+        "package=npm:@example/tool@1.1.9")
     assert json.loads(run("@example/tool", "--format", "json").output)["package"] == (
         "npm:@example/tool@1.1.9")
 

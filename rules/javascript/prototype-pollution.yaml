@@ -26,7 +26,8 @@ rules:
     patterns:
       # semgrep's `for (… in …)` also matches `for (… of …)`, which loops over a
       # list's VALUES: a fixed list of names matched as if a caller chose them
-      # (ruleset 0.1.5). A `for…of` counts only over an object's own keys.
+      # (ruleset 0.1.5). A `for…of` counts only over an object's own keys,
+      # and only the whole call: `Object.keys(x).map(…)` can yield anything.
       # ⚠ `$LIST`, never `$SRC`, in the exclusion: with the name the branch has
       # already bound, it excludes nothing and every list loop still matches.
       - pattern-either:
@@ -42,7 +43,7 @@ rules:
                   for (const $KEY of $SRC) { ... }
               - metavariable-regex:
                   metavariable: $SRC
-                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\(
+                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\([^()]*(\([^()]*\)[^()]*)*\)(\s*\))?(\s+as\s[^.]+)?$
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-inside: |
@@ -55,7 +56,7 @@ rules:
                   for (let $KEY of $SRC) { ... }
               - metavariable-regex:
                   metavariable: $SRC
-                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\(
+                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\([^()]*(\([^()]*\)[^()]*)*\)(\s*\))?(\s+as\s[^.]+)?$
           - patterns:
               - pattern: $TARGET[$KEY] = $VAL
               - pattern-inside: |
@@ -68,7 +69,7 @@ rules:
                   for (var $KEY of $SRC) { ... }
               - metavariable-regex:
                   metavariable: $SRC
-                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\(
+                  regex: ^\(?\s*(Object\.keys|Object\.getOwnPropertyNames|Reflect\.ownKeys)\([^()]*(\([^()]*\)[^()]*)*\)(\s*\))?(\s+as\s[^.]+)?$
       - pattern-not-inside: |
           for (const $K in $S) {
             ...

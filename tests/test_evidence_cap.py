@@ -362,3 +362,31 @@ def test_a_finding_listed_but_not_scored_does_not_claim_to_deduct() -> None:
     axis = _deps_axis(result, READABLE)
     assert {e.label.split(" ")[0]: e.deducts for e in axis.evidence} == {
         "pkg1": True, "pkg2": False}
+
+
+def test_coverage_counts_advisories_not_installed_versions() -> None:
+    """One scorable advisory at nine versions beside one with no CVSS is half
+    measured. Counted by occurrence it read as 90%."""
+    from dataclasses import replace
+
+    from mcpwatchman.workers.scanner.osv_check import mark_repeats
+
+    one = _dep(Severity.HIGH, Decimal("7.5"), 1, direct=True)
+    unplaced = replace(one, osv_id="GHSA-none", aliases=(), severity=None, cvss=None)
+    installed = [replace(one, version=str(v)) for v in range(9)]
+    result = _DepsResult(mark_repeats([*installed, unplaced]))
+    result.unscored_findings = 1
+    axis = _deps_axis(result, READABLE)
+    assert axis.assessed_weight == "0.5"
+    assert [e.deducts for e in axis.evidence].count(True) == 1
+    assert sum("counted once" in e.detail for e in axis.evidence) == 8
+
+
+def test_a_client_side_request_is_listed_and_says_why() -> None:
+    base = dict(rule_id="r", severity=Severity.HIGH, confidence=Confidence.MEDIUM,
+                message="m", path="a.ts", line=1, excerpt="")
+    axis = _code_axis(_CodeResult([CodeFinding(**base, client_side=True),
+                                   CodeFinding(**base)]), READABLE)
+    assert [e.deducts for e in axis.evidence] == [True, False]
+    assert axis.evidence[1].detail.startswith("Client code — listed, not deducted")
+    assert "1 request made by browser or mobile code is listed" in axis.reason

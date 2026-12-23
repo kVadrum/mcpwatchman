@@ -270,24 +270,37 @@ def severity_from_cvss(score: Decimal | float | str | None) -> Severity | None:
 
 
 def mark_repeats(findings: list[DependencyFinding]) -> list[DependencyFinding]:
-    """Mark all but the heaviest finding of each advisory in each package.
+    """Mark all but one finding of each advisory in each package.
 
     Two installed versions of one package put its advisory in osv-scanner's
-    output twice. Only findings that can be scored compete: an unplaceable one
-    already deducts nothing, and must not displace one that does.
+    output twice, and the two groups can lead with different names for it
+    (GHSA, PYSEC, CVE), so occurrences are joined by ANY identifier they share.
+    The heaviest scorable one is kept, else the first.
     """
-    heaviest: dict[tuple[str, str, str], int] = {}
+    parent = list(range(len(findings)))
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    named: dict[tuple[str, str, str], int] = {}
     for i, f in enumerate(findings):
-        if not f.osv_id or not f.scored:
-            continue
-        key = (f.ecosystem, f.package, f.osv_id)
-        if key not in heaviest or f.deduction() > findings[heaviest[key]].deduction():
-            heaviest[key] = i
-    keep = set(heaviest.values())
-    return [
-        replace(f, repeat=True) if f.osv_id and f.scored and i not in keep else f
-        for i, f in enumerate(findings)
-    ]
+        for name in {f.osv_id, *f.aliases} - {""}:
+            first = named.setdefault((f.ecosystem, f.package, name), i)
+            parent[root(i)] = root(first)
+
+    def weight(i: int) -> int:
+        return findings[i].deduction() if findings[i].scored else -1
+
+    kept: dict[int, int] = {}
+    for i in range(len(findings)):
+        r = root(i)
+        if r not in kept or weight(i) > weight(kept[r]):
+            kept[r] = i
+    keep = set(kept.values())
+    return [f if i in keep else replace(f, repeat=True) for i, f in enumerate(findings)]
 
 
 def dependency_axis_score(findings: list[DependencyFinding] | tuple[DependencyFinding, ...]) -> int:
@@ -413,8 +426,31 @@ _MANIFEST_ECOSYSTEM: dict[str, str] = {
 _MCP_DEPENDENCY = re.compile(r"(?:^|[^a-z])(?:fast|r)?mcp(?:[^a-z]|$)|modelcontextprotocol")
 
 
-def other_projects(root: Path, inventory: Inventory) -> frozenset[str]:
-    """Directories whose files belong to a project that is not known to be the server.
+@dataclass(frozen=True, slots=True)
+class OtherProjects:
+    """Project directories in the tree, split by whether each is the server's."""
+
+    others: frozenset[str] = frozenset()
+    servers: frozenset[str] = frozenset()
+
+    def hold(self, path: str) -> bool:
+        """Whether `path` belongs to a project not known to be the server.
+
+        The NEAREST project directory decides: a workspace manifest that names
+        no MCP dependency does not take the server below it out of the score.
+        """
+        parts = path.split("/")[:-1]
+        for depth in range(len(parts), 0, -1):
+            candidate = "/".join(parts[:depth])
+            if candidate in self.servers:
+                return False
+            if candidate in self.others:
+                return True
+        return False
+
+
+def other_projects(root: Path, inventory: Inventory) -> OtherProjects:
+    """Which directories hold a project that is not known to be the server.
 
     Under a root that is itself a project, every nested one
     (`Inventory.sub_projects`). A root with NO manifest names no server, and
@@ -427,14 +463,14 @@ def other_projects(root: Path, inventory: Inventory) -> frozenset[str]:
     nested = inventory.sub_projects()
     manifests = [f for f in inventory.files if f.role is Role.PACKAGE_MANIFEST]
     if nested or any("/" not in f.path for f in manifests):
-        return nested
+        return OtherProjects(others=nested)
     dirs = {f.path.rsplit("/", 1)[0] for f in manifests}
-    own = {
+    servers = frozenset(
         d for f in inventory.files
         if "/" in f.path and (d := f.path.rsplit("/", 1)[0]) in dirs
         and f.role in (Role.PACKAGE_MANIFEST, Role.LOCKFILE) and _speaks_mcp(root, f)
-    }
-    return frozenset(dirs - own)
+    )
+    return OtherProjects(others=frozenset(dirs) - servers, servers=servers)
 
 
 # Manifests `_declared_by` does not parse, so their text is searched whole. A
@@ -449,7 +485,7 @@ def _speaks_mcp(root: Path, record: FileRecord) -> bool:
 
 
 def _servers_own(
-    inventory: Inventory, projects: frozenset[str] | None = None
+    inventory: Inventory, projects: OtherProjects | None = None
 ) -> tuple[FileRecord, ...]:
     """The inventory minus every file inside a nested sub-project.
 
@@ -464,17 +500,14 @@ def _servers_own(
     smaller deduction, the direction the ruling chose.
     """
     if projects is None:
-        projects = inventory.sub_projects()
-    if not projects:
+        projects = OtherProjects(others=inventory.sub_projects())
+    if not projects.others:
         return inventory.files
-    return tuple(
-        f for f in inventory.files
-        if Inventory.nested_project_of(f.path, projects) is None
-    )
+    return tuple(f for f in inventory.files if not projects.hold(f.path))
 
 
 def parsed_ecosystems(
-    inventory: Inventory, projects: frozenset[str] | None = None
+    inventory: Inventory, projects: OtherProjects | None = None
 ) -> set[str]:
     """OSV ecosystems whose direct-dependency set this module can recover."""
     names = {Path(f.path).name for f in _servers_own(inventory, projects)}
@@ -497,7 +530,7 @@ def _keys(value: object) -> set[str]:
     return {k.lower() for k in value if isinstance(k, str)} if isinstance(value, dict) else set()
 
 def direct_dependencies(
-    root: Path, inventory: Inventory, projects: frozenset[str] | None = None
+    root: Path, inventory: Inventory, projects: OtherProjects | None = None
 ) -> set[str]:
     """Dependency names the project DECLARES, lowercased.
 
@@ -921,10 +954,10 @@ def run_osv(
     # unit the score did not measure (withholding its findings without
     # narrowing coverage would turn a false 0 into an over-claimed 100), and
     # the gap is OURS, because a workspace member can be the server.
-    projects = other_projects(root, inventory) if inventory is not None else frozenset()
+    projects = other_projects(root, inventory) if inventory is not None else OtherProjects()
 
     def nested(rel: str) -> bool:
-        return Inventory.nested_project_of(rel, projects) is not None
+        return projects.hold(rel)
 
     every = sorted(
         f.path for f in inventory.files if f.role is Role.LOCKFILE
@@ -1129,7 +1162,8 @@ def run_osv(
             # separately in `vulnerabilities`. See the module docstring.
             for group in package.get("groups", []):
                 ids = group.get("ids") or []
-                aliases = tuple(group.get("aliases") or ())
+                # Every name the group goes by: `mark_repeats` joins on them.
+                aliases = tuple(dict.fromkeys((*(group.get("aliases") or ()), *ids)))
                 osv_id = ids[0] if ids else (aliases[0] if aliases else "")
                 cvss = severity_from_cvss(group.get("max_severity"))
                 vuln = by_id.get(osv_id, {})
@@ -1159,7 +1193,8 @@ def run_osv(
     findings.sort(key=lambda f: (f.package, f.osv_id))
     findings = mark_repeats(findings)
     # Counts BOTH undetermined cells: no CVSS, and unknown directness.
-    unscored = sum(1 for f in findings if not f.scored)
+    # Over distinct advisories, as the deductions are.
+    unscored = sum(1 for f in findings if not f.scored and not f.repeat)
     return OsvResult(
         status=OsvStatus.OK,
         findings=tuple(findings),

@@ -1035,7 +1035,10 @@ def _deps_axis(result, availability) -> AxisScore:
     # measured axis is the misreading `AxisMeter` exists to prevent, and the
     # site's own "partly-measured" tally counted these servers as complete.
     reason = ""
-    scored = len(result.findings) - result.unscored_findings
+    # Distinct advisories: one repeated at nine installed versions is one
+    # measured thing, not nine.
+    found = sum(1 for f in result.findings if not f.repeat)
+    scored = found - result.unscored_findings
     weight = "1"
     if result.findings and scored == 0:
         # EVERY finding lacked a CVSS. `dependency_axis_score` deducts nothing
@@ -1046,8 +1049,8 @@ def _deps_axis(result, availability) -> AxisScore:
         # coverage.
         return AxisScore(
             "dependency_health", None,
-            f"{len(result.findings)} vulnerabilit"
-            f"{'y was' if len(result.findings) == 1 else 'ies were'} found and "
+            f"{found} vulnerabilit"
+            f"{'y was' if found == 1 else 'ies were'} found and "
             "none could be placed in `03` §6's table — no CVSS score, or an "
             "ecosystem whose manifest we cannot parse for direct-vs-transitive",
             # PROJECT: `03` §6 bands on a CVSS and defines nothing for its
@@ -1078,7 +1081,7 @@ def _deps_axis(result, availability) -> AxisScore:
         # publishes a partly-measured axis as fully measured — and the site
         # keys its partly-measured banner on `Number(w) < 1`, so the
         # over-claim erases its own disclosure.
-        coverage = (dec(scored) / dec(len(result.findings))).quantize(
+        coverage = (dec(scored) / dec(found)).quantize(
             Decimal("0.01"), rounding=ROUND_DOWN
         )
         # ⚠ THE QUANTIZATION FIX CREATED THIS ONE HOUR LATER. Rounding a
@@ -1097,7 +1100,7 @@ def _deps_axis(result, availability) -> AxisScore:
         if coverage == 0:
             return AxisScore(
                 "dependency_health", None,
-                f"{scored} of {len(result.findings)} vulnerabilities could be "
+                f"{scored} of {found} vulnerabilities could be "
                 f"placed in `03` §6's table — under 1% of what was found, "
                 "which is too little to score the axis on",
                 "0", fault=Fault.PROJECT.value,
