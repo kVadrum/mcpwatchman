@@ -668,3 +668,22 @@ def test_the_nightly_deadline_leaves_the_unit_time_to_publish() -> None:
     assert len(found) == 1, "the nightly sets the deadline exactly once"
     slowest_scan_measured, after_the_scan = 10 * 60, 15 * 60
     assert int(found[0]) + 2 * slowest_scan_measured + after_the_scan <= hours * 3600
+
+
+def test_a_registry_near_the_page_cap_is_said_on_a_run_that_still_works(
+    driver, monkeypatch, capsys
+) -> None:
+    from mcpwatchman.workers.crawler import registry
+
+    run, state = driver
+    state["cohort"] = Cohort(servers=(_pin("ai.a/one"),))
+    state["entries"] = {
+        "ai.a/one": RegistryEntry(name="ai.a/one", version="1", is_latest=True)
+    }
+    state["reports"] = {"ai.a/one": _report("ai.a/one")}
+
+    assert run()[0] == 0
+    assert "WARNING: the registry fills" not in capsys.readouterr().out
+    monkeypatch.setattr(registry, "MAX_PAGES", 1)
+    assert run()[0] == 0, "a warning, never a refusal"
+    assert "WARNING: the registry fills 1 of the 1 pages" in capsys.readouterr().out

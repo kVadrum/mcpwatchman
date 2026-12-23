@@ -74,12 +74,13 @@ USER_AGENT = f"mcpwatchman/{__version__} (+https://github.com/kVadrum/mcpwatchma
 #     slow or impossible, and it is NOT established either way here — 12 pages
 #     with a fluctuating signal is too few to tell a plateau from a slow climb.
 #
-# So 1.0 fixes the obvious failure and is not known to be sustainable for a
-# whole-registry crawl. **The sustainable rate, the limiter's window, and the
-# registry's total page count are all UNMEASURED** — establishing them needs a
-# clean window, not another probe appended to a session that has been hammering
-# the API. Do not raise this number on the strength of a short green run; that
-# is precisely the measurement that already misled once, here, in this comment.
+# So 1.0 fixed the obvious failure, and the nightly has since shown it holds
+# for a whole-registry crawl: 48 sweeps between 2026-11-01 and 2026-12-19, the
+# last of them 992 pages in 1087 s, about 1.1 s a page as the registry nearly
+# doubled. The limiter's window is still unmeasured, and so is any rate faster
+# than this one. Do not lower this number on the strength of a short green run;
+# that is precisely the measurement that already misled once, here, in this
+# comment.
 #
 # The failure mode is the dangerous part and the reason this is a constant
 # rather than a caller's problem: the throttle does not answer 429, it stops
@@ -88,6 +89,21 @@ USER_AGENT = f"mcpwatchman/{__version__} (+https://github.com/kVadrum/mcpwatchma
 # sizes the crawl's retry budget on the assumption that a failure means the
 # registry is down; at pause=0 that assumption is wrong and self-inflicted.
 DEFAULT_PAUSE = 1.0
+
+# The most pages one crawl will follow before it refuses. It exists to stop a
+# registry that hands out fresh cursors forever, which the repeated-cursor check
+# cannot see; it is not an estimate of the registry's size, so it must stay well
+# clear of it. At 1000 it was not: the registry passed 100,000 entries on
+# 2026-12-20 and every nightly refused until the cap moved.
+#
+# 3000 pages is 300,000 entries against 99,148 on 2026-12-19, growing by about
+# 1,100 a day. A crawl that ran all the way to it would take about 55 minutes,
+# inside the nightly unit's 3 h.
+MAX_PAGES = 3000
+
+# The share of `MAX_PAGES` past which `page_cap_warning` speaks: at 80% and
+# 1,100 entries a day, about 50 nights before the crawl would refuse.
+_PAGE_CAP_WARN_PERCENT = 80
 
 
 class SourceKind(StrEnum):
@@ -857,6 +873,22 @@ class RegistryUnavailableError(RuntimeError):
     """The registry could not be read. `02` §146 owns the retry policy."""
 
 
+def page_cap_warning(entries: int) -> str | None:
+    """A line to log when a manifest is close to the cap `fetch_all` refuses at.
+
+    The refusal is right and arrives too late to act on: it is the night that
+    publishes nothing. `None` while there is room.
+    """
+    pages = -(-entries // PAGE_LIMIT)
+    if pages * 100 < MAX_PAGES * _PAGE_CAP_WARN_PERCENT:
+        return None
+    return (
+        f"WARNING: the registry fills {pages} of the {MAX_PAGES} pages a crawl "
+        "may follow; past that every run refuses. Raise MAX_PAGES in "
+        "workers/crawler/registry.py, and sync it, before then"
+    )
+
+
 def fetch_all(
     *,
     base_url: str = REGISTRY_BASE_URL,
@@ -864,7 +896,7 @@ def fetch_all(
     limit: int = PAGE_LIMIT,
     latest_only: bool = True,
     updated_since: str | None = None,
-    max_pages: int = 1000,
+    max_pages: int = MAX_PAGES,
     attempts: int = 3,
     backoff: float = 1.0,
     pause: float = DEFAULT_PAUSE,
