@@ -317,7 +317,7 @@ def dependency_axis_score(findings: list[DependencyFinding] | tuple[DependencyFi
     """
     by_severity: dict[Severity, list[int]] = {}
     for f in findings:
-        # Narrowed on the FIELDS rather than on `f.scored`, which says the same
+        # Narrowed on the FIELDS rather than on `f.deducts`, which says the same
         # thing but through a property a type checker cannot see through. The
         # guard is load-bearing — `deduction()` raises on either undetermined
         # cell — so it should be checkable rather than merely correct today.
@@ -489,7 +489,7 @@ def _speaks_mcp(root: Path, record: FileRecord) -> bool:
 def _servers_own(
     inventory: Inventory, projects: OtherProjects | None = None
 ) -> tuple[FileRecord, ...]:
-    """The inventory minus every file inside a nested sub-project.
+    """The inventory minus every file of a project not known to be the server's.
 
     ⚠ **A nested sub-project's manifest declares THAT project's dependencies**
     (`Inventory.nested_project_of`, operator rulings 2026-10-07 and
@@ -556,6 +556,8 @@ def _declared_by(root: Path, records: Iterable[FileRecord]) -> set[str]:
         if record.role not in (Role.PACKAGE_MANIFEST, Role.LOCKFILE):
             continue
         name = Path(record.path).name
+        if name not in _MANIFEST_ECOSYSTEM:
+            continue
         # Through the inventory's bounded, confined reader. These are
         # attacker-controlled manifests, and a fetched tree may legally approach
         # the source cap — reading one whole and then parsing an expanded copy
@@ -958,9 +960,6 @@ def run_osv(
     # the gap is OURS, because a workspace member can be the server.
     projects = other_projects(root, inventory) if inventory is not None else OtherProjects()
 
-    def nested(rel: str) -> bool:
-        return projects.hold(rel)
-
     every = sorted(
         f.path for f in inventory.files if f.role is Role.LOCKFILE
     ) if inventory is not None else []
@@ -980,8 +979,8 @@ def run_osv(
     # per-path scans this function took 4.4 s at 10,000 nested projects and
     # grew with the square; 0.5 s with sets (measured, osv-scanner stubbed).
     not_locked = frozenset(loose) | frozenset(unreadable)
-    nested_candidates = tuple(p for p in every if nested(p) and p not in not_locked)
-    candidates = [p for p in every if not nested(p)]
+    nested_candidates = tuple(p for p in every if projects.hold(p) and p not in not_locked)
+    candidates = [p for p in every if not projects.hold(p)]
     lockfiles = tuple(p for p in candidates if p not in not_locked)
     if inventory is not None and not lockfiles and unreadable:
         return OsvResult(
@@ -1092,9 +1091,11 @@ def run_osv(
     files_of: dict[str, list[FileRecord]] = {}
     if inventory is not None and projects.servers:
         for record in inventory.files:
-            for above in PurePosixPath(record.path).parents:
-                if str(above) in projects.servers:
-                    files_of.setdefault(str(above), []).append(record)
+            folders = record.path.split("/")[:-1]
+            for depth in range(1, len(folders) + 1):
+                above = "/".join(folders[:depth])
+                if above in projects.servers:
+                    files_of.setdefault(above, []).append(record)
 
     def declared_for(rel: str) -> tuple[set[str], set[str]]:
         """Direct dependency names and known ecosystems for one lockfile.
@@ -1112,12 +1113,15 @@ def run_osv(
             own = inventory if owner is None else replace(
                 inventory, files=tuple(files_of.get(owner, ()))
             )
+            own = replace(own, files=_servers_own(own, projects))
             direct: set[str] = set()
-            for record in _servers_own(own, projects):
+            for record in own.files:
+                if Path(record.path).name not in _MANIFEST_ECOSYSTEM:
+                    continue
                 if record.path not in names_in:
                     names_in[record.path] = _declared_by(root, (record,))
                 direct |= names_in[record.path]
-            declared[owner] = (direct, parsed_ecosystems(own, projects))
+            declared[owner] = (direct, parsed_ecosystems(own, OtherProjects()))
         return declared[owner]
 
     findings: list[DependencyFinding] = []
@@ -1144,7 +1148,7 @@ def run_osv(
         # directory: a module's `go.mod` beside its `go.sum` is one project.
         # A nested requirements file that does not pin, or cannot be read
         # whole, is loose or unreadable, as above — never a nested lockfile.
-        if inside and nested(rel):
+        if inside and projects.hold(rel):
             got = pins_of(rel) if rel.endswith(".txt") else None
             if rel.endswith(".txt") and got is None:
                 unreadable_seen.add(rel)

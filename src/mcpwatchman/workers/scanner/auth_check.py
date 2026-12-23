@@ -921,14 +921,19 @@ def _secret_handling(
     states: a fixture key is evidence of testing, not a leaked credential. So
     it neither zeroes the sub-check nor makes it abstain.
     """
-    served = None if secrets is None else [f for f in secrets if not is_test_path(f.path)]
-    result = _served_secret_handling(served, source, readme, absent_reason, tool_reason)
-    in_test = [f for f in secrets or () if is_test_path(f.path)]
+    served: list[SecretFinding] = []
+    in_test: list[SecretFinding] = []
+    for f in secrets or ():
+        (in_test if is_test_path(f.path) else served).append(f)
+    result = _served_secret_handling(
+        None if secrets is None else served, source, readme, absent_reason, tool_reason
+    )
     if not in_test:
         return result
     named = [f for f in in_test if f.kind not in HEURISTIC_SECRET_KINDS] or in_test
-    listed = "; ".join(f"{f.kind} at {f.path}:{f.line}" for f in named[:5])
-    more = f"; …and {len(in_test) - len(named[:5])} more" if len(in_test) > len(named[:5]) else ""
+    shown = named[:5]
+    listed = "; ".join(f"{f.kind} at {f.path}:{f.line}" for f in shown)
+    more = f"; …and {len(in_test) - len(shown)} more" if len(in_test) > len(shown) else ""
     return replace(result, evidence=(
         *result.evidence, f"in test code, listed and not scored: {listed}{more}",
     ))

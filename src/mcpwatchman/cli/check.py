@@ -129,8 +129,8 @@ def render_compact(server: dict[str, Any]) -> str:
             else f"{short}={axis['score']}@{_weight(axis):.2f}"
         )
     parts.append("composite=withheld")
-    spec, version = scanned_package(server)
-    if spec and version != server["version"]:
+    if package_note(server):
+        spec, _ = scanned_package(server)
         parts.append(f"package={clean(spec, one_line=True)}")
     return "  ".join(parts)
 

@@ -368,15 +368,15 @@ _TEST_SUFFIXES: tuple[str, ...] = tuple(
     f".{kind}.{ext}"
     for kind in ("test", "spec", "smoke", "selftest")
     for ext in ("js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts")
+) + tuple(
+    # Node's own runner collects `*-test.js` and its siblings as tests.
+    f"-test.{ext}" for ext in ("js", "cjs", "mjs", "ts", "cts", "mts")
 ) + ("_test.go", "_test.py", "_test.rb", "_spec.rb")
 
 _TEST_DIRS = {
     "test", "tests", "__tests__", "spec", "specs", "e2e", "fixtures", "testdata",
     "smoke", "smoke-tests", "smoke_tests",
 }
-
-
-_NODE_TEST_SUFFIXES = tuple(f"-test.{e}" for e in ("js", "cjs", "mjs", "ts", "cts", "mts"))
 
 
 def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
@@ -386,8 +386,6 @@ def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
         or lower.endswith(_TEST_SUFFIXES)
         # A suffix only: `smoke-detector.js` names a product, not a test.
         or lower.split(".", 1)[0].endswith(("-smoke", "_smoke"))
-        # Node's own runner collects `*-test.js` and its siblings as tests.
-        or lower.endswith(_NODE_TEST_SUFFIXES)
     )
 
 
@@ -410,8 +408,8 @@ def _role_of(rel: Path, language: Language) -> Role:
     # The filename roles used to run first, so `tests/fixtures/server.json`
     # returned `MCP_MANIFEST` and became `Inventory.mcp_manifest` — the auth and
     # transparency checks would then have assessed a deliberately-crafted test
-    # fixture as the server's own declaration. That defeats the very separation
-    # the comment below describes: `03` §3 grades what runs, and a fixture is
+    # fixture as the server's own declaration. That defeats the reason
+    # tests are separated at all: `03` §3 grades what runs, and a fixture is
     # evidence of testing, not of risk. Same for a lockfile or a README under a
     # test tree — none of them is the served artifact.
     if _is_test(rel, lower, parts_lower):
@@ -431,11 +429,6 @@ def _role_of(rel: Path, language: Language) -> Role:
         and language not in _CODE_LANGUAGES
     ):
         return Role.DOCS
-    # Tests are separated so a finding in a fixture does not score like a finding
-    # in the served code — `03` §3 grades what runs, and a deliberately-unsafe
-    # test fixture is evidence of testing, not of risk.
-    if _is_test(rel, lower, parts_lower):
-        return Role.TEST
     if language in (Language.JSON, Language.YAML, Language.TOML):
         return Role.CONFIG
     if language is Language.UNKNOWN:

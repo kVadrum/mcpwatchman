@@ -167,7 +167,7 @@ _NODE_GLOBAL = re.compile(r"\brequire\(|\bprocess\.")
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
 # A project that also declares one of these can run its code on a server. `hono`
 # and `wrangler` are not proof: a web app declares hono for its typed API client
-# and wrangler to upload its pages. `_ClientCode._serving` asks how each is used.
+# and wrangler to upload its pages. `_ClientCode._serves` asks how each is used.
 _SERVER_RUNTIMES = frozenset({
     "next", "nuxt", "astro", "express", "fastify", "koa", "electron", "@sveltejs/kit",
     "@hono/node-server", "@cloudflare/workers-types", "@modelcontextprotocol/sdk", "fastmcp",
@@ -197,6 +197,8 @@ def _imports_hono_server(text: str) -> bool:
     Its typed client and its JSX renderer run in a page, and an import of types
     alone does not run at all.
     """
+    if "hono" not in text:
+        return False
     for clause, module in _HONO_IMPORT.findall(text):
         clause = clause.strip()
         if module in _HONO_IN_A_PAGE or re.match(r"type\b", clause):
@@ -230,7 +232,8 @@ class _ClientCode:
     """Tells a repository's browser and mobile code from its server's.
 
     Everything here is one pass over the inventory, cached: work repeated per
-    file or per manifest is work a hostile tree could multiply.
+    file or per manifest is work a hostile tree could multiply. A project's
+    files are read only once a finding asks about that project.
     """
 
     def __init__(self, root: Path, inventory: Inventory | None) -> None:
@@ -238,6 +241,7 @@ class _ClientCode:
         self._inventory = inventory
         self._files: dict[str, bool] = {}
         self._nearest: dict[PurePosixPath, str | None] = {}
+        self._clients: dict[str, bool] = {}
 
     @cached_property
     def _files_in_tree(self) -> tuple[FileRecord, ...]:
@@ -261,33 +265,30 @@ class _ClientCode:
         return self._nearest[folder]
 
     @cached_property
-    def _serving(self) -> frozenset[str]:
-        """Projects whose own production code runs on a server.
-
-        One pass over the tree, however many projects it holds. Each file
-        speaks only for its nearest project, and test code for none.
-        """
-        found = set()
+    def _members(self) -> dict[str, list[FileRecord]]:
+        """Each project's own production files: a file belongs only to its
+        nearest project, and test code to none."""
+        members: dict[str, list[FileRecord]] = {}
         for f in self._files_in_tree:
-            path = PurePosixPath(f.path)
             project = self._project_of(f.path)
-            if project is None or project in found or f.role is Role.TEST:
-                continue
-            names = self._packages[project]
-            if not names & _CLIENT_FRAMEWORKS:
-                continue
-            if path.name in _WRANGLER_CONFIGS:
-                serves = _worker_entry(self._root, f.path)
+            if project is not None and f.role is not Role.TEST:
+                members.setdefault(project, []).append(f)
+        return members
+
+    def _serves(self, project: str) -> bool:
+        """Whether a project's own production code runs on a server."""
+        uses_hono = "hono" in self._packages[project]
+        for f in self._members.get(project, ()):
+            if PurePosixPath(f.path).name in _WRANGLER_CONFIGS:
+                if _worker_entry(self._root, f.path):
+                    return True
             elif f.language in (Language.JAVASCRIPT, Language.TYPESCRIPT):
                 inside = f.path if project == "." else f.path.removeprefix(project + "/")
                 hosted = inside.startswith(_FUNCTION_DIRS)
-                text = read_text(self._root, f.path) if hosted or "hono" in names else ""
-                serves = bool(hosted and _HANDLER.search(text)) or _imports_hono_server(text)
-            else:
-                serves = False
-            if serves:
-                found.add(project)
-        return frozenset(found)
+                text = read_text(self._root, f.path) if hosted or uses_hono else ""
+                if (hosted and _HANDLER.search(text)) or _imports_hono_server(text):
+                    return True
+        return False
 
     def holds(self, rel: str) -> bool:
         """Whether a JavaScript file runs in a browser or a mobile app.
@@ -302,23 +303,24 @@ class _ClientCode:
             self._files[rel] = not (
                 _SERVER_IMPORT.search(text) or _imports_hono_server(text)
             ) and (
-                self._in_client_project(rel)
-                or bool(_BROWSER.search(text) and not _NODE_GLOBAL.search(text))
+                bool(_BROWSER.search(text) and not _NODE_GLOBAL.search(text))
+                or self._in_client_project(rel)
             )
         return self._files[rel]
 
     def _in_client_project(self, rel: str) -> bool:
-        return self._project_of(rel) in self._clients
-
-    @cached_property
-    def _clients(self) -> frozenset[str]:
-        return frozenset(
-            project for project, names in self._packages.items()
-            if names & _CLIENT_FRAMEWORKS
-            and not names & _SERVER_RUNTIMES
-            and not any(n.startswith("@remix-run/") for n in names)
-            and project not in self._serving
-        )
+        project = self._project_of(rel)
+        if project is None:
+            return False
+        if project not in self._clients:
+            names = self._packages[project]
+            self._clients[project] = (
+                bool(names & _CLIENT_FRAMEWORKS)
+                and not names & _SERVER_RUNTIMES
+                and not any(n.startswith("@remix-run/") for n in names)
+                and not self._serves(project)
+            )
+        return self._clients[project]
 
 
 def _declared_packages(root: Path, manifest: str) -> set[str]:
@@ -326,8 +328,9 @@ def _declared_packages(root: Path, manifest: str) -> set[str]:
         doc = json.loads(read_text(root, manifest, truncate=False))
     except (ValueError, RecursionError):
         return set()
-    tables = [doc.get(k) for k in ("dependencies", "devDependencies")] \
-        if isinstance(doc, dict) else []
+    if not isinstance(doc, dict):
+        return set()
+    tables = (doc.get(k) for k in ("dependencies", "devDependencies"))
     return {n for t in tables if isinstance(t, dict) for n in t}
 
 
