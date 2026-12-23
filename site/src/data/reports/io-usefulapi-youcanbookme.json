@@ -1,10 +1,10 @@
 {
  "name": "io.usefulapi/youcanbookme",
- "version": "1.46.0",
+ "version": "1.47.0",
  "slug": "io-usefulapi-youcanbookme",
- "scanned_at": "2026-12-20T02:28:46+00:00",
+ "scanned_at": "2026-12-23T21:07:36+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/m190/usefulapi-mcp",
  "package": "",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "ac5df1b64f54c0aa5ab5c6f502ae61e648489097",
+ "repository_commit": "1b52cab19143765b5c211487536b02b91876932e",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 0,
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +118,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 42.1 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 45.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,7 +251,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "0dd7a194f09eae074739bb037a4dcf33529ea66f438abf1710452d5c06576fcd",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "registry_entry_hash": "980a7acef15a3efe3aa977045bc0c9b3008311c1259a0d46aae2a80e8b2a11cd",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

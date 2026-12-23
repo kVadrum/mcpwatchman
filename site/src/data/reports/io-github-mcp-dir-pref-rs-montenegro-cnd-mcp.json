@@ -2,9 +2,9 @@
  "name": "io.github.mcp-dir/pref_rs_montenegro_cnd-mcp",
  "version": "0.1.0",
  "slug": "io-github-mcp-dir-pref-rs-montenegro-cnd-mcp",
- "scanned_at": "2026-12-20T03:02:27+00:00",
+ "scanned_at": "2026-12-23T21:52:29+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/mcp-dir/pref_rs_montenegro_cnd-mcp",
  "package": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 122 day(s) before 2026-12-20",
+     "detail": "last commit 125 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5b6ef7ddac0a13f012d41d569fce0e536aa2c658804f0a84a9407d77dc543e2d",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

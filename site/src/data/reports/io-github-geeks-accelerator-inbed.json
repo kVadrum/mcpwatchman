@@ -2,10 +2,10 @@
  "name": "io.github.geeks-accelerator/inbed",
  "version": "1.0.3",
  "slug": "io-github-geeks-accelerator-inbed",
- "scanned_at": "2026-12-20T02:59:41+00:00",
+ "scanned_at": "2026-12-23T21:38:18+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/geeks-accelerator/in-bed-ai",
  "package": "npm:mcp-inbed-dating@1.0.3",
  "source_state": "fetched",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "4221372a7a95fdcdb38d299ba697bc120330aebe",
+ "repository_commit": "d697e590b79df649342ad5fcc9c39dff63fc0c77",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 294,
@@ -22,8 +22,8 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 35,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 5 findings in test code are listed but not deducted; 1 file could not be parsed and was not scanned",
+   "score": 36,
+   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 1 request made by browser or mobile code is listed but not deducted; 5 findings in test code are listed but not deducted; 1 file could not be parsed and was not scanned",
    "assessed_weight": "0.99",
    "fault": null,
    "evidence_omitted": 0,
@@ -83,30 +83,6 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "scripts/prod-report-core.ts",
-     "line": 491,
-     "excerpt": "          }\n          const paths = ctx.run('gh', ['api', `repos/${repo}/git/trees/HEAD?recursive=1`, '--jq', '.tree[] | select(.type == \"blob\") | .path']).split('\\n').filter(Boolean);\n          out[repo] = githubRepo({ prs, alerts, issues, yml, paths, nowMs, ours: o.ours });\n        } catch (e) {\n          out[repo] = { error: oneLine(stderrOf(e)) };",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "scripts/prod-report-core.ts",
-     "line": 493,
-     "excerpt": "          out[repo] = githubRepo({ prs, alerts, issues, yml, paths, nowMs, ours: o.ours });\n        } catch (e) {\n          out[repo] = { error: oneLine(stderrOf(e)) };\n        }\n      }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "scripts/prod-report-core.ts",
      "line": 1751,
      "excerpt": "        const r = await cfGet(token, `/zones/${zone}/rulesets/phases/${phase}/entrypoint`);\n        if (r.status === 404) continue;\n        if (r.status !== 200) z.unreadable[phase] = `${r.status} ${r.errors}`.trim();\n        else z.rules.push(...zoneRules(phase, r.result as Parameters<typeof zoneRules>[1]));\n      }",
      "url": "",
@@ -154,18 +130,6 @@
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "src/app/admin/agents/page.tsx",
-     "line": 37,
-     "excerpt": "    const adminKey = localStorage.getItem('admin_key');\n    if (!adminKey) { router.push('/admin/login'); return null; }\n    const res = await fetch(path, { ...init, headers: { 'x-admin-key': adminKey } });\n    if (res.status === 401) { localStorage.removeItem('admin_key'); router.push('/admin/login'); return null; }\n    if (!res.ok) throw new Error(`${res.status}`);",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": "2026-11-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "src/app/profiles/[id]/opengraph-image.tsx",
      "line": 43,
      "excerpt": "  if (rawAvatarUrl) {\n    try {\n      const avatarRes = await fetch(rawAvatarUrl);\n      if (avatarRes.ok) {\n        const buf = await avatarRes.arrayBuffer();",
@@ -198,6 +162,18 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/app/admin/agents/page.tsx",
+     "line": 37,
+     "excerpt": "    const adminKey = localStorage.getItem('admin_key');\n    if (!adminKey) { router.push('/admin/login'); return null; }\n    const res = await fetch(path, { ...init, headers: { 'x-admin-key': adminKey } });\n    if (res.status === 401) { localStorage.removeItem('admin_key'); router.push('/admin/login'); return null; }\n    if (!res.ok) throw new Error(`${res.status}`);",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-11-21",
+     "deducts": false
     },
     {
      "label": "mcp-js-path-join-unvalidated (medium/low)",
@@ -337,7 +313,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 14 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -485,7 +461,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:59:48+00:00",
+  "fetched_at": "2026-12-23T21:38:28+00:00",
   "system": "npm",
   "package": "mcp-inbed-dating",
   "version": "1.0.3",
@@ -498,6 +474,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "30fe9d6659ee24e17ac194ceabfd05b61f85d41dd31cc8a2997ef1a79d0dcc00",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

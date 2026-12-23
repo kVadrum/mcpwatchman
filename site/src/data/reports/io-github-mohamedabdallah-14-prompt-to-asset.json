@@ -2,10 +2,10 @@
  "name": "io.github.MohamedAbdallah-14/prompt-to-asset",
  "version": "0.4.2",
  "slug": "io-github-mohamedabdallah-14-prompt-to-asset",
- "scanned_at": "2026-12-20T02:56:21+00:00",
+ "scanned_at": "2026-12-23T21:33:19+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/MohamedAbdallah-14/prompt-to-asset",
  "package": "npm:prompt-to-asset@0.4.2",
  "source_state": "fetched",
@@ -23,7 +23,7 @@
   "code_safety": {
    "axis": "code_safety",
    "score": 78,
-   "reason": "scored on the declared repository at version 0.4.2, because the published package carries its code only as build output, which is not read as the server's own source; 6 findings in test code are listed but not deducted; 1 file could not be parsed and was not scanned",
+   "reason": "scored on the declared repository at version 0.4.2, because the published package carries its code only as build output, which is not read as the server's own source; 1 file could not be parsed and was not scanned",
    "assessed_weight": "0.98",
    "fault": null,
    "evidence_omitted": 0,
@@ -306,78 +306,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/mcp-server/src/modes.test.ts",
-     "line": 114,
-     "excerpt": "  afterEach(() => {\n    for (const k of KEYS) {\n      if (snapshot[k] !== undefined) process.env[k] = snapshot[k];\n      else delete process.env[k];\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/mcp-server/src/tools/capabilities.test.ts",
-     "line": 34,
-     "excerpt": "  afterEach(() => {\n    for (const k of KEYS) {\n      if (snapshot[k] !== undefined) process.env[k] = snapshot[k];\n      else delete process.env[k];\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/mcp-server/src/tools/doctor.test.ts",
-     "line": 34,
-     "excerpt": "  afterEach(() => {\n    for (const k of KEYS) {\n      if (snapshot[k] !== undefined) process.env[k] = snapshot[k];\n      else delete process.env[k];\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/mcp-server/src/tools/enhance-prompt.test.ts",
-     "line": 24,
-     "excerpt": "  afterEach(() => {\n    for (const k of KEYS) {\n      if (snapshot[k] !== undefined) process.env[k] = snapshot[k];\n      else delete process.env[k];\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/mcp-server/src/tools/models.test.ts",
-     "line": 16,
-     "excerpt": "  afterEach(() => {\n    for (const k of KEYS) {\n      if (snapshot[k] !== undefined) process.env[k] = snapshot[k];\n      else delete process.env[k];\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/mcp-server/src/tools/soft-fallback.test.ts",
-     "line": 23,
-     "excerpt": "    for (const k of keysToSnapshot) {\n      if (envBackup[k] === undefined) delete process.env[k];\n      else process.env[k] = envBackup[k];\n    }\n  });",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": false
     }
    ]
   },
@@ -455,7 +383,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 152 day(s) before 2026-12-20",
+     "detail": "last commit 155 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -467,7 +395,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 217.5 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 220.5 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -479,7 +407,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 238 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 241 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -603,7 +531,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:56:27+00:00",
+  "fetched_at": "2026-12-23T21:33:25+00:00",
   "system": "npm",
   "package": "prompt-to-asset",
   "version": "0.4.2",
@@ -634,6 +562,30 @@
     "relation": "direct",
     "fixed_version": "0.35.5",
     "url": "https://osv.dev/vulnerability/GHSA-wq5f-xc86-pv6w",
+    "deducts": false
+   },
+   {
+    "package": "domutils",
+    "version": "3.2.2",
+    "osv_id": "GHSA-42h4-gpjh-8xhf",
+    "cve_id": "CVE-2026-145165",
+    "severity": "high",
+    "cvss": "7.5",
+    "relation": "indirect",
+    "fixed_version": "4.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-42h4-gpjh-8xhf",
+    "deducts": false
+   },
+   {
+    "package": "domutils",
+    "version": "3.2.2",
+    "osv_id": "GHSA-67qx-9g9r-35qr",
+    "cve_id": "CVE-2026-145164",
+    "severity": "high",
+    "cvss": "7.5",
+    "relation": "indirect",
+    "fixed_version": "4.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-67qx-9g9r-35qr",
     "deducts": false
    },
    {
@@ -695,12 +647,60 @@
     "fixed_version": "8.1.0",
     "url": "https://osv.dev/vulnerability/GHSA-9j36-46c5-8qff",
     "deducts": false
+   },
+   {
+    "package": "domutils",
+    "version": "3.2.2",
+    "osv_id": "GHSA-5pwf-qwq7-cwxj",
+    "cve_id": "CVE-2026-145166",
+    "severity": "medium",
+    "cvss": "5.3",
+    "relation": "indirect",
+    "fixed_version": "4.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-5pwf-qwq7-cwxj",
+    "deducts": false
+   },
+   {
+    "package": "domutils",
+    "version": "3.2.2",
+    "osv_id": "GHSA-f3vc-4w2g-4762",
+    "cve_id": "CVE-2026-145167",
+    "severity": "medium",
+    "cvss": "5.3",
+    "relation": "indirect",
+    "fixed_version": "4.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-f3vc-4w2g-4762",
+    "deducts": false
+   },
+   {
+    "package": "domutils",
+    "version": "3.2.2",
+    "osv_id": "GHSA-pvqx-4ghw-x6gp",
+    "cve_id": "CVE-2026-145158",
+    "severity": "medium",
+    "cvss": "5.3",
+    "relation": "indirect",
+    "fixed_version": "4.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-pvqx-4ghw-x6gp",
+    "deducts": false
+   },
+   {
+    "package": "domutils",
+    "version": "3.2.2",
+    "osv_id": "GHSA-qx47-vpjg-465w",
+    "cve_id": "CVE-2026-145168",
+    "severity": "medium",
+    "cvss": "5.3",
+    "relation": "indirect",
+    "fixed_version": "4.1.0",
+    "url": "https://osv.dev/vulnerability/GHSA-qx47-vpjg-465w",
+    "deducts": false
    }
   ],
-  "findings_total": 7,
+  "findings_total": 13,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "afd85f0ca892be8172e527df5a55a0c0224c82bff11b46356bf7ffb33503e7e8",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

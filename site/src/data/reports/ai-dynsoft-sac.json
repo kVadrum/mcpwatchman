@@ -2,10 +2,10 @@
  "name": "ai.dynsoft/sac",
  "version": "0.1.2",
  "slug": "ai-dynsoft-sac",
- "scanned_at": "2026-12-20T02:39:26+00:00",
+ "scanned_at": "2026-12-23T21:18:37+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/Software-As-Content/software-as-content-sdk",
  "package": "pypi:sac-sdk@0.1.2",
  "source_state": "fetched",
@@ -22,8 +22,8 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 84,
-   "reason": "",
+   "score": 86,
+   "reason": "5 requests made by browser or mobile code are listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -61,66 +61,6 @@
      "excerpt": "        import urllib.request\n\n        with urllib.request.urlopen(\n            f\"http://127.0.0.1:{port}/health\", timeout=1.5\n        ) as resp:",
      "url": "",
      "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "src/sac/server/http/static/index.js",
-     "line": 500,
-     "excerpt": "    // New App version pushed by an agent \u2014 fetch latest code and re-render.\n    try {\n      const res = await fetch('/conversations/' + convId);\n      const { conversation, events = [] } = await res.json();\n      if (conversation && conversation.latest_code) {",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "src/sac/server/http/static/index.js",
-     "line": 708,
-     "excerpt": "  if (!conversationId || !pendingAction) return;\n  try {\n    const res = await fetch('/conversations/' + conversationId);\n    if (!res.ok) return;\n    const { events = [] } = await res.json();",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "src/sac/server/http/static/index.js",
-     "line": 1595,
-     "excerpt": "window.loadConv = async function(id) {\n  try {\n    const res = await fetch('/conversations/' + id);\n    const data = await res.json();\n    const conv = data.conversation;",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "src/sac/server/http/static/index.js",
-     "line": 1692,
-     "excerpt": "  if (!title) return;\n  try {\n    await fetch('/conversations/' + id, {\n      method: 'PATCH',\n      headers: { 'Content-Type': 'application/json' },",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "src/sac/server/http/static/index.js",
-     "line": 1707,
-     "excerpt": "  if (!confirm('Delete this conversation?')) return;\n  try {\n    await fetch('/conversations/' + id, { method: 'DELETE' });\n    if (conversationId === id) {\n      conversationId = null;",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
      "deducts": true
@@ -172,6 +112,66 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/sac/server/http/static/index.js",
+     "line": 500,
+     "excerpt": "    // New App version pushed by an agent \u2014 fetch latest code and re-render.\n    try {\n      const res = await fetch('/conversations/' + convId);\n      const { conversation, events = [] } = await res.json();\n      if (conversation && conversation.latest_code) {",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/sac/server/http/static/index.js",
+     "line": 708,
+     "excerpt": "  if (!conversationId || !pendingAction) return;\n  try {\n    const res = await fetch('/conversations/' + conversationId);\n    if (!res.ok) return;\n    const { events = [] } = await res.json();",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/sac/server/http/static/index.js",
+     "line": 1595,
+     "excerpt": "window.loadConv = async function(id) {\n  try {\n    const res = await fetch('/conversations/' + id);\n    const data = await res.json();\n    const conv = data.conversation;",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/sac/server/http/static/index.js",
+     "line": 1692,
+     "excerpt": "  if (!title) return;\n  try {\n    await fetch('/conversations/' + id, {\n      method: 'PATCH',\n      headers: { 'Content-Type': 'application/json' },",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/sac/server/http/static/index.js",
+     "line": 1707,
+     "excerpt": "  if (!confirm('Delete this conversation?')) return;\n  try {\n    await fetch('/conversations/' + id, { method: 'DELETE' });\n    if (conversationId === id) {\n      conversationId = null;",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -249,7 +249,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 100 day(s) before 2026-12-20",
+     "detail": "last commit 103 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -261,7 +261,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 45.0 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 48.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -273,7 +273,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 209 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 212 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -399,7 +399,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:39:35+00:00",
+  "fetched_at": "2026-12-23T21:18:47+00:00",
   "system": "PyPI",
   "package": "sac-sdk",
   "version": "0.1.2",
@@ -412,6 +412,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b9707ba9bccf5d976e87cea7565639330512202deca19352bab0ac37d386c7a8",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

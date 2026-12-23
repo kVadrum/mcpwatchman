@@ -1,20 +1,20 @@
 {
  "name": "ai.dablock/visibility-index",
- "version": "1.0.1",
+ "version": "1.0.2",
  "slug": "ai-dablock-visibility-index",
- "scanned_at": "2026-12-20T02:38:21+00:00",
+ "scanned_at": "2026-12-23T21:17:42+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/creanlab/ai-visibility-index",
  "package": "",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
  "transport": "streamable-http",
- "transport_mismatch": false,
+ "transport_mismatch": true,
  "ref_matched_version": false,
- "repository_commit": "8de95164cb0a94cd79c9707a3be3e0ada1d50b38",
+ "repository_commit": "fc9bd3e87efb190fd2886ee4dd12ea6e12a252df",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 2,
@@ -33,7 +33,7 @@
      "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
      "path": "mcp-server/server.py",
-     "line": 76,
+     "line": 94,
      "excerpt": "    if domain is None:\n        raise FileNotFoundError(str(p))\n    with urllib.request.urlopen(f\"https://{domain}/{rel}\", timeout=20) as r:\n        return json.loads(r.read().decode(\"utf-8\"))\n",
      "url": "",
      "finding": "mcp-python-ssrf-nonliteral-url",
@@ -131,7 +131,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-12-20",
+     "detail": "last commit 3 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -203,12 +203,14 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 18,
+   "score": 22,
    "reason": "",
-   "assessed_weight": "1",
+   "assessed_weight": "0.8",
    "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "project"
+   ],
    "evidence": [
     {
      "label": "license",
@@ -236,7 +238,7 @@
     },
     {
      "label": "declared_scopes",
-     "detail": "neither the README nor the MCP manifest documents what the server accesses or what side effects it has",
+     "detail": "specific scope or access documentation is present, but `03` \u00a77's 100 and 60 bands both compare it against scopes INFERRED from static analysis, which is not built yet. Scoring 100 on an empty inference would be a vacuous truth \u2014 'all \u2205 inferred scopes are documented'.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -274,7 +276,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "0aebb7e78be5ccee9e5e63ccf59bbd7791229a594b841ca1ae26e48a02db4a2a",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "registry_entry_hash": "1fbe4adef757de2bbb20c4eca121664c3e143102b862d6eb45df7a9c81bd1dcd",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,10 +2,10 @@
  "name": "com.dmzagent/skill-builder-mcp",
  "version": "1.0.1",
  "slug": "com-dmzagent-skill-builder-mcp",
- "scanned_at": "2026-12-20T02:52:07+00:00",
+ "scanned_at": "2026-12-23T21:28:32+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/praeceptor-thesis/skill-builder-landing",
  "package": "npm:@dmzagent/skill-builder-mcp@1.0.1",
  "source_state": "fetched",
@@ -23,7 +23,7 @@
   "code_safety": {
    "axis": "code_safety",
    "score": 60,
-   "reason": "scored on the declared repository at version 1.0.1, because the published package carries its code only as build output, which is not read as the server's own source",
+   "reason": "scored on the declared repository at version 1.0.1, because the published package carries its code only as build output, which is not read as the server's own source; 1 request made by browser or mobile code is listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -248,18 +248,6 @@
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "packages/web/src/services/api.ts",
-     "line": 286,
-     "excerpt": "async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {\n  const { headers: extraHeaders, ...rest } = options ?? {};\n  const response = await fetch(url, {\n    ...rest,\n    headers: { 'Content-Type': 'application/json', ...extraHeaders },",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "scripts/migrate-zone.mjs",
      "line": 76,
      "excerpt": "      if (body) headers['content-type'] = 'application/json';\n      if (token) headers.authorization = `Bearer ${token}`;\n      const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: ctrl.signal });\n      const text = await res.text();\n      let json;",
@@ -280,6 +268,18 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "packages/web/src/services/api.ts",
+     "line": 286,
+     "excerpt": "async function fetchJson<T>(url: string, options?: RequestInit): Promise<T> {\n  const { headers: extraHeaders, ...rest } = options ?? {};\n  const response = await fetch(url, {\n    ...rest,\n    headers: { 'Content-Type': 'application/json', ...extraHeaders },",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -358,7 +358,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -506,7 +506,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:52:11+00:00",
+  "fetched_at": "2026-12-23T21:28:38+00:00",
   "system": "npm",
   "package": "@dmzagent/skill-builder-mcp",
   "version": "1.0.1",
@@ -532,6 +532,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "504c6fab5c787563470bd5794dae2b08357c1535fa63ab99f94d656348a309e9",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

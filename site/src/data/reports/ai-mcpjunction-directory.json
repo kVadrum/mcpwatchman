@@ -2,10 +2,10 @@
  "name": "ai.mcpjunction/directory",
  "version": "1.0.0",
  "slug": "ai-mcpjunction-directory",
- "scanned_at": "2026-12-20T02:46:04+00:00",
+ "scanned_at": "2026-12-23T21:24:05+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/rickstek/mcpjunction",
  "package": "",
  "source_state": "fetched",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "a998bc182971378140838ce4dfa7f7c1fbe97b16",
+ "repository_commit": "45ab726a65f815362a52581452f6e4b632a65fd9",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 14,
@@ -128,7 +128,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 2165 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at public/data/mcp_servers.json:67790; Base64 High Entropy String at public/data/mcp_servers.json:67843; Base64 High Entropy String at public/data/mcp_servers.json:69826; Base64 High Entropy String at public/data/mcp_servers.json:76168; Hex High Entropy String at state/lastmod.json:6; Hex High Entropy String at state/lastmod.json:10; Hex High Entropy String at state/lastmod.json:14; Hex High Entropy String at state/lastmod.json:18; Hex High Entropy String at state/lastmod.json:22; Hex High Entropy String at state/lastmod.json:26; \u2026and 2155 more matches",
+     "detail": "detect-secrets matched 2369 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at public/data/mcp_servers.json:67763; Base64 High Entropy String at public/data/mcp_servers.json:68714; Base64 High Entropy String at public/data/mcp_servers.json:70607; Base64 High Entropy String at public/data/mcp_servers.json:76651; Hex High Entropy String at state/lastmod.json:6; Hex High Entropy String at state/lastmod.json:10; Hex High Entropy String at state/lastmod.json:14; Hex High Entropy String at state/lastmod.json:18; Hex High Entropy String at state/lastmod.json:22; Hex High Entropy String at state/lastmod.json:26; \u2026and 2359 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -166,7 +166,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-20",
+     "detail": "last commit 2 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 74.5 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 77.5 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -228,7 +228,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 64,
+   "score": 53,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -255,6 +255,30 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-wq5f-xc86-pv6w",
      "finding": "sharp:GHSA-wq5f-xc86-pv6w",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "domutils 3.2.2 \u2014 GHSA-42h4-gpjh-8xhf",
+     "detail": "transitive, CVSS 7.5, fixed in 4.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-42h4-gpjh-8xhf",
+     "finding": "domutils:GHSA-42h4-gpjh-8xhf",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "domutils 3.2.2 \u2014 GHSA-67qx-9g9r-35qr",
+     "detail": "transitive, CVSS 7.5, fixed in 4.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-67qx-9g9r-35qr",
+     "finding": "domutils:GHSA-67qx-9g9r-35qr",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -317,6 +341,54 @@
      "finding": "css-what:GHSA-9j36-46c5-8qff",
      "severity": "medium",
      "first_seen": "2026-12-10",
+     "deducts": true
+    },
+    {
+     "label": "domutils 3.2.2 \u2014 GHSA-5pwf-qwq7-cwxj",
+     "detail": "transitive, CVSS 5.3, fixed in 4.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-5pwf-qwq7-cwxj",
+     "finding": "domutils:GHSA-5pwf-qwq7-cwxj",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "domutils 3.2.2 \u2014 GHSA-f3vc-4w2g-4762",
+     "detail": "transitive, CVSS 5.3, fixed in 4.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-f3vc-4w2g-4762",
+     "finding": "domutils:GHSA-f3vc-4w2g-4762",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "domutils 3.2.2 \u2014 GHSA-pvqx-4ghw-x6gp",
+     "detail": "transitive, CVSS 5.3, fixed in 4.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-pvqx-4ghw-x6gp",
+     "finding": "domutils:GHSA-pvqx-4ghw-x6gp",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "domutils 3.2.2 \u2014 GHSA-qx47-vpjg-465w",
+     "detail": "transitive, CVSS 5.3, fixed in 4.1.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-qx47-vpjg-465w",
+     "finding": "domutils:GHSA-qx47-vpjg-465w",
+     "severity": "medium",
+     "first_seen": null,
      "deducts": true
     },
     {
@@ -407,6 +479,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "b29bad05e06b2ba8d8741101ebfd4aff6e9bb7cae0d6d05095ac8d7643387322",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

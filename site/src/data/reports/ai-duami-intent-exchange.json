@@ -1,10 +1,10 @@
 {
  "name": "ai.duami/intent-exchange",
- "version": "0.2.0",
+ "version": "0.3.0",
  "slug": "ai-duami-intent-exchange",
- "scanned_at": "2026-12-20T02:39:20+00:00",
+ "scanned_at": "2026-12-23T21:18:29+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/mjbf5g7y8m-byte/matrix",
  "package": "",
@@ -250,7 +250,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "9b8352a7957790b62f1dff448fec8179654e4b415fe875a5a806395d22d1af21",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "registry_entry_hash": "c82d85bb2a35338168e1c19321ea1752bb01fd9c50cb692454d47cc663578775",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

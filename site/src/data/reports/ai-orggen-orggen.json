@@ -2,9 +2,9 @@
  "name": "ai.orggen/orggen",
  "version": "1.0.4",
  "slug": "ai-orggen-orggen",
- "scanned_at": "2026-12-20T02:32:13+00:00",
+ "scanned_at": "2026-12-23T21:11:05+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/OrgGen-AI/orggen-mcp",
  "package": "",
@@ -14,9 +14,9 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "aaf0edc1ae5cb24fc0ad514d8eeae441389a641e",
- "registry_state": "listed",
- "registry_note": "",
+ "repository_commit": "7e93e056cb995205ce94a4a85a4bf3be923b85eb",
+ "registry_state": "deprecated",
+ "registry_note": "The registry lists this server with status deprecated (observed 2026-12-23). That is the publisher's own label, not a finding of ours, and no axis scores it. The scan below is current.",
  "files_scanned": 0,
  "files_pruned": 0,
  "axes": {
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 23 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (2 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
+     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (3 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -177,7 +177,7 @@
   },
   "transparency": {
    "axis": "transparency",
-   "score": 6,
+   "score": 14,
    "reason": "",
    "assessed_weight": "0.8",
    "fault": null,
@@ -200,7 +200,7 @@
     },
     {
      "label": "readme_quality",
-     "detail": "README.md: states what the server does in the first 200 words (+20)",
+     "detail": "README.md: configuration documented (+25), states what the server does in the first 200 words (+20)",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "7282babddd1c141add2776307a1a75938bd3a85211851ba2efe27987dcdc3335",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,10 +2,10 @@
  "name": "io.github.nirholas/3d-agent-mcp",
  "version": "1.2.3",
  "slug": "io-github-nirholas-3d-agent-mcp",
- "scanned_at": "2026-12-20T03:03:06+00:00",
+ "scanned_at": "2026-12-23T21:41:56+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/nirholas/three.ws",
  "package": "npm:@three-ws/mcp-server@1.2.3",
  "source_state": "fetched",
@@ -153,7 +153,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 19 issue(s) in the last 6 months: 47.7 day(s) to first maintainer comment",
+     "detail": "median over 19 issue(s) in the last 6 months: 50.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -177,7 +177,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 4 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -303,7 +303,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T03:03:14+00:00",
+  "fetched_at": "2026-12-23T21:42:04+00:00",
   "system": "npm",
   "package": "@three-ws/mcp-server",
   "version": "1.2.3",
@@ -637,42 +637,6 @@
     "deducts": false
    },
    {
-    "package": "glob",
-    "version": "7.1.7",
-    "osv_id": "GHSA-c6wh-w8c3-cv3g",
-    "cve_id": "CVE-2026-144291",
-    "severity": "medium",
-    "cvss": "6.3",
-    "relation": "indirect",
-    "fixed_version": "14.0.6",
-    "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
-    "deducts": false
-   },
-   {
-    "package": "glob",
-    "version": "7.2.0",
-    "osv_id": "GHSA-c6wh-w8c3-cv3g",
-    "cve_id": "CVE-2026-144291",
-    "severity": "medium",
-    "cvss": "6.3",
-    "relation": "indirect",
-    "fixed_version": "14.0.6",
-    "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
-    "deducts": false
-   },
-   {
-    "package": "glob",
-    "version": "8.1.0",
-    "osv_id": "GHSA-c6wh-w8c3-cv3g",
-    "cve_id": "CVE-2026-144291",
-    "severity": "medium",
-    "cvss": "6.3",
-    "relation": "indirect",
-    "fixed_version": "14.0.6",
-    "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
-    "deducts": false
-   },
-   {
     "package": "semver",
     "version": "7.5.4",
     "osv_id": "GHSA-rfgr-cjwv-66j6",
@@ -911,12 +875,48 @@
     "fixed_version": "6.28.1",
     "url": "https://osv.dev/vulnerability/GHSA-r53p-7pc4-xj5r",
     "deducts": false
+   },
+   {
+    "package": "tmp",
+    "version": "0.0.33",
+    "osv_id": "GHSA-52f5-9888-hmc6",
+    "cve_id": "CVE-2025-54798",
+    "severity": "low",
+    "cvss": "2.5",
+    "relation": "indirect",
+    "fixed_version": "0.2.4",
+    "url": "https://osv.dev/vulnerability/GHSA-52f5-9888-hmc6",
+    "deducts": false
+   },
+   {
+    "package": "serialize-javascript",
+    "version": "6.0.2",
+    "osv_id": "GHSA-m5mm-p8h7-m29v",
+    "cve_id": "CVE-2026-115754",
+    "severity": "low",
+    "cvss": "2.1",
+    "relation": "indirect",
+    "fixed_version": "7.1.3",
+    "url": "https://osv.dev/vulnerability/GHSA-m5mm-p8h7-m29v",
+    "deducts": false
+   },
+   {
+    "package": "cookie",
+    "version": "0.4.2",
+    "osv_id": "GHSA-pxg6-pf52-xh8x",
+    "cve_id": "CVE-2024-47764",
+    "severity": "",
+    "cvss": "",
+    "relation": "indirect",
+    "fixed_version": "0.7.0",
+    "url": "https://osv.dev/vulnerability/GHSA-pxg6-pf52-xh8x",
+    "deducts": false
    }
   ],
-  "findings_total": 53,
+  "findings_total": 50,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b119b9291eb68d7a08525f0210176422d95ce9022698b14702873954ce340efc",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

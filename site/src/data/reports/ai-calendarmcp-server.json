@@ -2,9 +2,9 @@
  "name": "ai.calendarmcp/server",
  "version": "1.0.0",
  "slug": "ai-calendarmcp-server",
- "scanned_at": "2026-12-20T02:34:26+00:00",
+ "scanned_at": "2026-12-23T21:49:29+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/Full-Vibe/calendarmcp-public",
  "package": "",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "cb6a55d7eaf2fdb3cbeb65846ad83ac31c2ef683",
+ "repository_commit": "9cb2ea40241a56dcddceba95897e84e852d92e10",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 0,
@@ -93,7 +93,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 19,
+   "score": 54,
    "reason": "",
    "assessed_weight": "0.7",
    "fault": null,
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 196 day(s) before 2026-12-20",
+     "detail": "last commit 2 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 80.5 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 83.5 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "sole maintainer, and no commit in over 90 days",
+     "detail": "sole maintainer",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f8ab5b34895a63e2f5ad83a7dc78f7911260b954488d9a7e5e1791d1895738b9",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

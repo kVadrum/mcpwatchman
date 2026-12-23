@@ -2,10 +2,10 @@
  "name": "dev.specpilot/specpilot",
  "version": "1.1.0",
  "slug": "dev-specpilot-specpilot",
- "scanned_at": "2026-12-20T02:29:43+00:00",
+ "scanned_at": "2026-12-23T21:08:47+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/girishr/SpecPilot",
  "package": "",
  "source_state": "fetched",
@@ -22,11 +22,11 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 74,
-   "reason": "45 findings in test code are listed but not deducted",
+   "score": 85,
+   "reason": "14 requests made by browser or mobile code are listed but not deducted; 45 findings in test code are listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 26,
+   "evidence_omitted": 18,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -78,18 +78,6 @@
      "deducts": true
     },
     {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/core/render.ts",
-     "line": 98,
-     "excerpt": "      );\n    }\n    if (present(value)) out[key] = value;\n  }\n  return out as OptionalFields;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "mcp-js-unsafe-yaml-load (medium/medium)",
      "detail": "YAML is parsed with a schema that can construct arbitrary types. js-yaml's load() is safe by default since v4; an explicit unsafe schema is not.",
      "path": "src/utils/specReader.ts",
@@ -99,90 +87,6 @@
      "finding": "mcp-js-unsafe-yaml-load",
      "severity": "medium",
      "first_seen": "2026-11-01",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specReader.ts",
-     "line": 225,
-     "excerpt": "  for (const h of missing) {\n    const name = h.slice(3).toLowerCase();\n    variants[h] = trimmed.filter(l => /^#{1,6}\\s+/.test(l) && l.replace(/^#+\\s+/, '').toLowerCase() === name);\n  }\n  const unknown = found.filter(h => !TASK_HEADINGS.includes(h));",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-10-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specReader.ts",
-     "line": 231,
-     "excerpt": "  for (const h of unknown) {\n    const b = findSectionBounds(trimmed, h);\n    unknownRows[h] = b ? tableRows(trimmed, b, 1, []).rows.length : 0; // one column: every `|` line but the header and separator\n  }\n  // BL-116: a known section with lines but no separator row holds tasks the board cannot read",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-10-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specReader.ts",
-     "line": 239,
-     "excerpt": "    if (!b || tableRows(trimmed, b, 1, []).separator !== null) continue;\n    const n = trimmed.slice(b.start + 1, b.end).filter(l => l && l !== '[TODO]').length;\n    if (n) untabled[h] = n;\n  }\n  // BL-120: a table whose header row is wider or narrower than its lane is read at the lane's count, rows misplaced;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-10-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specReader.ts",
-     "line": 255,
-     "excerpt": "    tableRows(trimmed, b, read.length, unread);\n    if (SHAPED_HEADINGS.includes(h)) {\n      columns[h] = read;\n      shapes[h] = read === TYPED_COLUMNS ? 'typed' : 'plain';\n      if (sameNames(names, read)) continue;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-10-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specReader.ts",
-     "line": 256,
-     "excerpt": "    if (SHAPED_HEADINGS.includes(h)) {\n      columns[h] = read;\n      shapes[h] = read === TYPED_COLUMNS ? 'typed' : 'plain';\n      if (sameNames(names, read)) continue;\n    } else if (names.length === read.length) continue;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-10-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specReader.ts",
-     "line": 259,
-     "excerpt": "      if (sameNames(names, read)) continue;\n    } else if (names.length === read.length) continue;\n    columnsFound[h] = { columns: names.length, names, unread: unread.length };\n  }\n  return { found, missing, unknown, variants, unknownRows, columns, shapes, untabled, columnsFound };",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-10-21",
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/utils/specSetup.ts",
-     "line": 125,
-     "excerpt": "  for (const language of SUPPORTED_LANGUAGES) {\n    const list = getFrameworksForLanguage(language);\n    if (list.length) frameworks[language] = ['none', ...list];\n  }\n  return frameworks;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
      "deducts": true
     },
     {
@@ -235,7 +139,7 @@
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 86,
      "excerpt": "  if(p in fileCache)return fileCache[p];\n  const pj=PROJECT;\n  const r=await fetch('/api/file?project='+pj+'&p='+encodeURIComponent(p),{cache:'no-store'});\n  if(!r.ok)throw Object.assign(new Error(p+': HTTP '+r.status),{status:r.status});\n  const text=await r.text();",
@@ -243,11 +147,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 434,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/tasks/fields?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN,'If-Match':DATA.tasks.sha256},body:JSON.stringify({id:t.id,description:typed})});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -255,11 +159,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 591,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/tasks/fields?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN,'If-Match':DATA.tasks.sha256},body:JSON.stringify({id:t.id,[key]:v})});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -267,11 +171,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 639,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/tasks/review?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN,'If-Match':DATA.tasks.sha256},body:JSON.stringify({id:t.id,action,...extra})});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -279,11 +183,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 803,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/ide/cursor-rules?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN},body:JSON.stringify({action,sha256:L.sha256})});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -291,11 +195,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 837,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/commands/regenerate?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN},body:'{}'});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -303,11 +207,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1056,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/tasks/move?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN,'If-Match':DATA.tasks.sha256},body:JSON.stringify({id:t.id,toSection,toIndex})});\n    body=await r.json().catch(()=>({}));\n  }catch(e){moving=false;toast('The server did not answer. Nothing was moved.');return;}",
@@ -315,11 +219,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1141,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/tasks/new?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN,'If-Match':DATA.tasks.sha256},body:JSON.stringify({description:taskIn.value,section,...(shapeOf(section)==='typed'?{priority:taskValue('ntPri'),type:taskValue('ntType')}:{})})});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -327,11 +231,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1205,
      "excerpt": "  let r,body={};\n  try{\n    r=await fetch('/api/tasks/archive?'+pq(),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN,'If-Match':DATA.tasks.sha256},body:force?'{\"force\":true}':'{}'});\n    body=await r.json().catch(()=>({}));\n  }catch(e){r=null;}",
@@ -339,11 +243,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1354,
      "excerpt": "async function redraw(paths){\n  let d;const p=PROJECT;\n  try{const r=await fetch('/api/specs?'+pq(),{cache:'no-store'});if(!r.ok)return;d=await r.json();}catch(e){return;} // server gone: keep what is shown\n  if(p!==PROJECT)return; // switched projects meanwhile\n  noteActivity(paths,d);",
@@ -351,11 +255,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1408,
      "excerpt": "  const was=PROJECT;PROJECT=n;\n  let d;\n  try{const r=await fetch('/api/specs?'+pq(),{cache:'no-store'});if(!r.ok)throw new Error('/api/specs: HTTP '+r.status);d=await r.json();}\n  catch(e){if(PROJECT===n)PROJECT=was;toast('Could not load the project: '+e.message);return;}\n  if(PROJECT!==n)return;",
@@ -363,11 +267,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1494,
      "excerpt": "}\nasync function postPath(path,url){\n  const r=await fetch(url,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-SpecPilot-Token':TOKEN},body:JSON.stringify({path})});\n  return {r,res:await r.json().catch(()=>({}))};\n}",
@@ -375,11 +279,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1618,
      "excerpt": "PROJECT=resolveRoute(curHash(),{},Infinity).project;\nconst bootQ=()=>PROJECT?'?'+pq():''; // project 0 is asked for without the parameter: with nothing served the server answers the no-project state (BL-080)\nfetch('/api/specs'+bootQ(),{cache:'no-store'})\n  .then(r=>{if(!r.ok&&PROJECT){PROJECT=0;return fetch('/api/specs'+bootQ(),{cache:'no-store'});}return r;})\n  .then(r=>{if(!r.ok)throw new Error('/api/specs: HTTP '+r.status);return r.json();})",
@@ -387,11 +291,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "ui/app.js",
      "line": 1619,
      "excerpt": "const bootQ=()=>PROJECT?'?'+pq():''; // project 0 is asked for without the parameter: with nothing served the server answers the no-project state (BL-080)\nfetch('/api/specs'+bootQ(),{cache:'no-store'})\n  .then(r=>{if(!r.ok&&PROJECT){PROJECT=0;return fetch('/api/specs'+bootQ(),{cache:'no-store'});}return r;})\n  .then(r=>{if(!r.ok)throw new Error('/api/specs: HTTP '+r.status);return r.json();})\n  .then(d=>{DATA=d;renderAll();route();listen();})",
@@ -399,7 +303,7 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-dynamic-code-execution (critical/medium)",
@@ -628,6 +532,102 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/__tests__/gitClone.test.ts",
+     "line": 668,
+     "excerpt": "    const h: Record<string, string> = {};\n    for (const [k, v] of Object.entries(headers)) if (v !== undefined) h[k] = v;\n    req = request({ host: '127.0.0.1', port, path, method, headers: h }, res => {\n      let text = '';\n      res.setEncoding('utf8');",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/gitClone.test.ts",
+     "line": 708,
+     "excerpt": "  const clone = (over: Record<string, unknown> = {}, headers = good()) => post('/api/projects/clone', { url: URL, parent, name: '', ...over }, headers).answer;\n  const projects = async () => (await get('/api/specs')).json.projects as unknown[];\n  const logged = (what: string) => readFileSync(`${log}.${what}`, 'utf-8').trim();\n  const stubRan = () => existsSync(`${log}.args`);\n  const stubGone = () => until(() => !alive(Number(logged('pid'))) && !alive(Number(logged('child'))));",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/projectDetector.test.ts",
+     "line": 419,
+     "excerpt": "    ])('a Node project with %j uses %s', async (locks, expected) => {\n      pkg();\n      for (const f of locks) writeFileSync(join(testDir, f), '');\n      expect((await more())!.packageManager).toBe(expected);\n    });",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/projectDetector.test.ts",
+     "line": 429,
+     "excerpt": "    ])('a Python project with %j uses %s', async (locks, expected) => {\n      writeFileSync(join(testDir, 'requirements.txt'), 'flask\\n');\n      for (const f of locks) writeFileSync(join(testDir, f), '');\n      expect((await more())!.packageManager).toBe(expected);\n    });",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/slashCommandGenerator.test.ts",
+     "line": 233,
+     "excerpt": "          for (const f of readdirSync(join(dir, sub))) {\n            const rel = `${sub}/${f}`;\n            if (!(KNOWN_COMMAND_HASHES[rel] ?? []).includes(sha(readFileSync(join(dir, sub, f))))) missing.push(rel);\n          }\n        }",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/slashCommandGenerator.test.ts",
+     "line": 580,
+     "excerpt": "    for (const f of render(initOptions('', 'app', { projectType: 'greenfield', language: 'typescript', framework: 'react', apiParadigm, handle: 'jsmith', ide: 'claude-code', whatItDoes: '', targetUsers: '', expectedScale: '', constraints: '' } as never)).files) {\n      mkdirSync(dirname(join(dir, f.path)), { recursive: true });\n      writeFileSync(join(dir, f.path), f.content);\n    }\n  };",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/specBackfiller.test.ts",
+     "line": 373,
+     "excerpt": "    const put = (rel: string, text = '# Rules\\n') => {\n      mkdirSync(join(testDir, rel, '..'), { recursive: true });\n      writeFileSync(join(testDir, rel), text);\n    };\n    const scaffold = () => scaffoldSpecs(testDir, { projectYaml: FULL_YAML, tasksMd: makeFullTasksMd('girishr') });",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "src/__tests__/specCore.test.ts",
+     "line": 53,
+     "excerpt": "    const p = rel ? `${rel}/${e.name}` : e.name;\n    if (e.isDirectory()) Object.assign(out, walk(root, p));\n    else if (e.isFile()) out[p] = readFileSync(join(root, p), 'utf-8');\n  }\n  return out;",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -668,7 +668,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 205 credential-shaped string(s), every one from a keyword or entropy heuristic (Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .specs/development/context.md:204; Basic Auth Credentials at .specs/quality/tests.md:126; Basic Auth Credentials at .specs/quality/tests.md:177; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:5; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:6; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:7; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:8; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:9; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:10; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:11; \u2026and 195 more matches",
+     "detail": "detect-secrets matched 60 credential-shaped string(s), every one from a keyword or entropy heuristic (Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .specs/development/context.md:204; Basic Auth Credentials at .specs/quality/tests.md:126; Basic Auth Credentials at .specs/quality/tests.md:177; Hex High Entropy String at src/utils/slashCommandGenerator.ts:84; Hex High Entropy String at src/utils/slashCommandGenerator.ts:85; Hex High Entropy String at src/utils/slashCommandGenerator.ts:86; Hex High Entropy String at src/utils/slashCommandGenerator.ts:87; Hex High Entropy String at src/utils/slashCommandGenerator.ts:88; Hex High Entropy String at src/utils/slashCommandGenerator.ts:89; Hex High Entropy String at src/utils/slashCommandGenerator.ts:90; \u2026and 50 more matches; in test code, listed and not scored: Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:5; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:6; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:7; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:8; Hex High Entropy String at src/__tests__/__snapshots__/specCore.test.ts.snap:9; \u2026and 140 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 21 day(s) before 2026-12-20",
+     "detail": "last commit 24 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -717,7 +717,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 32.8 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 34.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 22 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 25 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -823,18 +823,6 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-2883-xcg3-v3hh",
-     "detail": "direct, CVSS 7.5, fixed in 4.3.2",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh",
-     "finding": "js-yaml:GHSA-2883-xcg3-v3hh",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-52cp-r559-cp3m",
      "detail": "direct, CVSS 7.5, fixed in 3.15.0",
      "path": "package-lock.json",
@@ -847,32 +835,8 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-52cp-r559-cp3m",
-     "detail": "direct, CVSS 7.5, fixed in 4.3.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-52cp-r559-cp3m",
-     "finding": "js-yaml:GHSA-52cp-r559-cp3m",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-5p4m-2wfm-xmqj",
      "detail": "direct, CVSS 7.5, fixed in 3.15.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj",
-     "finding": "js-yaml:GHSA-5p4m-2wfm-xmqj",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-5p4m-2wfm-xmqj",
-     "detail": "direct, CVSS 7.5, fixed in 4.3.1",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -919,56 +883,8 @@
      "deducts": true
     },
     {
-     "label": "brace-expansion 2.0.3 \u2014 GHSA-3jxr-9vmj-r5cp",
-     "detail": "transitive, CVSS 7.7, fixed in 2.1.2",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-3jxr-9vmj-r5cp",
-     "finding": "brace-expansion:GHSA-3jxr-9vmj-r5cp",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 5.0.6 \u2014 GHSA-3jxr-9vmj-r5cp",
-     "detail": "transitive, CVSS 7.7, fixed in 5.0.7",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-3jxr-9vmj-r5cp",
-     "finding": "brace-expansion:GHSA-3jxr-9vmj-r5cp",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "brace-expansion 1.1.13 \u2014 GHSA-6j4f-fj2g-mc7p",
      "detail": "transitive, CVSS 7.5, fixed in 1.1.19",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p",
-     "finding": "brace-expansion:GHSA-6j4f-fj2g-mc7p",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 2.0.3 \u2014 GHSA-6j4f-fj2g-mc7p",
-     "detail": "transitive, CVSS 7.5, fixed in 2.1.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p",
-     "finding": "brace-expansion:GHSA-6j4f-fj2g-mc7p",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 5.0.6 \u2014 GHSA-6j4f-fj2g-mc7p",
-     "detail": "transitive, CVSS 7.5, fixed in 5.0.10",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -991,30 +907,6 @@
      "deducts": true
     },
     {
-     "label": "brace-expansion 2.0.3 \u2014 GHSA-mh99-v99m-4gvg",
-     "detail": "transitive, CVSS 7.5, fixed in 2.1.3",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg",
-     "finding": "brace-expansion:GHSA-mh99-v99m-4gvg",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 5.0.6 \u2014 GHSA-mh99-v99m-4gvg",
-     "detail": "transitive, CVSS 7.5, fixed in 5.0.8",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg",
-     "finding": "brace-expansion:GHSA-mh99-v99m-4gvg",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "brace-expansion 1.1.13 \u2014 GHSA-qhr7-859c-m2p7",
      "detail": "transitive, CVSS 7.5, fixed in 1.1.20",
      "path": "package-lock.json",
@@ -1027,56 +919,8 @@
      "deducts": true
     },
     {
-     "label": "brace-expansion 2.0.3 \u2014 GHSA-qhr7-859c-m2p7",
-     "detail": "transitive, CVSS 7.5, fixed in 2.1.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7",
-     "finding": "brace-expansion:GHSA-qhr7-859c-m2p7",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 5.0.6 \u2014 GHSA-qhr7-859c-m2p7",
-     "detail": "transitive, CVSS 7.5, fixed in 5.0.11",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7",
-     "finding": "brace-expansion:GHSA-qhr7-859c-m2p7",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "brace-expansion 1.1.13 \u2014 GHSA-rgw5-rvv9-x895",
      "detail": "transitive, CVSS 7.5, fixed in 1.1.18",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895",
-     "finding": "brace-expansion:GHSA-rgw5-rvv9-x895",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 2.0.3 \u2014 GHSA-rgw5-rvv9-x895",
-     "detail": "transitive, CVSS 7.5, fixed in 2.1.4",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895",
-     "finding": "brace-expansion:GHSA-rgw5-rvv9-x895",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 5.0.6 \u2014 GHSA-rgw5-rvv9-x895",
-     "detail": "transitive, CVSS 7.5, fixed in 5.0.9",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -1123,18 +967,6 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-h67p-54hq-rp68",
-     "detail": "direct, CVSS 5.3, fixed in 4.2.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-h67p-54hq-rp68",
-     "finding": "js-yaml:GHSA-h67p-54hq-rp68",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "handlebars 4.7.9 \u2014 GHSA-xw65-4hp5-5hc7",
      "detail": "direct, CVSS 4.7, fixed in 4.7.10",
      "path": "package-lock.json",
@@ -1148,18 +980,6 @@
     },
     {
      "label": "minimatch 10.2.4 \u2014 GHSA-g3hv-75wg-m249",
-     "detail": "transitive, CVSS 6.9, fixed in 11.0.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249",
-     "finding": "minimatch:GHSA-g3hv-75wg-m249",
-     "severity": "medium",
-     "first_seen": "2026-10-31",
-     "deducts": true
-    },
-    {
-     "label": "minimatch 9.0.9 \u2014 GHSA-g3hv-75wg-m249",
      "detail": "transitive, CVSS 6.9, fixed in 11.0.1",
      "path": "package-lock.json",
      "line": 0,
@@ -1195,56 +1015,8 @@
      "deducts": true
     },
     {
-     "label": "glob 10.5.0 \u2014 GHSA-c6wh-w8c3-cv3g",
-     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
-     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
-     "severity": "medium",
-     "first_seen": "2026-12-06",
-     "deducts": true
-    },
-    {
-     "label": "glob 7.2.3 \u2014 GHSA-c6wh-w8c3-cv3g",
-     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
-     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
-     "severity": "medium",
-     "first_seen": "2026-12-06",
-     "deducts": true
-    },
-    {
      "label": "semver 6.3.1 \u2014 GHSA-rfgr-cjwv-66j6",
      "detail": "transitive, CVSS 6.2, fixed in 6.3.2",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
-     "finding": "semver:GHSA-rfgr-cjwv-66j6",
-     "severity": "medium",
-     "first_seen": "2026-12-16",
-     "deducts": true
-    },
-    {
-     "label": "semver 7.7.2 \u2014 GHSA-rfgr-cjwv-66j6",
-     "detail": "transitive, CVSS 6.2, fixed in 7.8.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
-     "finding": "semver:GHSA-rfgr-cjwv-66j6",
-     "severity": "medium",
-     "first_seen": "2026-12-16",
-     "deducts": true
-    },
-    {
-     "label": "semver 7.7.4 \u2014 GHSA-rfgr-cjwv-66j6",
-     "detail": "transitive, CVSS 6.2, fixed in 7.8.6",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -1279,44 +1051,8 @@
      "deducts": true
     },
     {
-     "label": "minimatch 9.0.9 \u2014 GHSA-c859-jr93-m5j4",
-     "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4",
-     "finding": "minimatch:GHSA-c859-jr93-m5j4",
-     "severity": "medium",
-     "first_seen": "2026-12-02",
-     "deducts": true
-    },
-    {
      "label": "brace-expansion 1.1.13 \u2014 GHSA-q2hr-2g5m-vwhr",
      "detail": "transitive, CVSS 5.3, fixed in 1.1.21",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr",
-     "finding": "brace-expansion:GHSA-q2hr-2g5m-vwhr",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 2.0.3 \u2014 GHSA-q2hr-2g5m-vwhr",
-     "detail": "transitive, CVSS 5.3, fixed in 2.1.7",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr",
-     "finding": "brace-expansion:GHSA-q2hr-2g5m-vwhr",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "brace-expansion 5.0.6 \u2014 GHSA-q2hr-2g5m-vwhr",
-     "detail": "transitive, CVSS 5.3, fixed in 5.0.12",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -1337,6 +1073,246 @@
      "severity": "low",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "js-yaml 4.1.1 \u2014 GHSA-2883-xcg3-v3hh",
+     "detail": "direct, CVSS 7.5, fixed in 4.3.2 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh",
+     "finding": "js-yaml:GHSA-2883-xcg3-v3hh",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "js-yaml 4.1.1 \u2014 GHSA-52cp-r559-cp3m",
+     "detail": "direct, CVSS 7.5, fixed in 4.3.0 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-52cp-r559-cp3m",
+     "finding": "js-yaml:GHSA-52cp-r559-cp3m",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "js-yaml 4.1.1 \u2014 GHSA-5p4m-2wfm-xmqj",
+     "detail": "direct, CVSS 7.5, fixed in 4.3.1 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj",
+     "finding": "js-yaml:GHSA-5p4m-2wfm-xmqj",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 2.0.3 \u2014 GHSA-3jxr-9vmj-r5cp",
+     "detail": "transitive, CVSS 7.7, fixed in 2.1.2 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-3jxr-9vmj-r5cp",
+     "finding": "brace-expansion:GHSA-3jxr-9vmj-r5cp",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 5.0.6 \u2014 GHSA-3jxr-9vmj-r5cp",
+     "detail": "transitive, CVSS 7.7, fixed in 5.0.7 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-3jxr-9vmj-r5cp",
+     "finding": "brace-expansion:GHSA-3jxr-9vmj-r5cp",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 2.0.3 \u2014 GHSA-6j4f-fj2g-mc7p",
+     "detail": "transitive, CVSS 7.5, fixed in 2.1.5 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p",
+     "finding": "brace-expansion:GHSA-6j4f-fj2g-mc7p",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 5.0.6 \u2014 GHSA-6j4f-fj2g-mc7p",
+     "detail": "transitive, CVSS 7.5, fixed in 5.0.10 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6j4f-fj2g-mc7p",
+     "finding": "brace-expansion:GHSA-6j4f-fj2g-mc7p",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 2.0.3 \u2014 GHSA-mh99-v99m-4gvg",
+     "detail": "transitive, CVSS 7.5, fixed in 2.1.3 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg",
+     "finding": "brace-expansion:GHSA-mh99-v99m-4gvg",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 5.0.6 \u2014 GHSA-mh99-v99m-4gvg",
+     "detail": "transitive, CVSS 7.5, fixed in 5.0.8 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-mh99-v99m-4gvg",
+     "finding": "brace-expansion:GHSA-mh99-v99m-4gvg",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 2.0.3 \u2014 GHSA-qhr7-859c-m2p7",
+     "detail": "transitive, CVSS 7.5, fixed in 2.1.6 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7",
+     "finding": "brace-expansion:GHSA-qhr7-859c-m2p7",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 5.0.6 \u2014 GHSA-qhr7-859c-m2p7",
+     "detail": "transitive, CVSS 7.5, fixed in 5.0.11 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-qhr7-859c-m2p7",
+     "finding": "brace-expansion:GHSA-qhr7-859c-m2p7",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 2.0.3 \u2014 GHSA-rgw5-rvv9-x895",
+     "detail": "transitive, CVSS 7.5, fixed in 2.1.4 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895",
+     "finding": "brace-expansion:GHSA-rgw5-rvv9-x895",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 5.0.6 \u2014 GHSA-rgw5-rvv9-x895",
+     "detail": "transitive, CVSS 7.5, fixed in 5.0.9 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rgw5-rvv9-x895",
+     "finding": "brace-expansion:GHSA-rgw5-rvv9-x895",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "js-yaml 4.1.1 \u2014 GHSA-h67p-54hq-rp68",
+     "detail": "direct, CVSS 5.3, fixed in 4.2.0 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-h67p-54hq-rp68",
+     "finding": "js-yaml:GHSA-h67p-54hq-rp68",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "minimatch 9.0.9 \u2014 GHSA-g3hv-75wg-m249",
+     "detail": "transitive, CVSS 6.9, fixed in 11.0.1 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-g3hv-75wg-m249",
+     "finding": "minimatch:GHSA-g3hv-75wg-m249",
+     "severity": "medium",
+     "first_seen": "2026-10-31",
+     "deducts": false
+    },
+    {
+     "label": "semver 7.7.2 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 7.8.6 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": false
+    },
+    {
+     "label": "semver 7.7.4 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 7.8.6 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": false
+    },
+    {
+     "label": "minimatch 9.0.9 \u2014 GHSA-c859-jr93-m5j4",
+     "detail": "transitive, CVSS 5.4, fixed in 11.0.8 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c859-jr93-m5j4",
+     "finding": "minimatch:GHSA-c859-jr93-m5j4",
+     "severity": "medium",
+     "first_seen": "2026-12-02",
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 2.0.3 \u2014 GHSA-q2hr-2g5m-vwhr",
+     "detail": "transitive, CVSS 5.3, fixed in 2.1.7 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr",
+     "finding": "brace-expansion:GHSA-q2hr-2g5m-vwhr",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "brace-expansion 5.0.6 \u2014 GHSA-q2hr-2g5m-vwhr",
+     "detail": "transitive, CVSS 5.3, fixed in 5.0.12 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-q2hr-2g5m-vwhr",
+     "finding": "brace-expansion:GHSA-q2hr-2g5m-vwhr",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -1416,6 +1392,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "b0d1ef8a9f705c89c43da97eb8cf3b4421d18d723d3b4165552388c16432d70d",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

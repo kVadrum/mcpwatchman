@@ -2,10 +2,10 @@
  "name": "io.github.pedroknigge/arkgate",
  "version": "4.9.0",
  "slug": "io-github-pedroknigge-arkgate",
- "scanned_at": "2026-12-20T02:32:26+00:00",
+ "scanned_at": "2026-12-23T21:11:14+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/pedroknigge/arkgate",
  "package": "npm:arkgate@4.9.0",
  "source_state": "fetched",
@@ -22,7 +22,7 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 81,
+   "score": 82,
    "reason": "47 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 3 files could not be parsed and were not scanned",
    "assessed_weight": "0.97",
    "fault": null,
@@ -31,18 +31,6 @@
     "publisher"
    ],
    "evidence": [
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "bin/lib/write-path-capabilities.mjs",
-     "line": 516,
-     "excerpt": "  }\n  for (const capability of WRITE_CAPABILITY_NAMES) {\n    evidence[capability] = unique(evidence[capability]);\n  }\n",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
@@ -311,7 +299,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-20",
+     "detail": "last commit 3 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -335,7 +323,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 3 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -459,7 +447,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:32:36+00:00",
+  "fetched_at": "2026-12-23T21:11:25+00:00",
   "system": "npm",
   "package": "arkgate",
   "version": "4.9.0",
@@ -472,6 +460,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "a3998f74a5f10944e15c6c242d59cbb962517c3e820555a1cbca04c126ab1fe4",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

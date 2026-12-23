@@ -2,10 +2,10 @@
  "name": "ai.outlit/outlit",
  "version": "1.1.0",
  "slug": "ai-outlit-outlit",
- "scanned_at": "2026-12-20T02:47:49+00:00",
+ "scanned_at": "2026-12-23T21:25:17+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/OutlitAI/outlit-sdk",
  "package": "",
  "source_state": "fetched",
@@ -22,8 +22,8 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 42,
-   "reason": "",
+   "score": 44,
+   "reason": "2 requests made by browser or mobile code are listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -66,47 +66,11 @@
      "deducts": true
     },
     {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "packages/cli/src/commands/customers/get.ts",
-     "line": 74,
-     "excerpt": "  const options: Record<string, Record<string, unknown>> = {}\n  for (const section of paged) {\n    options[section] = {\n      ...(usage.includes(section) && weeks !== undefined ? { weeks } : {}),\n      ...(usage.includes(section) && args.weekly ? { weekly: true } : {}),",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": "2026-11-11",
-     "deducts": true
-    },
-    {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": ".github/scripts/core-contract-guard.mjs",
      "line": 85,
      "excerpt": "          : \"GITHUB_TOKEN is required\",\n      )\n    const response = await request(`https://api.github.com/repos/${repo}/${path}`, {\n      method: body ? \"POST\" : \"GET\",\n      headers: {",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "packages/browser/src/tracker.ts",
-     "line": 671,
-     "excerpt": "        // first-party proxy the region would be the proxy server's, and the\n        // consent decision must reflect the visitor's own location\n        const response = await fetch(buildBootstrapUrl(DEFAULT_API_HOST, this.publicKey), {\n          credentials: \"omit\",\n          signal: controller.signal,",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "packages/browser/src/tracker.ts",
-     "line": 916,
-     "excerpt": "\n      // Fallback to fetch\n      const response = await fetch(url, {\n        method: \"POST\",\n        headers: {",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
@@ -136,6 +100,30 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "packages/browser/src/tracker.ts",
+     "line": 671,
+     "excerpt": "        // first-party proxy the region would be the proxy server's, and the\n        // consent decision must reflect the visitor's own location\n        const response = await fetch(buildBootstrapUrl(DEFAULT_API_HOST, this.publicKey), {\n          credentials: \"omit\",\n          signal: controller.signal,",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "packages/browser/src/tracker.ts",
+     "line": 916,
+     "excerpt": "\n      // Fallback to fetch\n      const response = await fetch(url, {\n        method: \"POST\",\n        headers: {",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -177,7 +165,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 55 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .agents/skills/typescript-advanced-types/references/details.md:274; Secret Keyword at docs/cli/configuration.mdx:37; Hex High Entropy String at docs/openapi.json:32576; Base64 High Entropy String at docs/outlit.js:8; Hex High Entropy String at docs/skill-source.json:3; Hex High Entropy String at docs/skill-source.json:5; Hex High Entropy String at docs/skill-source.json:6; Hex High Entropy String at docs/skill-source.json:7; Secret Keyword at docs/superpowers/plans/2026-04-30-cli-source-listing.md:619; Secret Keyword at docs/superpowers/plans/2026-04-30-cli-source-listing.md:620; \u2026and 45 more matches",
+     "detail": "detect-secrets matched 25 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .agents/skills/typescript-advanced-types/references/details.md:274; Secret Keyword at docs/cli/configuration.mdx:37; Hex High Entropy String at docs/openapi.json:32576; Base64 High Entropy String at docs/outlit.js:8; Hex High Entropy String at docs/skill-source.json:3; Hex High Entropy String at docs/skill-source.json:5; Hex High Entropy String at docs/skill-source.json:6; Hex High Entropy String at docs/skill-source.json:7; Secret Keyword at docs/superpowers/plans/2026-04-30-cli-source-listing.md:619; Secret Keyword at docs/superpowers/plans/2026-04-30-cli-source-listing.md:620; \u2026and 15 more matches; in test code, listed and not scored: Secret Keyword at examples/pi-agents/tests/pretriage-utils.test.ts:28; Secret Keyword at packages/cli/tests/commands/auth/logout.test.ts:62; Base64 High Entropy String at packages/cli/tests/commands/auth/status.test.ts:78; Base64 High Entropy String at packages/cli/tests/commands/auth/whoami.test.ts:51; Secret Keyword at packages/cli/tests/commands/doctor.test.ts:719; \u2026and 25 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -214,7 +202,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-20",
+     "detail": "last commit 6 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -226,7 +214,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 54.7 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 57.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -238,7 +226,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 30 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "median release gap 0 days (by releases), last release 33 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -353,6 +341,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-5wm8-gmm8-39j9",
      "finding": "fast-xml-builder:GHSA-5wm8-gmm8-39j9",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "parse5 8.0.0 \u2014 GHSA-wp8c-jm64-5g84",
+     "detail": "transitive, CVSS 8.7, fixed in 8.1.1",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-wp8c-jm64-5g84",
+     "finding": "parse5:GHSA-wp8c-jm64-5g84",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -718,32 +718,8 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-2883-xcg3-v3hh",
-     "detail": "transitive, CVSS 7.5, fixed in 4.3.2",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh",
-     "finding": "js-yaml:GHSA-2883-xcg3-v3hh",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-52cp-r559-cp3m",
      "detail": "transitive, CVSS 7.5, fixed in 3.15.0",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-52cp-r559-cp3m",
-     "finding": "js-yaml:GHSA-52cp-r559-cp3m",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-52cp-r559-cp3m",
-     "detail": "transitive, CVSS 7.5, fixed in 4.3.0",
      "path": "bun.lock",
      "line": 0,
      "excerpt": "",
@@ -766,32 +742,8 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-5p4m-2wfm-xmqj",
-     "detail": "transitive, CVSS 7.5, fixed in 4.3.1",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj",
-     "finding": "js-yaml:GHSA-5p4m-2wfm-xmqj",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "picomatch 2.3.1 \u2014 GHSA-c2c7-rcm5-vvqj",
      "detail": "transitive, CVSS 7.5, fixed in 2.3.2",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c2c7-rcm5-vvqj",
-     "finding": "picomatch:GHSA-c2c7-rcm5-vvqj",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "picomatch 4.0.3 \u2014 GHSA-c2c7-rcm5-vvqj",
-     "detail": "transitive, CVSS 7.5, fixed in 4.0.4",
      "path": "bun.lock",
      "line": 0,
      "excerpt": "",
@@ -884,6 +836,42 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "undici 7.22.0 \u2014 GHSA-rfgv-xxqx-mfg5",
+     "detail": "transitive, CVSS 7.5, fixed in 7.29.1",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgv-xxqx-mfg5",
+     "finding": "undici:GHSA-rfgv-xxqx-mfg5",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "undici 7.22.0 \u2014 GHSA-v9p9-hfj2-hcw8",
+     "detail": "transitive, CVSS 7.5, fixed in 7.24.0",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-v9p9-hfj2-hcw8",
+     "finding": "undici:GHSA-v9p9-hfj2-hcw8",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "undici 7.22.0 \u2014 GHSA-vrm6-8vpv-qv8q",
+     "detail": "transitive, CVSS 7.5, fixed in 7.24.0",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-vrm6-8vpv-qv8q",
+     "finding": "undici:GHSA-vrm6-8vpv-qv8q",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
     }
    ]
   },
@@ -963,6 +951,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5a0f2b9da3b2b73d44f922ed73e1ef079927db2636e3c44310e5d08bb790d018",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

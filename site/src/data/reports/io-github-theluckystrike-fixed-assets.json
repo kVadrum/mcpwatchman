@@ -2,9 +2,9 @@
  "name": "io.github.theluckystrike/fixed-assets",
  "version": "0.22.6",
  "slug": "io-github-theluckystrike-fixed-assets",
- "scanned_at": "2026-12-20T03:08:47+00:00",
+ "scanned_at": "2026-12-23T21:55:30+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/theluckystrike/mcp-servers",
  "package": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a90e50a6d69c68aea6aeb42dc68f1be263ea0f3401f495aca920f7dce18b4664",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

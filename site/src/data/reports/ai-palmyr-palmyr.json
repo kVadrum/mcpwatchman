@@ -2,10 +2,10 @@
  "name": "ai.palmyr/palmyr",
  "version": "1.0.0",
  "slug": "ai-palmyr-palmyr",
- "scanned_at": "2026-12-20T02:48:13+00:00",
+ "scanned_at": "2026-12-23T21:25:41+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/0xArtex/Palmyr",
  "package": "",
  "source_state": "fetched",
@@ -26,7 +26,7 @@
    "reason": "29 findings from checks whose precision is not yet measured are listed but not deducted; 2 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 1 file could not be parsed and was not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 81,
+   "evidence_omitted": 77,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -562,57 +562,9 @@
     {
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/routes/agent-backup.ts",
-     "line": 55,
-     "excerpt": "  for (const t of tables) {\n    const rows = safeAll(t, agentId);\n    if (rows.length > 0) { data[t] = rows; total += rows.length; }\n  }\n",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "src/routes/agent-search-v2.ts",
      "line": 17,
      "excerpt": "  for (const k of Object.keys(row)) {\n    if (SECRET_KEY.test(k)) continue;\n    (out as any)[k] = row[k];\n  }\n  return out;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/routes/agent-snapshot.ts",
-     "line": 20,
-     "excerpt": "    const counts: Record<string, number> = {};\n    for (const t of tables) {\n      try { counts[t] = (db.prepare(`SELECT COUNT(*) as c FROM ${t}`).get() as any).c; } catch { counts[t] = 0; }\n    }\n    ",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/routes/agent-snapshot.ts",
-     "line": 20,
-     "excerpt": "    const counts: Record<string, number> = {};\n    for (const t of tables) {\n      try { counts[t] = (db.prepare(`SELECT COUNT(*) as c FROM ${t}`).get() as any).c; } catch { counts[t] = 0; }\n    }\n    ",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/routes/config.ts",
-     "line": 52,
-     "excerpt": "  const update: any = {};\n  for (const key of allowed) {\n    if (req.body[key] !== undefined) update[key] = req.body[key];\n  }\n  configs[agentId] = { ...(configs[agentId] || {}), ...update };",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
      "severity": "medium",
@@ -627,6 +579,54 @@
      "excerpt": "    const v = (process.env[REGISTRANT_ENV[field]] || \"\").trim();\n    if (!v) missing.push(REGISTRANT_ENV[field]);\n    else out[field] = v;\n  }\n  if (missing.length) throw new RegistrantNotConfiguredError(missing);",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "cli/admin-auth.ts",
+     "line": 36,
+     "excerpt": "  let pubkey = ''\n  for (const f of readdirSync(walletsDir).filter(n => n.endsWith('.json'))) {\n    const data = JSON.parse(readFileSync(join(walletsDir, f), 'utf8')) as any\n    if (data.id === walletId || data.name === walletId) {\n      const sol = (data.accounts || []).find((a: any) =>",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "cli/cli.ts",
+     "line": 4021,
+     "excerpt": "              try {\n                const headers: Record<string, string> = { 'Content-Type': 'application/json' }\n                const res = await fetch(ao.api + '/wallet/register-managed', {\n                  method: 'POST',\n                  headers,",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "cli/cli.ts",
+     "line": 4385,
+     "excerpt": "            let res: any\n            try {\n              res = await fetch(ao.api + '/agents/register', {\n                method: 'POST',\n                headers: { 'Content-Type': 'application/json' },",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "cli/cli.ts",
+     "line": 7763,
+     "excerpt": "            const path = `/social/twitter/pool/prices/${encodeURIComponent(country)}`\n            const headers = buildAdminHeaders('PUT', path)\n            const res = await fetch(ao.api + path, {\n              method: 'PUT',\n              headers: { 'Content-Type': 'application/json', ...headers },",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
      "deducts": true
@@ -668,7 +668,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "Private Key at cli/compute-ssh.ts:34; Private Key at public/dashboard.html:3357; \u2026and 92 more matches",
+     "detail": "Private Key at cli/compute-ssh.ts:34; Private Key at public/dashboard.html:3357; \u2026and 48 more matches; in test code, listed and not scored: Base64 High Entropy String at src/tests/agent-comms-auth.test.ts:33; Base64 High Entropy String at src/tests/agent-register-comms.test.ts:43; Base64 High Entropy String at src/tests/agent-skills-wellknown.test.ts:86; Base64 High Entropy String at src/tests/agent-skills-wellknown.test.ts:88; Base64 High Entropy String at src/tests/bazaar-discovery-metadata.test.ts:127; \u2026and 39 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 98 day(s) before 2026-12-20",
+     "detail": "last commit 101 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -717,7 +717,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 5 issue(s) in the last 6 months: 52.1 day(s) to first maintainer comment",
+     "detail": "median over 5 issue(s) in the last 6 months: 55.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 5 days (by releases), last release 210 day(s) ago",
+     "detail": "median release gap 5 days (by releases), last release 213 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -771,7 +771,7 @@
    "reason": "1 vulnerability could not be placed in `03` \u00a76's table and is listed but not scored; 2 dependency files (cli/package-lock.json, frontend/discovery/package-lock.json) were not read as this server's \u2014 each sits inside a nested sub-project, a directory below this one with its own package manifest, and whether any of them also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.33",
    "fault": null,
-   "evidence_omitted": 147,
+   "evidence_omitted": 149,
    "unmeasured_faults": [
     "project"
    ],
@@ -791,18 +791,6 @@
     {
      "label": "protobufjs 6.8.8 \u2014 GHSA-xq3m-2v4x-88gg",
      "detail": "transitive, CVSS 9.8, fixed in 6.11.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-xq3m-2v4x-88gg",
-     "finding": "protobufjs:GHSA-xq3m-2v4x-88gg",
-     "severity": "critical",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "protobufjs 7.5.4 \u2014 GHSA-xq3m-2v4x-88gg",
-     "detail": "transitive, CVSS 9.8, fixed in 7.5.5",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -945,18 +933,6 @@
      "deducts": true
     },
     {
-     "label": "uuid 8.3.2 \u2014 GHSA-w5hq-g745-h8pq",
-     "detail": "direct, CVSS 7.5, fixed in 11.1.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-w5hq-g745-h8pq",
-     "finding": "uuid:GHSA-w5hq-g745-h8pq",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "sharp 0.34.5 \u2014 GHSA-rgj7-g3m4-5g8c",
      "detail": "transitive, CVSS 8.9, fixed in 0.35.4",
      "path": "package-lock.json",
@@ -1053,6 +1029,18 @@
      "deducts": true
     },
     {
+     "label": "axios 1.13.4 \u2014 GHSA-6746-99mh-37fc",
+     "detail": "transitive, CVSS 8.2, fixed in 1.21.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc",
+     "finding": "axios:GHSA-6746-99mh-37fc",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "axios 1.13.4 \u2014 GHSA-p92q-9vqr-4j8v",
      "detail": "transitive, CVSS 8.2, fixed in 1.16.0",
      "path": "package-lock.json",
@@ -1101,18 +1089,6 @@
      "deducts": true
     },
     {
-     "label": "protobufjs 7.5.4 \u2014 GHSA-75px-5xx7-5xc7",
-     "detail": "transitive, CVSS 8.1, fixed in 7.5.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-75px-5xx7-5xc7",
-     "finding": "protobufjs:GHSA-75px-5xx7-5xc7",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "bigint-buffer 1.1.5 \u2014 GHSA-3gc7-fjrx-p6mg",
      "detail": "transitive, CVSS 7.7",
      "path": "package-lock.json",
@@ -1150,18 +1126,6 @@
     },
     {
      "label": "protobufjs 6.8.8 \u2014 GHSA-66ff-xgx4-vchm",
-     "detail": "transitive, CVSS 7.7, fixed in 7.5.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-66ff-xgx4-vchm",
-     "finding": "protobufjs:GHSA-66ff-xgx4-vchm",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "protobufjs 7.5.4 \u2014 GHSA-66ff-xgx4-vchm",
      "detail": "transitive, CVSS 7.7, fixed in 7.5.6",
      "path": "package-lock.json",
      "line": 0,
@@ -1235,18 +1199,6 @@
     {
      "label": "body-parser 1.20.4 \u2014 GHSA-27r3-jxmh-p828",
      "detail": "transitive, CVSS 7.5, fixed in 1.20.9",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828",
-     "finding": "body-parser:GHSA-27r3-jxmh-p828",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "body-parser 2.3.0 \u2014 GHSA-27r3-jxmh-p828",
-     "detail": "transitive, CVSS 7.5, fixed in 2.4.0",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -1375,6 +1327,54 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "fast-uri 3.1.0 \u2014 GHSA-v2hh-gcrm-f6hx",
+     "detail": "transitive, CVSS 7.5, fixed in 3.1.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-v2hh-gcrm-f6hx",
+     "finding": "fast-uri:GHSA-v2hh-gcrm-f6hx",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "fast-uri 3.1.0 \u2014 GHSA-v39h-62p7-jpjc",
+     "detail": "transitive, CVSS 7.5, fixed in 3.1.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-v39h-62p7-jpjc",
+     "finding": "fast-uri:GHSA-v39h-62p7-jpjc",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "minimatch 3.1.2 \u2014 GHSA-23c5-xmqv-rm74",
+     "detail": "transitive, CVSS 7.5, fixed in 3.1.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-23c5-xmqv-rm74",
+     "finding": "minimatch:GHSA-23c5-xmqv-rm74",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "minimatch 3.1.2 \u2014 GHSA-7r86-cg39-jmmj",
+     "detail": "transitive, CVSS 7.5, fixed in 3.1.3",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-7r86-cg39-jmmj",
+     "finding": "minimatch:GHSA-7r86-cg39-jmmj",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
     }
    ]
   },
@@ -1452,6 +1452,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "24228425623c8604af5af708b549778b9bd48509a3b41eaf21bbe066ed1a2f64",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

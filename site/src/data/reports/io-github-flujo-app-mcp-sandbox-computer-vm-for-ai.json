@@ -2,10 +2,10 @@
  "name": "io.github.flujo-app/mcp-sandbox-computer-vm-for-ai",
  "version": "0.2.3",
  "slug": "io-github-flujo-app-mcp-sandbox-computer-vm-for-ai",
- "scanned_at": "2026-12-20T02:59:38+00:00",
+ "scanned_at": "2026-12-23T21:38:12+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/flujo-app/mcp-sandbox-computer-vm-for-ai",
  "package": "pypi:mcp-sandbox-computer-vm-for-ai@0.2.3",
  "source_state": "fetched",
@@ -167,7 +167,7 @@
    "axis": "auth_posture",
    "score": 100,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.85",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -200,7 +200,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 4 credential-shaped string(s), every one from a keyword or entropy heuristic (Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at src/kilntainers/backends/test_e2b.py:132; Hex High Entropy String at src/kilntainers/backends/test_fly.py:28; Secret Keyword at src/kilntainers/backends/test_modal.py:304; Secret Keyword at src/kilntainers/backends/test_modal_integration.py:122",
+     "detail": "credentials are read from the environment (FLY_API_TOKEN, FLY_TOKEN, KILNTAINERS_AUTH_TOKEN, MODAL_TOKEN_ID, MODAL_TOKEN_SECRET) and documented in the README; in test code, listed and not scored: Secret Keyword at src/kilntainers/backends/test_e2b.py:132; Hex High Entropy String at src/kilntainers/backends/test_fly.py:28; Secret Keyword at src/kilntainers/backends/test_modal.py:304; Secret Keyword at src/kilntainers/backends/test_modal_integration.py:122",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -238,7 +238,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 8 day(s) before 2026-12-20",
+     "detail": "last commit 11 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -262,7 +262,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 8 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 11 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -388,7 +388,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:59:41+00:00",
+  "fetched_at": "2026-12-23T21:38:17+00:00",
   "system": "PyPI",
   "package": "mcp-sandbox-computer-vm-for-ai",
   "version": "0.2.3",
@@ -396,11 +396,24 @@
   "direct": 3,
   "skipped_nodes": 0,
   "unresolved": 0,
-  "findings": [],
-  "findings_total": 0,
+  "findings": [
+   {
+    "package": "wcmatch",
+    "version": "11.2.0",
+    "osv_id": "GHSA-5fhc-4v76-7q52",
+    "cve_id": "CVE-2026-141598",
+    "severity": "medium",
+    "cvss": "5.9",
+    "relation": "indirect",
+    "fixed_version": "13.0.0",
+    "url": "https://osv.dev/vulnerability/GHSA-5fhc-4v76-7q52",
+    "deducts": false
+   }
+  ],
+  "findings_total": 1,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b673372beaa06ac182d12221adc62725aeec9cf43669476345deaecd93895fa0",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

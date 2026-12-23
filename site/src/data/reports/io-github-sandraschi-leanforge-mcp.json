@@ -2,10 +2,10 @@
  "name": "io.github.sandraschi/leanforge-mcp",
  "version": "0.1.1",
  "slug": "io-github-sandraschi-leanforge-mcp",
- "scanned_at": "2026-12-20T03:08:07+00:00",
+ "scanned_at": "2026-12-23T21:46:07+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/sandraschi/leanforge-mcp",
  "package": "",
  "source_state": "fetched",
@@ -22,8 +22,8 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 85,
-   "reason": "",
+   "score": 87,
+   "reason": "5 findings in test code are listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -49,66 +49,6 @@
      "excerpt": "    db_path = request.app.state.config.database.path\n    async with aiosqlite.connect(db_path) as db:\n        await db.execute(\n            f\"UPDATE problems SET {', '.join(fields)} WHERE id=?\",  # noqa: S608 -- SET columns come from a hardcoded allowlist tuple; all values parameterized\n            values,",
      "url": "",
      "finding": "mcp-python-sql-string-built",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "scripts/cua-smoke.py",
-     "line": 335,
-     "excerpt": "    for attempt in range(MAX_RETRY):\n        try:\n            resp = urllib.request.urlopen(f\"{BACKEND_URL}{HEALTH_PATH}\", timeout=5)\n            if resp.status == 200:\n                log(f\"Backend healthy (attempt {attempt + 1})\")",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "scripts/cua-smoke.py",
-     "line": 405,
-     "excerpt": "def check_feature_route():\n    try:\n        resp = urllib.request.urlopen(f\"{BACKEND_URL}{FEATURE_PATH}\", timeout=5)\n        body = json.loads(resp.read())\n        log(f\"Feature route {FEATURE_PATH}: HTTP {resp.status}\")",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "scripts/cua-smoke.py",
-     "line": 419,
-     "excerpt": "def check_diagnostics():\n    try:\n        resp = urllib.request.urlopen(f\"{BACKEND_URL}{DIAGNOSTICS_PATH}\", timeout=5)\n        data = json.loads(resp.read())\n        if data.get(\"success\"):",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "scripts/cua-smoke.py",
-     "line": 630,
-     "excerpt": "    try:\n        req = urllib.request.Request(f\"{BACKEND_URL}{REQUEST_LOG_PATH}\")\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            if resp.status == 404:\n                log(\"Backend-receipt check skipped (repo has no request-log endpoint yet)\")",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "scripts/cua-smoke.py",
-     "line": 665,
-     "excerpt": "    try:\n        req = urllib.request.Request(f\"{BACKEND_URL}{REQUEST_LOG_PATH}\")\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            return json.loads(resp.read().decode()).get(\"count\", 0)\n    except Exception:",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
      "deducts": true
@@ -148,6 +88,66 @@
      "severity": "medium",
      "first_seen": "2026-10-19",
      "deducts": true
+    },
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "scripts/cua-smoke.py",
+     "line": 335,
+     "excerpt": "    for attempt in range(MAX_RETRY):\n        try:\n            resp = urllib.request.urlopen(f\"{BACKEND_URL}{HEALTH_PATH}\", timeout=5)\n            if resp.status == 200:\n                log(f\"Backend healthy (attempt {attempt + 1})\")",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "scripts/cua-smoke.py",
+     "line": 405,
+     "excerpt": "def check_feature_route():\n    try:\n        resp = urllib.request.urlopen(f\"{BACKEND_URL}{FEATURE_PATH}\", timeout=5)\n        body = json.loads(resp.read())\n        log(f\"Feature route {FEATURE_PATH}: HTTP {resp.status}\")",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "scripts/cua-smoke.py",
+     "line": 419,
+     "excerpt": "def check_diagnostics():\n    try:\n        resp = urllib.request.urlopen(f\"{BACKEND_URL}{DIAGNOSTICS_PATH}\", timeout=5)\n        data = json.loads(resp.read())\n        if data.get(\"success\"):",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "scripts/cua-smoke.py",
+     "line": 630,
+     "excerpt": "    try:\n        req = urllib.request.Request(f\"{BACKEND_URL}{REQUEST_LOG_PATH}\")\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            if resp.status == 404:\n                log(\"Backend-receipt check skipped (repo has no request-log endpoint yet)\")",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
+     "path": "scripts/cua-smoke.py",
+     "line": 665,
+     "excerpt": "    try:\n        req = urllib.request.Request(f\"{BACKEND_URL}{REQUEST_LOG_PATH}\")\n        with urllib.request.urlopen(req, timeout=5) as resp:\n            return json.loads(resp.read().decode()).get(\"count\", 0)\n    except Exception:",
+     "url": "",
+     "finding": "mcp-python-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -226,7 +226,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +250,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 51 days (by releases), last release 62 day(s) ago",
+     "detail": "median release gap 51 days (by releases), last release 65 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -292,7 +292,7 @@
    "reason": "1 vulnerability could not be placed in `03` \u00a76's table and is listed but not scored; 1 dependency file (webapp/frontend/bun.lock) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.49",
    "fault": null,
-   "evidence_omitted": 40,
+   "evidence_omitted": 41,
    "unmeasured_faults": [
     "project"
    ],
@@ -973,6 +973,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "2e4dfb54db5f0c19d12ba43ec674d937e7d983e461bf1ae500dddf3fab54ed4e",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

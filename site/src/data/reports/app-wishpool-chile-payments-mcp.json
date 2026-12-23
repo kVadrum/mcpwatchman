@@ -2,9 +2,9 @@
  "name": "app.wishpool/chile-payments-mcp",
  "version": "0.1.0",
  "slug": "app-wishpool-chile-payments-mcp",
- "scanned_at": "2026-12-20T02:50:04+00:00",
+ "scanned_at": "2026-12-23T21:51:05+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/junter1989k-ai/chile-payments-mcp",
  "package": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "9db0eae2bc58d180342315279ba439fe6160a64b2b733dc2f6cad2a3e706aafd",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

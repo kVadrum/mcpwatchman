@@ -2,10 +2,10 @@
  "name": "io.github.JaviMaligno/vitamind",
  "version": "1.0.0",
  "slug": "io-github-javimaligno-vitamind",
- "scanned_at": "2026-12-20T02:55:45+00:00",
+ "scanned_at": "2026-12-23T21:32:36+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/JaviMaligno/vitamind",
  "package": "",
  "source_state": "fetched",
@@ -22,111 +22,15 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 72,
-   "reason": "39 findings in test code are listed but not deducted; 5 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 1 file could not be parsed and was not scanned",
+   "score": 77,
+   "reason": "2 requests made by browser or mobile code are listed but not deducted; 39 findings in test code are listed but not deducted; 5 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 1 file could not be parsed and was not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 24,
+   "evidence_omitted": 16,
    "unmeasured_faults": [
     "publisher"
    ],
    "evidence": [
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "i18n/client-messages.ts",
-     "line": 127,
-     "excerpt": "  const picked: MessageTree = {};\n  for (const namespace of CLIENT_NAMESPACES) {\n    if (namespace in messages) picked[namespace] = messages[namespace];\n  }\n  return picked;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "i18n/metadata.ts",
-     "line": 16,
-     "excerpt": "  const languages: Record<string, string> = {};\n  for (const l of routing.locales) {\n    languages[l] = `${SITE_URL}${getPathname({ href: pathname, locale: l })}`;\n  }\n  languages[\"x-default\"] = `${SITE_URL}${getPathname({ href: pathname, locale: routing.defaultLocale })}`;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "lib/city-routes.ts",
-     "line": 67,
-     "excerpt": "  const index: Record<string, Record<string, string>> = {};\n  for (const locale of routing.locales) {\n    index[locale] = {};\n    for (const city of BUILTIN_CITIES) {\n      index[locale][localizedCitySlug(locale, baseSlug(city.id))] = city.id;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "lib/content-fingerprint.ts",
-     "line": 327,
-     "excerpt": "  const out: Record<string, string> = {};\n  for (const path of paths) {\n    out[path] = readFileSync(join(process.cwd(), path), \"utf8\").replace(/\\r\\n/g, \"\\n\");\n  }\n  return out;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "scripts/build-widgets.mjs",
-     "line": 37,
-     "excerpt": "    for (const key of keys) {\n      if (typeof ns[key] !== \"string\") throw new Error(`messages/${locale}.json: falta ${namespace}.${key}`);\n      picked[key] = ns[key];\n    }\n    byLocale[locale] = picked;",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "scripts/build-widgets.mjs",
-     "line": 39,
-     "excerpt": "      picked[key] = ns[key];\n    }\n    byLocale[locale] = picked;\n  }\n  const out = `// Generated by scripts/build-widgets.mjs from messages/*.json. Do not edit.",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "scripts/seed-cities.ts",
-     "line": 104,
-     "excerpt": "    const r = rows[i];\n    if (r.slug) {\n      slugs[i] = r.slug;\n      continue;\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "scripts/seed-cities.ts",
-     "line": 112,
-     "excerpt": "      : base;\n    taken.add(slug);\n    slugs[i] = slug;\n  }\n",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
@@ -429,7 +333,7 @@
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "scripts/sw.template.js",
      "line": 69,
      "excerpt": "      caches.match(request).then((cached) => {\n        if (cached) return cached;\n        return fetch(request).then((response) => {\n          if (response.ok) {\n            const clone = response.clone();",
@@ -437,11 +341,11 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "detail": "Client code \u2014 listed, not deducted: this request is made by a browser or mobile app, not by the server. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "scripts/sw.template.js",
      "line": 83,
      "excerpt": "  // Pages: network-first, fallback to cache, then offline page\n  event.respondWith(\n    fetch(request)\n      .then((response) => {\n        if (response.ok) {",
@@ -449,7 +353,7 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
-     "deducts": true
+     "deducts": false
     },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
@@ -630,6 +534,102 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/push-notify-route.test.ts",
+     "line": 248,
+     "excerpt": "    claimNotification.mockRejectedValue(new Error('column \"last_notified_on\" does not exist'));\n    at(\"2026-06-21T08:00:00Z\");\n    const res = await GET(request(URL_BASE, \"Bearer test-secret\"));\n    expect(sendNotification).not.toHaveBeenCalled();\n    expect(res.status).toBe(500);",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/push-notify-route.test.ts",
+     "line": 257,
+     "excerpt": "    getAllSubscriptions.mockResolvedValue([madridSub({ lastNotifiedOn: \"2026-06-21\" })]);\n    at(\"2026-06-21T02:00:00Z\"); // 04:00 in Madrid, and already stamped for today\n    const res = await GET(request(`${URL_BASE}?force=true`, \"Bearer test-secret\"));\n    expect(res.status).toBe(200);\n    expect(claimNotification).not.toHaveBeenCalled();",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/revalidate-today-route.test.ts",
+     "line": 114,
+     "excerpt": "\n  it(\"refuses a wrong bearer token\", async () => {\n    const res = await GET(request(\"Bearer nope\"));\n    expect(res.status).toBe(401);\n    expect(revalidatePath).not.toHaveBeenCalled();",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/revalidate-today-route.test.ts",
+     "line": 122,
+     "excerpt": "  it(\"fails loudly when CRON_SECRET is not configured, rather than running unauthenticated\", async () => {\n    vi.stubEnv(\"CRON_SECRET\", \"\");\n    const res = await GET(request(\"Bearer test-secret\"));\n    expect(res.status).toBe(500);\n    expect(revalidatePath).not.toHaveBeenCalled();",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/revalidate-today-route.test.ts",
+     "line": 128,
+     "excerpt": "\n  it(\"revalidates one path per hub page: every sunrise city in every locale\", async () => {\n    const res = await GET(request(\"Bearer test-secret\"));\n    expect(res.status).toBe(200);\n    const expected = SUNRISE_CITIES.length * routing.locales.length;",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/revalidate-today-route.test.ts",
+     "line": 140,
+     "excerpt": "    // Passing the `[locale]/[cityPrefix]/[city]` template would also sweep the\n    // 438 vitamin D city pages that share the segment, which do not need it.\n    await GET(request(\"Bearer test-secret\"));\n    const paths = revalidatePath.mock.calls.map((c) => c[0] as string);\n    expect(paths).toContain(\"/amanecer/madrid\");",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/revalidate-today-route.test.ts",
+     "line": 148,
+     "excerpt": "\n  it(\"does not touch the month pages, which carry no day-dependent claim\", async () => {\n    await GET(request(\"Bearer test-secret\"));\n    const paths = revalidatePath.mock.calls.map((c) => c[0] as string);\n    expect(paths.some((p) => /\\/(agosto|august)$/.test(p))).toBe(false);",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "app/api/__tests__/revalidate-today-route.test.ts",
+     "line": 165,
+     "excerpt": "describe(\"the freshness check the run's success rests on\", () => {\n  const run = async () => {\n    const res = await GET(request(\"Bearer test-secret\"));\n    return { res, body: await res.json() };\n  };",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": false
     }
    ]
   },
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 16 day(s) before 2026-12-20",
+     "detail": "last commit 19 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -770,7 +770,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 19,
+   "score": 18,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -811,6 +811,18 @@
      "finding": "unzipper:GHSA-2756-j7rr-9464",
      "severity": "high",
      "first_seen": "2026-12-08",
+     "deducts": true
+    },
+    {
+     "label": "parse5 8.0.0 \u2014 GHSA-wp8c-jm64-5g84",
+     "detail": "transitive, CVSS 8.7, fixed in 8.1.1",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-wp8c-jm64-5g84",
+     "finding": "parse5:GHSA-wp8c-jm64-5g84",
+     "severity": "high",
+     "first_seen": null,
      "deducts": true
     },
     {
@@ -958,18 +970,6 @@
      "deducts": true
     },
     {
-     "label": "semver 7.8.5 \u2014 GHSA-rfgr-cjwv-66j6",
-     "detail": "transitive, CVSS 6.2, fixed in 7.8.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
-     "finding": "semver:GHSA-rfgr-cjwv-66j6",
-     "severity": "medium",
-     "first_seen": "2026-12-16",
-     "deducts": true
-    },
-    {
      "label": "minimatch 10.2.5 \u2014 GHSA-c859-jr93-m5j4",
      "detail": "transitive, CVSS 5.4, fixed in 11.0.8",
      "path": "package-lock.json",
@@ -980,6 +980,18 @@
      "severity": "medium",
      "first_seen": "2026-12-02",
      "deducts": true
+    },
+    {
+     "label": "semver 7.8.5 \u2014 GHSA-rfgr-cjwv-66j6",
+     "detail": "transitive, CVSS 6.2, fixed in 7.8.6 \u2014 the same advisory as another entry here, counted once",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6",
+     "finding": "semver:GHSA-rfgr-cjwv-66j6",
+     "severity": "medium",
+     "first_seen": "2026-12-16",
+     "deducts": false
     }
    ]
   },
@@ -1057,6 +1069,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "218d16893de2bbc76073102d52c6551a09423e517e35582e8451068bb311ace5",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,10 +2,10 @@
  "name": "ai.smithery/BigVik193-reddit-ads-mcp-api",
  "version": "1.0.0",
  "slug": "ai-smithery-bigvik193-reddit-ads-mcp-api",
- "scanned_at": "2026-12-20T02:49:03+00:00",
+ "scanned_at": "2026-12-23T21:26:16+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/BigVik193/reddit-ads-mcp-api",
  "package": "",
  "source_state": "fetched",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 461 day(s) before 2026-12-20",
+     "detail": "last commit 464 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 65.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 68.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -171,24 +171,12 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 28,
+   "evidence_omitted": 30,
    "unmeasured_faults": [],
    "evidence": [
     {
      "label": "cross-spawn 6.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
      "detail": "transitive, CVSS 9.2, fixed in 6.0.7",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m",
-     "finding": "cross-spawn:GHSA-ghv9-86vm-4v8m",
-     "severity": "critical",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "cross-spawn 7.0.6 \u2014 GHSA-ghv9-86vm-4v8m",
-     "detail": "transitive, CVSS 9.2, fixed in 7.1.0",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -242,6 +230,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-hmw2-7cc7-3qxx",
      "finding": "form-data:GHSA-hmw2-7cc7-3qxx",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "axios 1.12.1 \u2014 GHSA-6746-99mh-37fc",
+     "detail": "direct, CVSS 8.2, fixed in 1.21.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6746-99mh-37fc",
+     "finding": "axios:GHSA-6746-99mh-37fc",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -463,18 +463,6 @@
      "deducts": true
     },
     {
-     "label": "cross-spawn 7.0.6 \u2014 GHSA-m6qr-m48x-3xhh",
-     "detail": "transitive, CVSS 8.3, fixed in 7.1.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-m6qr-m48x-3xhh",
-     "finding": "cross-spawn:GHSA-m6qr-m48x-3xhh",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "jsondiffpatch 0.6.0 \u2014 GHSA-j4fx-xxwh-2485",
      "detail": "transitive, CVSS 8.2, fixed in 0.7.6",
      "path": "package-lock.json",
@@ -525,18 +513,6 @@
     {
      "label": "cross-spawn 6.0.6 \u2014 GHSA-w3gc-668g-rf8f",
      "detail": "transitive, CVSS 8.1, fixed in 6.0.8",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-w3gc-668g-rf8f",
-     "finding": "cross-spawn:GHSA-w3gc-668g-rf8f",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "cross-spawn 7.0.6 \u2014 GHSA-w3gc-668g-rf8f",
-     "detail": "transitive, CVSS 8.1, fixed in 7.1.1",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -773,6 +749,30 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "axios 1.12.1 \u2014 GHSA-pmv8-rq9r-6j72",
+     "detail": "direct, CVSS 6.3, fixed in 1.18.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-pmv8-rq9r-6j72",
+     "finding": "axios:GHSA-pmv8-rq9r-6j72",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "axios 1.12.1 \u2014 GHSA-26pv-57r2-4g6r",
+     "detail": "direct, CVSS 6.0, fixed in 1.22.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-26pv-57r2-4g6r",
+     "finding": "axios:GHSA-26pv-57r2-4g6r",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
     }
    ]
   },
@@ -850,6 +850,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "bbbd41ab97f42569949bfbb7c1afb59cd967f6695c0078e41e6eb5105f560f69",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

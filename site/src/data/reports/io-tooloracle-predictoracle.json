@@ -2,9 +2,9 @@
  "name": "io.tooloracle/predictoracle",
  "version": "1.0.0",
  "slug": "io-tooloracle-predictoracle",
- "scanned_at": "2026-12-20T02:23:07+00:00",
+ "scanned_at": "2026-12-23T20:55:31+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/ToolOracle/predictoracle",
  "package": "",
@@ -16,7 +16,7 @@
  "ref_matched_version": null,
  "repository_commit": null,
  "registry_state": "deprecated",
- "registry_note": "The registry lists this server with status deprecated (observed 2026-12-20). That is the publisher's own label, not a finding of ours, and no axis scores it. The scan below is current.",
+ "registry_note": "The registry lists this server with status deprecated (observed 2026-12-23). That is the publisher's own label, not a finding of ours, and no axis scores it. The scan below is current.",
  "files_scanned": 0,
  "files_pruned": 0,
  "axes": {
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "bc2bcbac5e7525d425bc4bd5f8f4d73d6deb5b944d6a5e226972566ff3d883a2",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

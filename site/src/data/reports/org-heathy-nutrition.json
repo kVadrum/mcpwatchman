@@ -2,9 +2,9 @@
  "name": "org.heathy/nutrition",
  "version": "0.8.0",
  "slug": "org-heathy-nutrition",
- "scanned_at": "2026-12-20T02:30:34+00:00",
+ "scanned_at": "2026-12-23T21:48:50+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/Chandata/heathy-mcp",
  "package": "",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "2ee2122beaaa98f5a817f3707d065007af7591ba",
+ "repository_commit": "40a11711f6d67d2e6f63eb0069e83389a6a514fa",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 0,
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 7 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "a20989f2fe08c9355e81831cdc79d88a39b85305bb0420dabb6d3cb160f97652",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

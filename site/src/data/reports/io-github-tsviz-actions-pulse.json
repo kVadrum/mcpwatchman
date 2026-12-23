@@ -2,10 +2,10 @@
  "name": "io.github.tsviz/actions-pulse",
  "version": "2.3.0",
  "slug": "io-github-tsviz-actions-pulse",
- "scanned_at": "2026-12-20T03:08:48+00:00",
+ "scanned_at": "2026-12-23T21:47:01+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/tsviz/github-mcp-server-devops",
  "package": "",
  "source_state": "fetched",
@@ -22,49 +22,13 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 87,
+   "score": 91,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": [
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/github/org-client.ts",
-     "line": 190,
-     "excerpt": "        result.permissions = {};\n        for (const scope of result.scopes) {\n          result.permissions[scope] = {\n            granted: true,\n            description: (PAT_SCOPES as any)[scope] || 'Unknown scope',",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/github/org-client.ts",
-     "line": 1118,
-     "excerpt": "        // Initialize repo stats\n        if (!byRepository[repoName]) {\n          byRepository[repoName] = { runs: 0, minutes: 0, success: 0, failure: 0 };\n        }\n",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/github/org-client.ts",
-     "line": 1299,
-     "excerpt": "        // Initialize repo stats\n        if (!byRepository[repoName]) {\n          byRepository[repoName] = { runs: 0, durations: [], queueTimes: [], failures: 0 };\n        }\n",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
     {
      "label": "mcp-js-path-join-unvalidated (medium/low)",
      "detail": "A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
@@ -166,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 315 day(s) before 2026-12-20",
+     "detail": "last commit 318 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -190,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 315 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 318 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -512,18 +476,6 @@
      "deducts": true
     },
     {
-     "label": "body-parser 2.2.2 \u2014 GHSA-27r3-jxmh-p828",
-     "detail": "transitive, CVSS 7.5, fixed in 2.4.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-27r3-jxmh-p828",
-     "finding": "body-parser:GHSA-27r3-jxmh-p828",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "brace-expansion 1.1.12 \u2014 GHSA-6j4f-fj2g-mc7p",
      "detail": "transitive, CVSS 7.5, fixed in 1.1.19",
      "path": "package-lock.json",
@@ -728,18 +680,6 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-2883-xcg3-v3hh",
-     "detail": "transitive, CVSS 7.5, fixed in 4.3.2",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh",
-     "finding": "js-yaml:GHSA-2883-xcg3-v3hh",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-52cp-r559-cp3m",
      "detail": "transitive, CVSS 7.5, fixed in 3.15.0",
      "path": "package-lock.json",
@@ -752,32 +692,8 @@
      "deducts": true
     },
     {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-52cp-r559-cp3m",
-     "detail": "transitive, CVSS 7.5, fixed in 4.3.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-52cp-r559-cp3m",
-     "finding": "js-yaml:GHSA-52cp-r559-cp3m",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-5p4m-2wfm-xmqj",
      "detail": "transitive, CVSS 7.5, fixed in 3.15.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-5p4m-2wfm-xmqj",
-     "finding": "js-yaml:GHSA-5p4m-2wfm-xmqj",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "js-yaml 4.1.1 \u2014 GHSA-5p4m-2wfm-xmqj",
-     "detail": "transitive, CVSS 7.5, fixed in 4.3.1",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
@@ -831,6 +747,54 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-j3q9-mxjg-w52f",
      "finding": "path-to-regexp:GHSA-j3q9-mxjg-w52f",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "picomatch 2.3.1 \u2014 GHSA-c2c7-rcm5-vvqj",
+     "detail": "transitive, CVSS 7.5, fixed in 2.3.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c2c7-rcm5-vvqj",
+     "finding": "picomatch:GHSA-c2c7-rcm5-vvqj",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.19.0 \u2014 GHSA-37g9-w4hg-h9qr",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
+     "finding": "ws:GHSA-37g9-w4hg-h9qr",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.19.0 \u2014 GHSA-96hv-2xvq-fx4p",
+     "detail": "transitive, CVSS 7.5, fixed in 8.21.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-96hv-2xvq-fx4p",
+     "finding": "ws:GHSA-96hv-2xvq-fx4p",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "hono 4.11.5 \u2014 GHSA-88fw-hqm2-52qc",
+     "detail": "transitive, CVSS 7.1, fixed in 4.12.25",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-88fw-hqm2-52qc",
+     "finding": "hono:GHSA-88fw-hqm2-52qc",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -911,6 +875,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "68ebf8050b6fd584e9a6f65a6c11b404c0cad07b99aa2081d917fb568ce94efa",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

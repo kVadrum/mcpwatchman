@@ -2,10 +2,10 @@
  "name": "io.github.adriancisnerosspeed-hub/civic-library-mcp",
  "version": "0.1.1",
  "slug": "io-github-adriancisnerosspeed-hub-civic-library-mcp",
- "scanned_at": "2026-12-20T02:57:04+00:00",
+ "scanned_at": "2026-12-23T21:34:09+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/adriancisnerosspeed-hub/civic-library-mcp",
  "package": "npm:civic-library-mcp@0.1.1",
  "source_state": "fetched",
@@ -22,37 +22,13 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 89,
+   "score": 95,
    "reason": "scored on the declared repository at version 0.1.1, because the published package carries its code only as build output, which is not read as the server's own source",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": [
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/tools/demographics.ts",
-     "line": 93,
-     "excerpt": "            const below = num(acs[POVERTY_BELOW]);\n            const universe = num(acs[POVERTY_UNIVERSE]);\n            out[f] = below != null && universe ? Math.round((below / universe) * 10000) / 10000 : null;\n          } else {\n            out[f] = num(acs[SINGLE_VARS[f]]);",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/tools/demographics.ts",
-     "line": 95,
-     "excerpt": "            out[f] = below != null && universe ? Math.round((below / universe) * 10000) / 10000 : null;\n          } else {\n            out[f] = num(acs[SINGLE_VARS[f]]);\n          }\n        }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
@@ -143,7 +119,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 187 day(s) before 2026-12-20",
+     "detail": "last commit 190 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -167,7 +143,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by tags), last release 187 day(s) ago",
+     "detail": "median release gap 0 days (by tags), last release 190 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -291,7 +267,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T02:57:07+00:00",
+  "fetched_at": "2026-12-23T21:34:14+00:00",
   "system": "npm",
   "package": "civic-library-mcp",
   "version": "0.1.1",
@@ -304,6 +280,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "1a1a5356ce4aab99636fe7ae883028cb7a32b50184cd2d9404263dccd0368b60",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

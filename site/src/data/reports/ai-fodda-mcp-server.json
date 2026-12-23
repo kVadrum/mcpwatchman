@@ -2,10 +2,10 @@
  "name": "ai.fodda/mcp-server",
  "version": "1.46.164",
  "slug": "ai-fodda-mcp-server",
- "scanned_at": "2026-12-20T02:30:05+00:00",
+ "scanned_at": "2026-12-23T21:09:11+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/piers-fawkes/fodda-mcp",
  "package": "",
  "source_state": "fetched",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "442b2cb629459c0f1a2e7049f12d350df9d4d5c8",
+ "repository_commit": "680a846e1547c81df8011a43e2f6b687f255da95",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 162,
@@ -22,7 +22,7 @@
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 72,
+   "score": 77,
    "reason": "10 findings in test code are listed but not deducted; 2 files could not be parsed and were not scanned",
    "assessed_weight": "0.96",
    "fault": null,
@@ -31,114 +31,6 @@
     "publisher"
    ],
    "evidence": [
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 740,
-     "excerpt": "        // webpage_url will become available once the API surfaces it from Airtable\n        if (g && g.webpage_url) {\n            urls[gid] = g.webpage_url;\n        }\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 789,
-     "excerpt": "                val = stripRoutingInstruction(val);\n            }\n            out[key] = val;\n        }\n    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 4977,
-     "excerpt": "                                    const bLower = (b || '').toLowerCase();\n                                    if (bLower && bLower !== brandLower && !bLower.includes(brandLower) && !brandLower.includes(bLower)) {\n                                        if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                        competitorGraphs[b].add(t.graphId);\n                                    }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 5070,
-     "excerpt": "                                const bLower = b.toLowerCase();\n                                if (bLower !== brandLower && !bLower.includes(brandLower) && !brandLower.includes(bLower)) {\n                                    competitorCounts[b] = (competitorCounts[b] || 0) + 1;\n                                    if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                    competitorGraphs[b].add(trend.graphId);",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 5071,
-     "excerpt": "                                if (bLower !== brandLower && !bLower.includes(brandLower) && !brandLower.includes(bLower)) {\n                                    competitorCounts[b] = (competitorCounts[b] || 0) + 1;\n                                    if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                    competitorGraphs[b].add(trend.graphId);\n                                }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 5196,
-     "excerpt": "                                        if (bLower !== brandLower && !bLower.includes(brandLower) && !brandLower.includes(bLower)) {\n                                            if (graphId.includes('earnings') || graphId.includes('finance')) continue;\n                                            competitorCounts[b] = (competitorCounts[b] || 0) + 1;\n                                            if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                            competitorGraphs[b].add(graphId);",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 5197,
-     "excerpt": "                                            if (graphId.includes('earnings') || graphId.includes('finance')) continue;\n                                            competitorCounts[b] = (competitorCounts[b] || 0) + 1;\n                                            if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                            competitorGraphs[b].add(graphId);\n                                        }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 5211,
-     "excerpt": "                                const bLower = b.toLowerCase();\n                                if (bLower !== brandLower && !bLower.includes(brandLower) && !brandLower.includes(bLower)) {\n                                    competitorCounts[b] = (competitorCounts[b] || 0) + 1;\n                                    if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                    competitorGraphs[b].add(graphId);",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
-     "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
-     "path": "src/toolHandlers.ts",
-     "line": 5212,
-     "excerpt": "                                if (bLower !== brandLower && !bLower.includes(brandLower) && !brandLower.includes(bLower)) {\n                                    competitorCounts[b] = (competitorCounts[b] || 0) + 1;\n                                    if (!competitorGraphs[b]) competitorGraphs[b] = new Set();\n                                    competitorGraphs[b].add(graphId);\n                                }",
-     "url": "",
-     "finding": "mcp-js-prototype-pollution-merge-loop",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
@@ -610,7 +502,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 37 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .github/workflows/eng-brief-builder.yml:16; Secret Keyword at .github/workflows/eng-brief-planner.yml:15; Secret Keyword at .github/workflows/eng-brief-reader.yml:15; Secret Keyword at PUBLICATION_SUMMARY.md:51; Secret Keyword at scripts/test-durable-jobs.ts:43; Secret Keyword at scripts/test-durable-jobs.ts:47; Secret Keyword at scripts/test_chatgpt_live.mjs:28; Secret Keyword at scripts/test_chatgpt_live.mjs:159; Secret Keyword at scripts/test_claude_live.mjs:18; Secret Keyword at scripts/test_claude_live.mjs:19; \u2026and 27 more matches",
+     "detail": "detect-secrets matched 8 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .github/workflows/eng-brief-builder.yml:16; Secret Keyword at .github/workflows/eng-brief-planner.yml:15; Secret Keyword at .github/workflows/eng-brief-reader.yml:15; Secret Keyword at PUBLICATION_SUMMARY.md:51; Secret Keyword at scripts/test-durable-jobs.ts:43; Secret Keyword at scripts/test-durable-jobs.ts:47; Secret Keyword at src/sessionStore.ts:101; Secret Keyword at test-mcp-server/index.ts:16; in test code, listed and not scored: Secret Keyword at scripts/test_chatgpt_live.mjs:28; Secret Keyword at scripts/test_chatgpt_live.mjs:159; Secret Keyword at scripts/test_claude_live.mjs:18; Secret Keyword at scripts/test_claude_live.mjs:19; Secret Keyword at src/test_analyst.ts:8; \u2026and 24 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -647,7 +539,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2026-12-20",
+     "detail": "last commit 2 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -659,7 +551,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 68.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 71.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -671,7 +563,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 74 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 77 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -709,7 +601,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 48,
+   "score": 45,
    "reason": "2 dependency files (fodda-vscode/package-lock.json, test-mcp-server/package-lock.json) were not read as this server's \u2014 each sits inside a nested sub-project, a directory below this one with its own package manifest, and whether any of them also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.33",
    "fault": null,
@@ -791,6 +683,18 @@
      "deducts": true
     },
     {
+     "label": "axios 1.21.1 \u2014 GHSA-26pv-57r2-4g6r",
+     "detail": "direct, CVSS 6.0, fixed in 1.22.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-26pv-57r2-4g6r",
+     "finding": "axios:GHSA-26pv-57r2-4g6r",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "minimatch 9.0.9 \u2014 GHSA-g3hv-75wg-m249",
      "detail": "transitive, CVSS 6.9, fixed in 11.0.1",
      "path": "package-lock.json",
@@ -815,18 +719,6 @@
      "deducts": true
     },
     {
-     "label": "glob 10.5.0 \u2014 GHSA-c6wh-w8c3-cv3g",
-     "detail": "transitive, CVSS 6.3, fixed in 14.0.6",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c6wh-w8c3-cv3g",
-     "finding": "glob:GHSA-c6wh-w8c3-cv3g",
-     "severity": "medium",
-     "first_seen": "2026-12-06",
-     "deducts": true
-    },
-    {
      "label": "elliptic 6.6.1 \u2014 GHSA-848j-6mx2-7j84",
      "detail": "transitive, CVSS 5.6",
      "path": "package-lock.json",
@@ -848,6 +740,18 @@
      "finding": "minimatch:GHSA-c859-jr93-m5j4",
      "severity": "medium",
      "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "hono 4.13.20 \u2014 GHSA-fchq-xxfc-3c5m",
+     "detail": "transitive, CVSS 3.7, fixed in 4.13.26",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-fchq-xxfc-3c5m",
+     "finding": "hono:GHSA-fchq-xxfc-3c5m",
+     "severity": "low",
+     "first_seen": null,
      "deducts": true
     },
     {
@@ -938,6 +842,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "e17d889ce65557be120a4d94d1282fb9a66428aed36b89b9df8c431684cd9c13",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

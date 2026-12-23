@@ -2,10 +2,10 @@
  "name": "com.nlqdb/nlqdb",
  "version": "0.1.1",
  "slug": "com-nlqdb-nlqdb",
- "scanned_at": "2026-12-20T02:52:51+00:00",
+ "scanned_at": "2026-12-23T21:29:17+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/nlqdb/nlqdb",
  "package": "",
  "source_state": "fetched",
@@ -105,9 +105,9 @@
   },
   "auth_posture": {
    "axis": "auth_posture",
-   "score": 71,
+   "score": 92,
    "reason": "",
-   "assessed_weight": "0.85",
+   "assessed_weight": "0.65",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -140,7 +140,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "JSON Web Token at packages/otel/test/redact-pii.test.ts:14; \u2026and 67 more matches",
+     "detail": "detect-secrets matched 17 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .github/workflows/deploy-cli.yml:105; Secret Keyword at apps/api/src/db-create/build-deps.ts:39; Secret Keyword at apps/api/vitest.config.ts:105; Secret Keyword at apps/api/vitest.config.ts:107; Secret Keyword at apps/api/vitest.config.ts:109; Secret Keyword at apps/mcp/vitest.config.ts:38; Secret Keyword at apps/web/src/data/snippets.ts:142; Secret Keyword at cli/internal/auth/auth.go:17; Secret Keyword at docs/features/mcp-server/decisions/SK-MCP-008-host-detector.md:3; Base64 High Entropy String at examples/nextjs/README.md:15; \u2026and 7 more matches; in test code, listed and not scored: JSON Web Token at packages/otel/test/redact-pii.test.ts:14; \u2026and 50 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -244,7 +244,7 @@
    "reason": "1 vulnerability could not be placed in `03` \u00a76's table and is listed but not scored; 1 dependency file (cli/go.sum) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was; 3 dependency files in a test or excluded directory (tests/e2e/cli/go.mod, tests/e2e/mcp/bun.lock, tests/e2e/sdk/bun.lock) were not read as this server's",
    "assessed_weight": "0.49",
    "fault": null,
-   "evidence_omitted": 321,
+   "evidence_omitted": 331,
    "unmeasured_faults": [
     "project"
    ],
@@ -430,18 +430,6 @@
      "deducts": true
     },
     {
-     "label": "vite 7.3.3 \u2014 GHSA-p4f5-76q4-ffq7",
-     "detail": "transitive, CVSS 9.1, fixed in 7.3.8",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-p4f5-76q4-ffq7",
-     "finding": "vite:GHSA-p4f5-76q4-ffq7",
-     "severity": "critical",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "next 15.5.18 \u2014 GHSA-p293-qw3h-jr36",
      "detail": "transitive, CVSS 9.0, fixed in 15.5.24",
      "path": "bun.lock",
@@ -466,31 +454,7 @@
      "deducts": true
     },
     {
-     "label": "sharp 0.34.5 \u2014 GHSA-rgj7-g3m4-5g8c",
-     "detail": "transitive, CVSS 8.9, fixed in 0.35.4",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rgj7-g3m4-5g8c",
-     "finding": "sharp:GHSA-rgj7-g3m4-5g8c",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "sharp 0.33.5 \u2014 GHSA-wq5f-xc86-pv6w",
-     "detail": "transitive, CVSS 8.9, fixed in 0.35.5",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-wq5f-xc86-pv6w",
-     "finding": "sharp:GHSA-wq5f-xc86-pv6w",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "sharp 0.34.5 \u2014 GHSA-wq5f-xc86-pv6w",
      "detail": "transitive, CVSS 8.9, fixed in 0.35.5",
      "path": "bun.lock",
      "line": 0,
@@ -562,6 +526,18 @@
      "deducts": true
     },
     {
+     "label": "parse5 7.3.0 \u2014 GHSA-wp8c-jm64-5g84",
+     "detail": "transitive, CVSS 8.7, fixed in 8.1.1",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-wp8c-jm64-5g84",
+     "finding": "parse5:GHSA-wp8c-jm64-5g84",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "playwright 1.49.1 \u2014 GHSA-7mvr-c777-76hp",
      "detail": "transitive, CVSS 8.7, fixed in 1.55.1",
      "path": "bun.lock",
@@ -623,18 +599,6 @@
     },
     {
      "label": "happy-dom 15.11.7 \u2014 GHSA-c8p4-j97h-3vg8",
-     "detail": "transitive, CVSS 8.6, fixed in 21.0.0",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-c8p4-j97h-3vg8",
-     "finding": "happy-dom:GHSA-c8p4-j97h-3vg8",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "happy-dom 20.9.0 \u2014 GHSA-c8p4-j97h-3vg8",
      "detail": "transitive, CVSS 8.6, fixed in 21.0.0",
      "path": "bun.lock",
      "line": 0,
@@ -718,31 +682,7 @@
      "deducts": true
     },
     {
-     "label": "devalue 5.8.1 \u2014 GHSA-mcm9-63f2-9j32",
-     "detail": "transitive, CVSS 8.2, fixed in 5.9.3",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-mcm9-63f2-9j32",
-     "finding": "devalue:GHSA-mcm9-63f2-9j32",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
      "label": "devalue 5.8.0 \u2014 GHSA-r9w8-h9r3-54w4",
-     "detail": "transitive, CVSS 8.2, fixed in 5.9.3",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-r9w8-h9r3-54w4",
-     "finding": "devalue:GHSA-r9w8-h9r3-54w4",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "devalue 5.8.1 \u2014 GHSA-r9w8-h9r3-54w4",
      "detail": "transitive, CVSS 8.2, fixed in 5.9.3",
      "path": "bun.lock",
      "line": 0,
@@ -766,13 +706,13 @@
      "deducts": true
     },
     {
-     "label": "devalue 5.8.1 \u2014 GHSA-x5rw-q4pp-hg5g",
-     "detail": "transitive, CVSS 8.2, fixed in 5.9.3",
+     "label": "http-cache-semantics 4.2.0 \u2014 GHSA-f27v-pv5m-c5g6",
+     "detail": "transitive, CVSS 8.2, fixed in 4.3.0",
      "path": "bun.lock",
      "line": 0,
      "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-x5rw-q4pp-hg5g",
-     "finding": "devalue:GHSA-x5rw-q4pp-hg5g",
+     "url": "https://osv.dev/vulnerability/GHSA-f27v-pv5m-c5g6",
+     "finding": "http-cache-semantics:GHSA-f27v-pv5m-c5g6",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -780,18 +720,6 @@
     {
      "label": "nanoid 3.3.12 \u2014 GHSA-28wg-ghj8-5hjv",
      "detail": "transitive, CVSS 8.2, fixed in 3.3.16",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-28wg-ghj8-5hjv",
-     "finding": "nanoid:GHSA-28wg-ghj8-5hjv",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "nanoid 5.1.11 \u2014 GHSA-28wg-ghj8-5hjv",
-     "detail": "transitive, CVSS 8.2, fixed in 5.1.16",
      "path": "bun.lock",
      "line": 0,
      "excerpt": "",
@@ -845,6 +773,78 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-7w5x-hrqm-74c2",
      "finding": "smol-toml:GHSA-7w5x-hrqm-74c2",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "svgo 4.0.1 \u2014 GHSA-2p49-hgcm-8545",
+     "detail": "transitive, CVSS 8.2, fixed in 4.0.2",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2p49-hgcm-8545",
+     "finding": "svgo:GHSA-2p49-hgcm-8545",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "svgo 4.0.1 \u2014 GHSA-w27v-7q3p-w38r",
+     "detail": "transitive, CVSS 8.2, fixed in 4.1.0",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w27v-7q3p-w38r",
+     "finding": "svgo:GHSA-w27v-7q3p-w38r",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "zod 3.25.76 \u2014 GHSA-mrhx-c7xc-m3w5",
+     "detail": "transitive, CVSS 8.2, fixed in 4.6.6",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5",
+     "finding": "zod:GHSA-mrhx-c7xc-m3w5",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "better-auth 1.6.9 \u2014 GHSA-7w99-5wm4-3g79",
+     "detail": "transitive, CVSS 8.1, fixed in 1.6.11",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-7w99-5wm4-3g79",
+     "finding": "better-auth:GHSA-7w99-5wm4-3g79",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "better-auth 1.6.9 \u2014 GHSA-q747-mqgr-4gh7",
+     "detail": "transitive, CVSS 8.1, fixed in 1.7.16",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-q747-mqgr-4gh7",
+     "finding": "better-auth:GHSA-q747-mqgr-4gh7",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "better-auth 1.6.9 \u2014 GHSA-q84f-53jg-9ppm",
+     "detail": "transitive, CVSS 8.1, fixed in 1.7.0-rc.3",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-q84f-53jg-9ppm",
+     "finding": "better-auth:GHSA-q84f-53jg-9ppm",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -927,6 +927,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "b734609e7db2580ec5b2c73e343da36ae890a56e4c179a90f71270bf7edc36ce",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

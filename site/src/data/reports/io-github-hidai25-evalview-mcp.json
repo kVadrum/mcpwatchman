@@ -2,10 +2,10 @@
  "name": "io.github.hidai25/evalview-mcp",
  "version": "0.6.0",
  "slug": "io-github-hidai25-evalview-mcp",
- "scanned_at": "2026-12-20T03:00:10+00:00",
+ "scanned_at": "2026-12-23T21:39:01+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
- "ruleset_version": "0.1.4",
+ "scanner_version": "0.48.13",
+ "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/hidai25/eval-view",
  "package": "pypi:evalview@0.6.0",
  "source_state": "fetched",
@@ -296,7 +296,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 20 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at evalview/chat.py:580; Base64 High Entropy String at evalview/cloud/client.py:13; Secret Keyword at evalview/commands/init_cmd.py:1074; Secret Keyword at evalview/core/llm_configs.py:58; Secret Keyword at evalview/core/llm_configs.py:65; Secret Keyword at evalview/core/llm_configs.py:72; Secret Keyword at evalview/core/llm_configs.py:79; Secret Keyword at evalview/core/llm_configs.py:86; Secret Keyword at evalview/core/llm_configs.py:93; Secret Keyword at evalview/core/llm_configs.py:100; \u2026and 10 more matches",
+     "detail": "detect-secrets matched 19 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at evalview/chat.py:580; Base64 High Entropy String at evalview/cloud/client.py:13; Secret Keyword at evalview/commands/init_cmd.py:1074; Secret Keyword at evalview/core/llm_configs.py:58; Secret Keyword at evalview/core/llm_configs.py:65; Secret Keyword at evalview/core/llm_configs.py:72; Secret Keyword at evalview/core/llm_configs.py:79; Secret Keyword at evalview/core/llm_configs.py:86; Secret Keyword at evalview/core/llm_configs.py:93; Secret Keyword at evalview/core/llm_configs.py:100; \u2026and 9 more matches; in test code, listed and not scored: Secret Keyword at tests/test_semantic_diff.py:30",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -333,7 +333,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-20",
+     "detail": "last commit 0 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -345,7 +345,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 52.4 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 55.4 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -357,7 +357,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 4 days (by releases), last release 31 day(s) ago",
+     "detail": "median release gap 4 days (by releases), last release 34 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -481,7 +481,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-20T03:00:15+00:00",
+  "fetched_at": "2026-12-23T21:39:10+00:00",
   "system": "PyPI",
   "package": "evalview",
   "version": "0.6.0",
@@ -494,6 +494,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "7f907be7f728abdf5ea4662f1050377131d133acf4de34c5e0419d9e72a8b7fa",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }

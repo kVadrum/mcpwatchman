@@ -2,9 +2,9 @@
  "name": "io.github.MarkNicholls/fsopenxmldsl-mcp",
  "version": "0.6.4",
  "slug": "io-github-marknicholls-fsopenxmldsl-mcp",
- "scanned_at": "2026-12-20T02:56:11+00:00",
+ "scanned_at": "2026-12-23T21:51:50+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.3",
+ "scanner_version": "0.48.13",
  "ruleset_version": "",
  "repository_url": "https://github.com/Kookerella-Ltd/Kookerella.FsOpenXmlDsl",
  "package": "",
@@ -67,7 +67,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 5 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at README.md:569; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/SheetProtectionWithPassword/workbook.json:12; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/SheetProtectionWithPassword/workbook.xml:9; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/WorkbookProtection/workbook.json:14; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/WorkbookProtection/workbook.xml:11",
+     "detail": "detect-secrets matched 1 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at README.md:569; in test code, listed and not scored: Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/SheetProtectionWithPassword/workbook.json:12; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/SheetProtectionWithPassword/workbook.xml:9; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/WorkbookProtection/workbook.json:14; Secret Keyword at tests/Kookerella.FsOpenXmlDsl.Tests/Examples/WorkbookProtection/workbook.xml:11",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 95 day(s) before 2026-12-20",
+     "detail": "last commit 98 day(s) before 2026-12-23",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 17 days (by releases), last release 95 day(s) ago",
+     "detail": "median release gap 17 days (by releases), last release 98 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f1caa46b68713a87da64a5f22d7a25776ab92ec755b289518ed9e55727a5426f",
- "checked_at": "2026-12-20T02:04:22+00:00",
+ "checked_at": "2026-12-23T20:35:41+00:00",
  "findings_tracked_since": "2026-10-10"
 }
