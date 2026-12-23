@@ -25,7 +25,7 @@ from typing import Any
 
 import click
 
-from mcpwatchman.cli.api import AXES, base_url, clean, load, weight
+from mcpwatchman.cli.api import AXES, base_url, clean, load, package_note, weight
 
 # `--severity X` shows X and everything more severe; `all` adds the findings
 # no severity band could be given (a vulnerability with no CVSS, `03` §6).
@@ -137,6 +137,8 @@ def render_pretty(data: dict[str, Any], keys: list[str], severity: str, url: str
         f"scanned {data['scanned_at'][:10]} · methodology {data.get('methodology_version') or '?'}"
         f" · ruleset {data.get('ruleset_version') or 'none'}",
     ]
+    if note := package_note(data):
+        lines.append(clean(note, one_line=True))
     if data.get("registry_state", "listed") != "listed":
         lines.append(
             f"Registry: {clean(data['registry_state'], one_line=True)} — "
@@ -179,6 +181,7 @@ def render_json(
         "server": data["name"],
         "slug": data["slug"],
         "version": data["version"],
+        "package": data.get("package") or None,
         "composite_score": None,
         "composite_published": False,
         "severity_filter": severity,

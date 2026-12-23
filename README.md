@@ -206,7 +206,7 @@ mcpwatchman check @scope/package --format json     # an npm or PyPI name, or a r
 
 Requires Python 3.12+.
 `check` reads the same static JSON the site publishes; set `MCPWATCHMAN_API_URL` to point it elsewhere.
-`--format` is `pretty` (default), `json` or `compact`, and `--version <v>` refuses to answer for any server version other than the one published.
+`--format` is `pretty` (default), `json` or `compact`, and `--version <v>` refuses to answer for any version other than the one published: the package's version when you ask by package name, the registry entry's otherwise.
 Every score is printed with the share of its axis that could actually be measured, and there is no composite number — so `--threshold` is accepted but does nothing until the composite is published, and says so.
 Exit codes: `0` found, `1` not published (or not at the version asked for), `4` network error, `5` bad arguments; `2` is reserved for a failed threshold.
 

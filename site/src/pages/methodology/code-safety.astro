@@ -137,8 +137,10 @@ const RULES = "https://github.com/kVadrum/mcpwatchman/tree/main/rules";
       Each finding records the file, line, rule ID, severity, confidence and a
       short excerpt of the matched code, and the server page prints it. A
       finding in test code (<code>tests/</code>, <code>*.test.ts</code>,{" "}
-      <code>*_test.go</code> and the like) is listed and marked, and deducts
-      nothing.
+      <code>*_test.go</code>, smoke tests and the like) is listed and marked,
+      and deducts nothing. So is an outbound request made by browser or mobile
+      code in the same repository: SSRF is a server's fault, and a client's
+      request reaches only what its user already can.
     </p>
     <p>
       Some checks are <strong>listed, not deducted</strong>: their findings

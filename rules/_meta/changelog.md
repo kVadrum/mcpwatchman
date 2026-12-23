@@ -5,6 +5,17 @@ The first `## <version>` heading in this file is what `semgrep_check.ruleset_ver
 
 `04` §4.3 on what a version change costs: a patch bump (rule fixes, new rules) re-scans affected servers on the next daily crawl; a minor bump (a new rule category) re-scans everything.
 
+## 0.1.5 — 2026-12-23
+
+**`mcp-js-prototype-pollution-merge-loop` no longer matches a loop over a list.**
+semgrep's `for (… in …)` pattern also matches `for (… of …)`, so writing under a fixed list of names (`for (const k of ["setImage", "restart"]) out[k] = …`) was published as keys a caller controls.
+In the published data of 2026-12-20, 116 of the 256 matches whose excerpt was examined showed a `for…of` header and 20 a `for…in`.
+A `for…of` now counts only over `Object.keys`, `Object.getOwnPropertyNames` or `Reflect.ownKeys`; a `for…in` counts as before.
+A key list held in a variable first (`const keys = Object.keys(x)`) is no longer found: a narrower rule costs a missed finding, never a false accusation.
+`tests/fixtures/semgrep/receivers/merge_loop.ts` pins both directions.
+
+A patch bump: a rule fix, no weight or formula change.
+
 ## 0.1.4 — 2026-11-03
 
 **SQL built by string, in JavaScript, TypeScript and Go.**

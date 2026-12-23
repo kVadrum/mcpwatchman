@@ -34,6 +34,7 @@ from mcpwatchman.cli.api import (
     base_url,
     clean,
     load,
+    package_note,
     unicode_ok,
 )
 from mcpwatchman.cli.api import weight as _weight
@@ -64,6 +65,8 @@ def render_pretty(server: dict[str, Any], url: str) -> str:
     head = f"{clean(server['name'], one_line=True)}  v{clean(server['version'], one_line=True)}"
     scanned = f"scanned {server['scanned_at'][:10]}"
     lines = [f"{head}{scanned:>{max(1, 72 - len(head))}}", ("─" if uni else "-") * 72]
+    if note := package_note(server):
+        lines.append(clean(note, one_line=True))
     for key, label, _ in AXES:
         axis = server["axes"][key]
         if axis["score"] is None:
@@ -93,6 +96,7 @@ def render_json(server: dict[str, Any], url: str, api_url: str) -> str:
         "server": server["name"],
         "slug": server["slug"],
         "version": server["version"],
+        "package": server.get("package") or None,
         "composite_score": None,
         "grade": None,
         "composite_published": False,

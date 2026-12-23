@@ -132,6 +132,24 @@ def test_a_version_we_do_not_hold_is_not_found(api) -> None:
     assert "is for version 1.2.0" in result.output
 
 
+def test_a_package_name_is_checked_at_the_packages_version(monkeypatch) -> None:
+    """13 published registry entries name a version their package does not
+    carry; asked by package, the registry's would vouch for an unread release."""
+    docs = {f"{BASE}/api/servers/io-example-tool.json": _server(
+        package="npm:@example/tool@1.1.9"), f"{BASE}/api/index.json": INDEX}
+    monkeypatch.setenv("MCPWATCHMAN_API_URL", BASE)
+    monkeypatch.setattr(cli_api, "get_json", docs.get)
+    for asked, version, code in (
+        ("@example/tool", "1.1.9", 0), ("@example/tool", "1.2.0", chk.EXIT_NOT_FOUND),
+        ("io.example/tool", "1.2.0", 0), ("io.example/tool", "1.1.9", chk.EXIT_NOT_FOUND),
+    ):
+        assert run(asked, "--version", version).exit_code == code, (asked, version)
+    shown = run("@example/tool")
+    assert "Scanned package: npm:@example/tool@1.1.9" in shown.output
+    assert json.loads(run("@example/tool", "--format", "json").output)["package"] == (
+        "npm:@example/tool@1.1.9")
+
+
 def test_threshold_is_a_noop_with_a_notice_until_the_composite_ships(api) -> None:
     """`07` §14.1 — never a silent pass that reads as a real comparison."""
     result = run("io.example/tool", "--threshold", "99")

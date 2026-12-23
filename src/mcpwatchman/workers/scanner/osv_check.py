@@ -50,7 +50,8 @@ import json
 import re
 import shutil
 import tomllib
-from dataclasses import dataclass
+from collections.abc import Iterable
+from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
@@ -126,6 +127,15 @@ class DependencyFinding:
     fixed_version: str = ""
     cve_id: str = ""
     aliases: tuple[str, ...] = ()
+    # The same advisory in the same package as another finding here, at another
+    # installed version or in another lockfile. Listed, never deducted again:
+    # one advisory is one finding.
+    repeat: bool = False
+
+    @property
+    def deducts(self) -> bool:
+        """Whether this finding counts against the axis — the one place that says."""
+        return self.scored and not self.repeat
 
     @property
     def scored(self) -> bool:
@@ -259,6 +269,27 @@ def severity_from_cvss(score: Decimal | float | str | None) -> Severity | None:
     return None
 
 
+def mark_repeats(findings: list[DependencyFinding]) -> list[DependencyFinding]:
+    """Mark all but the heaviest finding of each advisory in each package.
+
+    Two installed versions of one package put its advisory in osv-scanner's
+    output twice. Only findings that can be scored compete: an unplaceable one
+    already deducts nothing, and must not displace one that does.
+    """
+    heaviest: dict[tuple[str, str, str], int] = {}
+    for i, f in enumerate(findings):
+        if not f.osv_id or not f.scored:
+            continue
+        key = (f.ecosystem, f.package, f.osv_id)
+        if key not in heaviest or f.deduction() > findings[heaviest[key]].deduction():
+            heaviest[key] = i
+    keep = set(heaviest.values())
+    return [
+        replace(f, repeat=True) if f.osv_id and f.scored and i not in keep else f
+        for i, f in enumerate(findings)
+    ]
+
+
 def dependency_axis_score(findings: list[DependencyFinding] | tuple[DependencyFinding, ...]) -> int:
     """Score `03` §6's axis: starts at 100, floors at 0.
 
@@ -281,7 +312,7 @@ def dependency_axis_score(findings: list[DependencyFinding] | tuple[DependencyFi
         # `direct is None` means the ecosystem's manifest is one we cannot
         # parse. Excluded, never defaulted: `transitive` is the LOWER deduction,
         # so defaulting would score the ecosystems we support least the kindest.
-        if f.severity is None or f.direct is None:
+        if f.severity is None or f.direct is None or f.repeat:
             continue
         by_severity.setdefault(f.severity, []).append(f.deduction())
     total = stacked_deduction(by_severity.values())
@@ -377,7 +408,49 @@ _MANIFEST_ECOSYSTEM: dict[str, str] = {
 }
 
 
-def _servers_own(inventory: Inventory) -> tuple[FileRecord, ...]:
+# A dependency that marks a project as speaking MCP: the official SDKs, FastMCP,
+# mcp-go, rmcp and the frameworks built on them all carry the word.
+_MCP_DEPENDENCY = re.compile(r"(?:^|[^a-z])(?:fast|r)?mcp(?:[^a-z]|$)|modelcontextprotocol")
+
+
+def other_projects(root: Path, inventory: Inventory) -> frozenset[str]:
+    """Directories whose files belong to a project that is not known to be the server.
+
+    Under a root that is itself a project, every nested one
+    (`Inventory.sub_projects`). A root with NO manifest names no server, and
+    every project below it used to be read as the server's: a VS Code
+    extension, an n8n client and a documentation site each had their
+    dependencies charged to one. There, a project is the server's only when
+    its own manifest declares an MCP dependency. A server written without one
+    is left unmeasured, which is our gap and no accusation.
+    """
+    nested = inventory.sub_projects()
+    manifests = [f for f in inventory.files if f.role is Role.PACKAGE_MANIFEST]
+    if nested or any("/" not in f.path for f in manifests):
+        return nested
+    dirs = {f.path.rsplit("/", 1)[0] for f in manifests}
+    own = {
+        d for f in inventory.files
+        if "/" in f.path and (d := f.path.rsplit("/", 1)[0]) in dirs
+        and f.role in (Role.PACKAGE_MANIFEST, Role.LOCKFILE) and _speaks_mcp(root, f)
+    }
+    return frozenset(dirs - own)
+
+
+# Manifests `_declared_by` does not parse, so their text is searched whole. A
+# stray mention then keeps a project read as the server's, as it always was.
+_UNPARSED_MANIFESTS = frozenset({"Cargo.toml", "setup.py", "Gemfile"})
+
+
+def _speaks_mcp(root: Path, record: FileRecord) -> bool:
+    if PurePosixPath(record.path).name in _UNPARSED_MANIFESTS:
+        return bool(_MCP_DEPENDENCY.search(read_manifest(root, record.path).lower()))
+    return any(_MCP_DEPENDENCY.search(n) for n in _declared_by(root, (record,)))
+
+
+def _servers_own(
+    inventory: Inventory, projects: frozenset[str] | None = None
+) -> tuple[FileRecord, ...]:
     """The inventory minus every file inside a nested sub-project.
 
     ⚠ **A nested sub-project's manifest declares THAT project's dependencies**
@@ -390,7 +463,8 @@ def _servers_own(inventory: Inventory) -> tuple[FileRecord, ...]:
     workspace whose members are the server, excluding them errs toward the
     smaller deduction, the direction the ruling chose.
     """
-    projects = inventory.sub_projects()
+    if projects is None:
+        projects = inventory.sub_projects()
     if not projects:
         return inventory.files
     return tuple(
@@ -399,9 +473,11 @@ def _servers_own(inventory: Inventory) -> tuple[FileRecord, ...]:
     )
 
 
-def parsed_ecosystems(inventory: Inventory) -> set[str]:
+def parsed_ecosystems(
+    inventory: Inventory, projects: frozenset[str] | None = None
+) -> set[str]:
     """OSV ecosystems whose direct-dependency set this module can recover."""
-    names = {Path(f.path).name for f in _servers_own(inventory)}
+    names = {Path(f.path).name for f in _servers_own(inventory, projects)}
     return {eco for name, eco in _MANIFEST_ECOSYSTEM.items() if name in names}
 
 
@@ -420,7 +496,9 @@ def _strings(value: object) -> list[str]:
 def _keys(value: object) -> set[str]:
     return {k.lower() for k in value if isinstance(k, str)} if isinstance(value, dict) else set()
 
-def direct_dependencies(root: Path, inventory: Inventory) -> set[str]:
+def direct_dependencies(
+    root: Path, inventory: Inventory, projects: frozenset[str] | None = None
+) -> set[str]:
     """Dependency names the project DECLARES, lowercased.
 
     `03` §6 needs direct-vs-transitive and osv-scanner reports a flat package
@@ -433,8 +511,13 @@ def direct_dependencies(root: Path, inventory: Inventory) -> set[str]:
     rather than left implicit. It needs a server declaring two ecosystems with
     a shared package name to bite.
     """
+    return _declared_by(root, _servers_own(inventory, projects))
+
+
+def _declared_by(root: Path, records: Iterable[FileRecord]) -> set[str]:
+    """Dependency names these manifests declare, lowercased."""
     names: set[str] = set()
-    for record in _servers_own(inventory):
+    for record in records:
         if record.role not in (Role.PACKAGE_MANIFEST, Role.LOCKFILE):
             continue
         name = Path(record.path).name
@@ -838,7 +921,7 @@ def run_osv(
     # unit the score did not measure (withholding its findings without
     # narrowing coverage would turn a false 0 into an over-claimed 100), and
     # the gap is OURS, because a workspace member can be the server.
-    projects = inventory.sub_projects() if inventory is not None else frozenset()
+    projects = other_projects(root, inventory) if inventory is not None else frozenset()
 
     def nested(rel: str) -> bool:
         return Inventory.nested_project_of(rel, projects) is not None
@@ -967,8 +1050,8 @@ def run_osv(
             methodology_version=version,
         )
 
-    direct = direct_dependencies(root, inventory) if inventory is not None else set()
-    known = parsed_ecosystems(inventory) if inventory is not None else set()
+    direct = direct_dependencies(root, inventory, projects) if inventory is not None else set()
+    known = parsed_ecosystems(inventory, projects) if inventory is not None else set()
     findings: list[DependencyFinding] = []
     unattributed = 0
     loose_seen: set[str] = set(loose)
@@ -1074,6 +1157,7 @@ def run_osv(
                 )
 
     findings.sort(key=lambda f: (f.package, f.osv_id))
+    findings = mark_repeats(findings)
     # Counts BOTH undetermined cells: no CVSS, and unknown directness.
     unscored = sum(1 for f in findings if not f.scored)
     return OsvResult(

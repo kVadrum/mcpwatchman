@@ -625,18 +625,80 @@ def test_a_root_without_a_manifest_reads_every_manifest_for_directness(
     assert oc.parsed_ecosystems(inv) == {"npm"}
 
 
-def test_a_root_without_a_manifest_has_no_nested_projects(tmp_path: Path, monkeypatch) -> None:
-    """The ruling's other half: a root with no manifest is not a project, so
-    the server may simply live in a subdirectory, and its lock is read."""
-    inv = _inventory(
-        ("server/package.json", Role.PACKAGE_MANIFEST),
-        ("server/package-lock.json", Role.LOCKFILE),
-    )
-    _fake_run(monkeypatch, _vulnerable(tmp_path, "server/package-lock.json"), returncode=1)
+_MCP_PKG = '{"name": "s", "dependencies": {"@modelcontextprotocol/sdk": "1"}}'
+
+
+def test_under_a_root_with_no_manifest_the_mcp_project_is_the_server(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """A root with no manifest names no server, and the server may live in a
+    subdirectory: the project declaring an MCP dependency is read, and its
+    neighbour is not. `ai.lumify/sports-intelligence` was charged with its n8n
+    client's dependencies."""
+    inv = _tree(tmp_path, {
+        "server/package.json": _MCP_PKG, "server/package-lock.json": "{}",
+        "clients/n8n/package.json":
+            '{"name": "n", "keywords": ["mcp"], "dependencies": {"zod": "3"}}',
+        "clients/n8n/package-lock.json": "{}",
+    })
+    both = json.loads(_vulnerable(tmp_path, "server/package-lock.json"))
+    other = json.loads(_vulnerable(tmp_path, "clients/n8n/package-lock.json"))
+    both["results"] += other["results"]
+    _fake_run(monkeypatch, json.dumps(both), returncode=1)
     result = oc.run_osv(tmp_path, inv)
     assert result.status is oc.OsvStatus.OK
-    assert [f.lockfile for f in result.findings] == ["server/package-lock.json"]
-    assert result.nested_lockfiles == ()
+    assert {f.lockfile for f in result.findings} == {"server/package-lock.json"}
+    assert result.nested_lockfiles == ("clients/n8n/package-lock.json",)
+
+
+@pytest.mark.parametrize(("files", "is_server"), [
+    ({"srv/Cargo.toml": '[dependencies]\nrmcp = "0.8"\n'}, True),
+    ({"srv/setup.py": 'setup(install_requires=["fastmcp"])'}, True),
+    ({"srv/setup.py": "setup()", "srv/requirements.txt": "mcp==1.2\n"}, True),
+    ({"srv/pyproject.toml": '[project]\nkeywords = ["mcp"]\n'}, False),
+    ({"srv/Cargo.toml": '[dependencies]\nserde = "1"\n'}, False),
+])
+def test_a_server_in_a_subdirectory_is_found_by_any_manifest(
+    tmp_path: Path, files: dict[str, str], is_server: bool
+) -> None:
+    others = oc.other_projects(tmp_path, _tree(tmp_path, files))
+    assert others == (frozenset() if is_server else frozenset({"srv"}))
+
+
+def test_a_lone_project_that_is_not_an_mcp_server_is_our_gap(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """`io.github.ErikEJ/SqlServer.Rules` was scored on a VS Code extension."""
+    monkeypatch.setattr(oc.shutil, "which", lambda _: "/usr/bin/osv-scanner")
+    inv = _tree(tmp_path, {"vscode-extension/package.json": '{"name": "v"}',
+                           "vscode-extension/package-lock.json": "{}"})
+    result = oc.run_osv(tmp_path, inv)
+    assert not result.assessed
+    assert result.fault is Fault.PROJECT
+
+
+@pytest.mark.parametrize(("name", "speaks"), [
+    ("mcp", True), ("fastmcp", True), ("@modelcontextprotocol/sdk", True), ("rmcp", True),
+    ("github.com/mark3labs/mcp-go", True), ("mcp-framework", True),
+    ("zod", False), ("mcpherson", False), ("tcmcpx", False),
+])
+def test_what_counts_as_an_mcp_dependency(name: str, speaks: bool) -> None:
+    assert bool(oc._MCP_DEPENDENCY.search(name)) is speaks
+
+
+def test_one_advisory_in_two_installed_versions_deducts_once() -> None:
+    """hivebank's lock holds two `ws` versions under GHSA-37g9-w4hg-h9qr. The
+    direct one, the heavier deduction, is the one that counts."""
+    found = oc.mark_repeats([
+        _finding(Severity.HIGH, direct=False, osv_id="GHSA-a"),
+        _finding(Severity.HIGH, direct=True, osv_id="GHSA-a"),
+        _finding(Severity.HIGH, direct=False, osv_id="GHSA-b"),
+        _finding(None, osv_id="GHSA-a"),
+    ])
+    assert [f.deducts for f in found] == [False, True, True, False]
+    assert [f.repeat for f in found] == [True, False, False, False]
+    # 15 + 8 * 0.75 = 21
+    assert oc.dependency_axis_score(found) == 79
 
 
 def test_a_nested_file_the_inventory_never_classified_is_still_set_aside(
@@ -669,7 +731,8 @@ def test_a_nested_file_the_inventory_never_classified_is_still_set_aside(
 @needs_osv
 def test_the_real_scanner_reaches_a_nested_lock_and_we_set_it_aside(tmp_path: Path) -> None:
     """Kept live against the real binary, with its control: the same nested
-    lock IS read once the root stops being a project — so the absence of the
+    lock IS read once the root stops being a project and the nested one
+    declares an MCP dependency — so the absence of the
     finding is our filter, not osv-scanner failing to look."""
     from mcpwatchman.workers.scanner.inventory import enumerate_tree
 
@@ -687,6 +750,8 @@ def test_the_real_scanner_reaches_a_nested_lock_and_we_set_it_aside(tmp_path: Pa
     assert result.nested_lockfiles == ("docs/research/requirements.txt",)
 
     (tmp_path / "package.json").unlink()
+    (research / "pyproject.toml").write_text(
+        '[project]\nname = "r"\nversion = "0"\ndependencies = ["mcp>=1"]\n')
     control = oc.run_osv(tmp_path, enumerate_tree(tmp_path))
     assert control.status is oc.OsvStatus.OK, control.reason
     assert any(f.package == "jinja2" for f in control.findings), (

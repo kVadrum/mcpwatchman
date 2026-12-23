@@ -49,6 +49,7 @@ methodology version.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
@@ -142,6 +143,64 @@ class RulesetError(RuntimeError):
     """
 
 
+# Only a page or a service worker has these.
+_BROWSER = re.compile(
+    r"\bdocument\.(?:getElementById|querySelector|createElement|addEventListener|body|cookie)\b"
+    r"|\bwindow\.(?:location|addEventListener|localStorage|document)\b"
+    r"|\b(?:localStorage|sessionStorage)\.\w"
+    r"|\bself\.(?:skipWaiting|clients|registration)\b"
+)
+# Only a server process has these.
+_SERVER_IMPORT = re.compile(
+    r"[\"']node:|@modelcontextprotocol/"
+    r"|\bfrom\s+[\"'](?:fs|http|https|net|child_process|express|fastify|hono|koa)[\"']"
+)
+# Nor does a plain page have these, though an app's bundler may supply them. A
+# server that drives a browser (`page.evaluate(() => document.body)`) names
+# both kinds, and keeps its finding deducting.
+_NODE_GLOBAL = re.compile(r"\brequire\(|\bprocess\.")
+_CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
+# A project that also declares one of these can run its code on a server.
+_SERVER_RUNTIMES = frozenset({
+    "next", "nuxt", "astro", "express", "fastify", "hono", "koa", "electron",
+    "@sveltejs/kit", "@hono/node-server", "@modelcontextprotocol/sdk", "fastmcp",
+})
+
+
+def _client_side(root: Path, rel: str) -> bool:
+    """Whether a JavaScript file runs in a browser or a mobile app.
+
+    Two kinds of evidence: the nearest package manifest declares a client
+    framework and no server runtime, or the file names a browser-only global
+    and nothing of a server process. Anything less certain is read as the
+    server's. The finding stays listed either way.
+    """
+    text = read_text(root, rel)
+    if _SERVER_IMPORT.search(text):
+        return False
+    return _in_client_project(root, rel) or bool(
+        _BROWSER.search(text) and not _NODE_GLOBAL.search(text)
+    )
+
+
+def _in_client_project(root: Path, rel: str) -> bool:
+    for parent in PurePosixPath(rel).parents:
+        manifest = read_text(root, str(parent / "package.json"), truncate=False)
+        if not manifest:
+            continue
+        try:
+            doc = json.loads(manifest)
+        except (ValueError, RecursionError):
+            return False
+        tables = [doc.get(k) for k in ("dependencies", "devDependencies")] \
+            if isinstance(doc, dict) else []
+        names = {n for t in tables if isinstance(t, dict) for n in t}
+        return bool(names & _CLIENT_FRAMEWORKS) and not (
+            names & _SERVER_RUNTIMES or any(n.startswith("@remix-run/") for n in names)
+        )
+    return False
+
+
 @dataclass(frozen=True, slots=True)
 class CodeFinding:
     """One semgrep match, with the evidence `03` §10 commits us to publishing."""
@@ -171,11 +230,15 @@ class CodeFinding:
     # The 2026-10-28 ruling lets unratified evidence narrow what we claim and
     # never raise it; a new check that deducted on day one would raise it.
     listed: bool = False
+    # A request made by a browser or mobile client in the same repository. SSRF
+    # is a server aimed at hosts its caller cannot reach; a client's own request
+    # reaches only what its user already can. See `_client_side`.
+    client_side: bool = False
 
     @property
     def deducts(self) -> bool:
         """Whether this finding counts against the axis — the one place that says."""
-        return not (self.in_test or self.listed)
+        return not (self.in_test or self.listed or self.client_side)
 
     @property
     def clamped(self) -> bool:
@@ -840,6 +903,7 @@ def run_semgrep(
         f.path for f in inventory.files if f.role is Role.TEST
     ) if inventory is not None else frozenset()
     findings: list[CodeFinding] = []
+    client_files: dict[str, bool] = {}
     for result in payload.get("results", []):
         rule_id = result.get("check_id", "").rsplit(".", 1)[-1]
         entry = mapping.get(rule_id)
@@ -872,6 +936,11 @@ def run_semgrep(
         except ValueError:
             continue
         line = int(result.get("start", {}).get("line", 0))
+        client = False
+        if meta.get("mcp_pattern") == "value-to-fetch" and candidate.suffix in _MINIFIABLE_SUFFIXES:
+            if rel not in client_files:
+                client_files[rel] = _client_side(root, rel)
+            client = client_files[rel]
         findings.append(
             CodeFinding(
                 rule_id=rule_id,
@@ -886,6 +955,7 @@ def run_semgrep(
                 declared_confidence=declared if effective is not declared else None,
                 in_test=rel in test_paths,
                 listed=bool(entry.get("listed", False)),
+                client_side=client,
             )
         )
 

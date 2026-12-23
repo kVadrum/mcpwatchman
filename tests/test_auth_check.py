@@ -271,6 +271,20 @@ def test_one_provider_format_among_heuristics_still_drops_to_zero(tmp_path: Path
     assert handling.evidence == ("AWS Access Key at config.py:7", "…and 20 more matches")
 
 
+def test_a_key_in_test_code_is_listed_and_never_scored(tmp_path: Path) -> None:
+    """The methodology page says so; `ai.ankimcp`'s fixture key scored 0."""
+    root = _tree(tmp_path, **{"server.py": "print()\n"})
+    fixture = SecretFinding(path="tests/unit/fixtures/leaf.key", line=1, kind="Private Key")
+    handling = _sub(_assess(_stdio_entry(), root, secrets=[fixture]), "secret_handling")
+    assert handling.score == 100
+    assert handling.evidence[-1] == (
+        "in test code, listed and not scored: Private Key at tests/unit/fixtures/leaf.key:1")
+    served = SecretFinding(path="key.pem", line=1, kind="Private Key")
+    handling = _sub(_assess(_stdio_entry(), root, secrets=[fixture, served]), "secret_handling")
+    assert handling.score == 0
+    assert handling.evidence[0] == "Private Key at key.pem:1"
+
+
 def test_secret_evidence_never_carries_the_credential(tmp_path: Path) -> None:
     root = _tree(tmp_path, **{"server.py": "import os\n"})
     axis = _assess(_stdio_entry(), root,

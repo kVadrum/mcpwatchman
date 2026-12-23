@@ -751,3 +751,15 @@ def test_a_repository_with_source_is_unchanged_by_its_build_output(tree):
     inv = enumerate_tree(tree)
     assert [f.path for f in inv.files] == before
     assert inv.build_output == {"javascript": 1}
+
+
+@pytest.mark.parametrize(("path", "is_test"), [
+    ("bin/smoke/repair.ts", True), ("ext/pi.smoke.ts", True), ("scripts/smoke-buy.mjs", True),
+    ("src/compose-smoke.js", True), ("scripts/proof.selftest.mjs", True),
+    ("src/smokescreen.ts", False), ("src/smoke.ts", False), ("src/seller-entry-test.js", False),
+])
+def test_smoke_and_self_tests_are_test_code(path: str, is_test: bool) -> None:
+    """`ai.cotal/cotal` was charged for 40 findings in its smoke tests."""
+    from mcpwatchman.workers.scanner.inventory import is_test_path
+
+    assert is_test_path(path) is is_test

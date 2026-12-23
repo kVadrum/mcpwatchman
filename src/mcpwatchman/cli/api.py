@@ -127,6 +127,21 @@ def _package_matches(spec: str, wanted: str) -> bool:
     return False
 
 
+def scanned_package(data: dict[str, Any]) -> tuple[str, str]:
+    """The package a record was scanned from and its version, or two blanks."""
+    spec = str(data.get("package") or "")
+    _, _, rest = spec.partition(":")
+    if "@" not in rest.lstrip("@"):
+        return "", ""
+    return spec, rest.rpartition("@")[2]
+
+
+def package_note(data: dict[str, Any]) -> str:
+    """Names the scanned package when its version is not the registry's."""
+    spec, version = scanned_package(data)
+    return f"Scanned package: {spec}" if spec and version != data["version"] else ""
+
+
 def get_index(base: str) -> list[dict[str, Any]]:
     index = get_json(f"{base}/api/index.json")
     if index is None:
@@ -180,9 +195,16 @@ def load(server: str, base: str, version: str | None = None) -> dict[str, Any]:
             EXIT_NOT_FOUND,
         )
     data: dict[str, Any] = record.get("server", record)
-    if version and version != data["version"]:
+    held = data["version"]
+    spec, package_version = scanned_package(data)
+    if spec and server not in (data["name"], data["slug"]) and _package_matches(spec, server):
+        # Asked by PACKAGE name, `--version` means the package's. The registry
+        # entry carries its own version, and the two differ on 13 published
+        # servers: accepting the registry's would vouch for a release nobody read.
+        held = package_version
+    if version and version != held:
         raise CliError(
-            f"the published scan of {data['name']} is for version {data['version']}, "
+            f"the published scan of {data['name']} is for version {held}, "
             f"not {version}; earlier or later versions are not kept.",
             EXIT_NOT_FOUND,
         )

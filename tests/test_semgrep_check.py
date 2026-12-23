@@ -944,3 +944,40 @@ def test_no_covered_source_says_what_the_tree_holds_and_whose_gap_it_is(
     assert result.fault is fault
     assert says in result.reason
     assert "ruleset covers python, javascript, typescript and go" in result.reason
+
+
+@pytest.mark.parametrize(("source", "manifest", "client"), [
+    ("const el = document.getElementById('u'); fetch(el.value)", None, True),
+    ("self.skipWaiting(); fetch(u)", None, True),
+    ("fetch(u)", None, False),
+    # A server that drives a browser names both, and is a server.
+    ("const p = require('puppeteer'); p.evaluate(() => document.body); fetch(u)", None, False),
+    ("import x from 'node:http'; fetch(u)", {"expo": "1"}, False),
+    ("fetch(process.env.EXPO_PUBLIC_API + p)", {"expo": "1"}, True),
+    ("fetch(u)", {"react-dom": "1", "vite": "1"}, True),
+    ("fetch(u)", {"react-dom": "1", "next": "1"}, False),
+    ("fetch(u)", {"zod": "1"}, False),
+])
+def test_a_clients_own_request_is_told_from_the_servers(
+    tmp_path: Path, source: str, manifest: dict | None, client: bool
+) -> None:
+    app = tmp_path / "apps" / "x"
+    app.mkdir(parents=True)
+    (app / "a.ts").write_text(source)
+    if manifest is not None:
+        (app / "package.json").write_text(json.dumps({"dependencies": manifest}))
+    assert sc._client_side(tmp_path, "apps/x/a.ts") is client
+
+
+@pytest.mark.parametrize("doc", ["[]", "{", '{"dependencies": ["expo"]}', "null"])
+def test_a_malformed_client_manifest_reads_as_the_servers(tmp_path: Path, doc: str) -> None:
+    (tmp_path / "package.json").write_text(doc)
+    (tmp_path / "a.ts").write_text("fetch(u)")
+    assert sc._client_side(tmp_path, "a.ts") is False
+
+
+def test_a_client_side_finding_is_listed_not_deducted() -> None:
+    base = dict(rule_id="r", severity=sc.Severity.HIGH, confidence=sc.Confidence.MEDIUM,
+                message="", path="a.ts", line=1, excerpt="")
+    assert sc.CodeFinding(**base).deducts is True
+    assert sc.CodeFinding(**base, client_side=True).deducts is False

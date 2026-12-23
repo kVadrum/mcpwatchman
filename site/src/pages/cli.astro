@@ -70,7 +70,7 @@ mcpwatchman check @scope/some-mcp-server --format json</code></pre>
     <h3>Options</h3>
     <dl class="defs">
       <div><dt>--format pretty|json|compact</dt><dd>Default <code>pretty</code>, for people. <code>json</code> and <code>compact</code> are for scripts; both carry each axis's measured share beside its score, and <code>json</code> includes <code>"composite_score": null</code> and <code>"composite_published": false</code>.</dd></div>
-      <div><dt>--version VERSION</dt><dd>Require the published scan to be of this server version; exits 1 if it is not. Earlier versions are not kept.</dd></div>
+      <div><dt>--version VERSION</dt><dd>Require the published scan to be of this version; exits 1 if it is not. Asked by package name, that is the package's version; otherwise the registry entry's. Earlier versions are not kept.</dd></div>
       <div><dt>--threshold SCORE</dt><dd>Exit 2 when a server scores below this. The comparison is against the composite, which is withheld, so today the option prints a notice and exits 0.</dd></div>
     </dl>
 

@@ -36,12 +36,12 @@ import re
 import shutil
 import subprocess  # noqa: S404 — detect-secrets is a subprocess by `04` §6's design
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from mcpwatchman.workers.bounded import run_bounded
 from mcpwatchman.workers.crawler.registry import RegistryEntry
-from mcpwatchman.workers.scanner.inventory import Inventory, Role, read_text
+from mcpwatchman.workers.scanner.inventory import Inventory, Role, is_test_path, read_text
 from mcpwatchman.workers.scanner.reachability import Fault
 from mcpwatchman.workers.scanner.transport_check import Transport, TransportAssessment
 from mcpwatchman.workers.scoring.axes import AxisResult, SubCheck, score_axis
@@ -915,7 +915,32 @@ def _secret_handling(
     *,
     tool_reason: str = CREDENTIAL_SCAN_ABSENT,
 ) -> SubCheck:
-    """`03` §4's secret-handling sub-check."""
+    """`03` §4's secret-handling sub-check, over the code a user runs.
+
+    A match in test code is listed and never scored, as the methodology page
+    states: a fixture key is evidence of testing, not a leaked credential. So
+    it neither zeroes the sub-check nor makes it abstain.
+    """
+    served = None if secrets is None else [f for f in secrets if not is_test_path(f.path)]
+    result = _served_secret_handling(served, source, readme, absent_reason, tool_reason)
+    in_test = [f for f in secrets or () if is_test_path(f.path)]
+    if not in_test:
+        return result
+    named = [f for f in in_test if f.kind not in HEURISTIC_SECRET_KINDS] or in_test
+    listed = "; ".join(f"{f.kind} at {f.path}:{f.line}" for f in named[:5])
+    more = f"; …and {len(in_test) - len(named[:5])} more" if len(in_test) > len(named[:5]) else ""
+    return replace(result, evidence=(
+        *result.evidence, f"in test code, listed and not scored: {listed}{more}",
+    ))
+
+
+def _served_secret_handling(
+    secrets: list[SecretFinding] | None,
+    source: str | None,
+    readme: str,
+    absent_reason: str,
+    tool_reason: str,
+) -> SubCheck:
     name = "secret_handling"
 
     # ⚠ A committed credential is scored FIRST, before any source-text gate.

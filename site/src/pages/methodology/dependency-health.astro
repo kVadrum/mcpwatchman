@@ -47,7 +47,10 @@ const cvss = (i: number) =>
       resolved on its own is never attributed. An ecosystem declared only by
       unpinned requirements was not measured, so the axis covers only the
       ecosystems a lockfile did, and <code>assessed_weight</code> says how
-      much. With no lockfile at all the axis is unassessed — not 0, and not
+      much. A lockfile that belongs to another project in the repository is not
+      the server's: one nested below a root project, or, when the root declares
+      no project, one whose own manifest names no MCP dependency. With no
+      lockfile at all the axis is unassessed — not 0, and not
       100.
     </p>
     <p>
@@ -136,7 +139,7 @@ const cvss = (i: number) =>
     </p>
     <h3>Counting</h3>
     <ul>
-      <li>One advisory is one finding. osv-scanner lists each alias of an advisory separately; they are grouped, never counted twice.</li>
+      <li>One advisory is one finding. osv-scanner lists each alias of an advisory separately; they are grouped, never counted twice. An advisory that reaches several installed versions of one package deducts once, at the heaviest; every version is listed.</li>
       <li>A vulnerability with no CVSS score is listed on the page and not scored: the methodology defines no band for it.</li>
       <li>When directness cannot be told — a manifest we cannot parse — that is recorded, not guessed.</li>
       <li>“Fixed in” names the fix on the installed version's own release line.</li>

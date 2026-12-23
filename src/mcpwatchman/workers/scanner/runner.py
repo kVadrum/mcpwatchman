@@ -853,10 +853,11 @@ def _code_axis(
     # whatever room the cap leaves. `feed._comparable` relies on this order: a
     # shown non-deducting finding proves no deducting one was hidden.
     served = [f for f in result.findings if f.deducts]
+    clients = [f for f in result.findings if f.client_side and not (f.in_test or f.listed)]
     listed = [f for f in result.findings if f.listed and not f.in_test]
     tests = [f for f in result.findings if f.in_test]
     shown, omitted = _worst_first(served, by_confidence, evidence_cap)
-    for tail in (listed, tests):
+    for tail in (clients, listed, tests):
         room = None if evidence_cap is None else max(evidence_cap - len(shown), 0)
         shown_tail, omitted_tail = _worst_first(tail, by_confidence, room)
         shown, omitted = shown + shown_tail, omitted + omitted_tail
@@ -868,7 +869,9 @@ def _code_axis(
                  "user runs. " if f.in_test else
                  "Listed, not deducted: this check is new and its precision has "
                  "not been measured, so it is shown for review and scores "
-                 "nothing. " if f.listed else "")
+                 "nothing. " if f.listed else
+                 "Client code — listed, not deducted: this request is made by a "
+                 "browser or mobile app, not by the server. " if f.client_side else "")
                 + f.message
             ),
             path=f.path,
@@ -881,6 +884,13 @@ def _code_axis(
         for f in shown
     )
     reason = source_note
+    if clients:
+        n = len(clients)
+        note = (
+            f"{n} request{'' if n == 1 else 's'} made by browser or mobile code "
+            f"{'is' if n == 1 else 'are'} listed but not deducted"
+        )
+        reason = f"{reason}; {note}" if reason else note
     if listed:
         n = len(listed)
         note = (
@@ -954,14 +964,22 @@ def _deps_axis(result, availability) -> AxisScore:
     # `_worst_first`.
     # One slot is reserved for the disclosure row below, so the list stays
     # within the cap and every other row is a finding (Codex leg, 2026-10-07).
-    shown, omitted = _worst_first(
-        result.findings,
-        lambda f: (
+    cap = MAX_EVIDENCE_PER_AXIS - (1 if result.unattributed_findings else 0)
+
+    def heaviest(f):
+        return (
             0 if f.direct is True else (1 if f.direct is False else 2),
             -f.cvss if f.cvss is not None else 1,
-        ),
-        MAX_EVIDENCE_PER_AXIS - (1 if result.unattributed_findings else 0),
+        )
+
+    # A repeated advisory deducts nothing, so it takes only the room left over.
+    shown, omitted = _worst_first(
+        [f for f in result.findings if not f.repeat], heaviest, cap
     )
+    repeats, omitted_repeats = _worst_first(
+        [f for f in result.findings if f.repeat], heaviest, max(cap - len(shown), 0)
+    )
+    shown, omitted = shown + repeats, omitted + omitted_repeats
     evidence = tuple(
         Evidence(
             label=f"{f.package} {f.version} — {f.osv_id}",
@@ -980,6 +998,8 @@ def _deps_axis(result, availability) -> AxisScore:
                 )
                 + (f", CVSS {f.cvss}" if f.cvss is not None else ", no CVSS published")
                 + (f", fixed in {f.fixed_version}" if f.fixed_version else "")
+                + (" — the same advisory as another entry here, counted once"
+                   if f.repeat else "")
             ),
             path=f.lockfile,
             url=f"https://osv.dev/vulnerability/{f.osv_id}" if f.osv_id else "",
@@ -987,7 +1007,7 @@ def _deps_axis(result, availability) -> AxisScore:
             severity=str(f.severity) if f.severity is not None else "",
             # Listed but not scored (no CVSS, or directness unknown) says so,
             # or the JSON — and the feed — would present it as a deduction.
-            deducts=f.scored,
+            deducts=f.deducts,
         )
         for f in shown
     )

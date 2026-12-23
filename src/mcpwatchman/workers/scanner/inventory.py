@@ -362,19 +362,33 @@ def _language_from_shebang(path: Path) -> Language:
 # table by hand will drift again; this one cannot.
 _TEST_SUFFIXES: tuple[str, ...] = tuple(
     f".{kind}.{ext}"
-    for kind in ("test", "spec")
+    for kind in ("test", "spec", "smoke", "selftest")
     for ext in ("js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts")
 ) + ("_test.go", "_test.py", "_test.rb", "_spec.rb")
 
-_TEST_DIRS = {"test", "tests", "__tests__", "spec", "specs", "e2e", "fixtures", "testdata"}
+_TEST_DIRS = {
+    "test", "tests", "__tests__", "spec", "specs", "e2e", "fixtures", "testdata",
+    "smoke", "smoke-tests", "smoke_tests",
+}
 
 
 def _is_test(rel: Path, lower: str, parts_lower: set[str]) -> bool:
     return bool(
         parts_lower & _TEST_DIRS
-        or lower.startswith(("test_", "spec_"))
+        or lower.startswith(("test_", "spec_", "smoke_", "smoke-"))
         or lower.endswith(_TEST_SUFFIXES)
+        or lower.split(".", 1)[0].endswith(("-smoke", "_smoke"))
     )
+
+
+def is_test_path(path: str) -> bool:
+    """Whether a tree-relative path is test code, as the inventory classifies it.
+
+    For a check whose tool walks the tree itself and names files the inventory
+    may not list (detect-secrets).
+    """
+    rel = Path(path)
+    return _is_test(rel, rel.name.lower(), {p.lower() for p in rel.parts[:-1]})
 
 
 def _role_of(rel: Path, language: Language) -> Role:
