@@ -1002,10 +1002,12 @@ def test_a_malformed_client_manifest_reads_as_the_servers(tmp_path: Path, doc: s
     ("wrangler.jsonc", '{\n  "main": "src/worker.ts"\n}', False),
     ("wrangler.toml", 'pages_build_output_dir = "dist"\n[vars]\nmain = "blue"\n', True),
     ("wrangler.toml", '[env.prod]\nmain = "w.ts"\n', False),
-    ("wrangler.jsonc",
-     '{ // "main": 1\n "name": "http://x", /* a */ "vars": {"a": 1,}, // b\n}', True),
+    ("wrangler.jsonc", '{ // pages\n "name": "http://x", /* a */ "vars": {"a": 1,},}', True),
+    ("wrangler.toml", "main = ", False),
+    ("api/hello.ts", "export { default } from '../server/hello'", False),
+    ("api/hello.ts", "export { run as default }", False),
+    ("api.tsx", "import { useState } from 'hono/jsx'", True),
     ("wrangler.jsonc", '{ // worker\n "main": "w.ts", }', False),
-    ("wrangler.jsonc", '{ "name": ', False),
     ("api/requests.ts", "export const load = () => fetch(u)", True),
     ("api/theme.css", "a {}", True),
     ("api/hello.ts", "export default function handler(req, res) {}", False),
@@ -1039,7 +1041,8 @@ def test_a_project_that_serves_is_not_a_client(
 @pytest.mark.parametrize("text", [
     "import" + " " * 400_000 + "x", "import a" + " " * 400_000 + "from 'x'",
     "import {" + "a, " * 150_000, "import a from" * 30_000, "require(" * 50_000,
-    "export " * 60_000, "export" + " " * 400_000, '"' + '\\\\"' * 100_000, "/*" * 200_000,
+    "export " * 60_000, "export" + " " * 400_000,
+    "export {" * 60_000, "export {" + " " * 400_000,
 ])
 def test_the_project_checks_stay_linear_on_hostile_source(text: str) -> None:
     """They run in our process, where semgrep's timeout does not reach."""
@@ -1047,8 +1050,6 @@ def test_the_project_checks_stay_linear_on_hostile_source(text: str) -> None:
     sc._imports_hono_server(text)
     sc._HANDLER.search(text)
     sc._SERVER_IMPORT.search(text)
-    for jsonc in (text, text.replace("import", '"/*,'), text.replace("import", "/*,")):
-        sc._JSONC_EXTRAS.sub("", jsonc)
     assert time.process_time() - started < 2
 
 

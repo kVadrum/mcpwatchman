@@ -178,21 +178,16 @@ _HONO_IMPORT = re.compile(
     r"\bimport\b((?:(?!\bimport\b)[^;\"']){1,500}?)\bfrom\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']"
 )
 _HONO_REQUIRE = re.compile(r"\brequire\(\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']")
-# The two that run in a page. `hono/jsx-renderer` is server middleware.
-_HONO_IN_A_PAGE = ("/client", "/jsx/dom")
+# These run in a page. `hono/jsx-renderer` is server middleware.
+_HONO_IN_A_PAGE = ("/client", "/jsx", "/jsx/dom")
 _WRANGLER_CONFIGS = ("wrangler.toml", "wrangler.json", "wrangler.jsonc")
 # Where hosts look for functions they run beside a site's pages, and what such a
 # file exports. A web app's own `api/` holds request helpers, so the directory
 # alone proves nothing.
 _FUNCTION_DIRS = ("functions/", "netlify/functions/", "api/")
 _HANDLER = re.compile(
-    r"\bexport\s{1,50}default\b|\bmodule\.exports\b|\bonRequest(?:[A-Z][a-z]+)?\b"
+    r"\bexport\s{1,50}default\b|\bexport\s{0,50}\{[^}]{0,200}\bdefault\b|\bmodule\.exports\b|\bonRequest(?:[A-Z][a-z]+)?\b"
     r"|\bexports?\b[^;\n]{0,40}\b(?:handler|GET|POST|PUT|PATCH|DELETE)\b"
-)
-# A string, else a comment, else a comma that closes nothing. One left open runs
-# to the end of the file, so no character is scanned twice.
-_JSONC_EXTRAS = re.compile(
-    r'("(?:[^"\\]|\\.)*+(?:"|\Z))|//[^\n]*|/\*(?s:.*?)(?:\*/|\Z)|,(?=\s*+[}\]])', re.DOTALL
 )
 
 
@@ -215,20 +210,16 @@ def _imports_hono_server(text: str) -> bool:
 def _worker_entry(root: Path, config: str) -> bool:
     """Whether a wrangler config names a Worker to run, and not only pages.
 
-    One that cannot be parsed reads as naming one.
+    JSON configs may hold comments, so one is searched for the key, never
+    parsed; a `main` that is something else reads as a Worker, the safe way.
     """
     text = read_text(root, config, truncate=False)
+    if not config.endswith(".toml"):
+        return bool(re.search(r"[\"']main[\"']\s{0,50}:", text))
     try:
-        if config.endswith(".toml"):
-            doc = tomllib.loads(text)
-        else:  # Comments first: a comma may be followed by one.
-            for _ in range(2):
-                text = _JSONC_EXTRAS.sub(lambda m: m[1] or "", text)
-            doc = json.loads(text)
+        doc = tomllib.loads(text)
     except (ValueError, RecursionError):
         return True
-    if not isinstance(doc, dict):
-        return False
     environments = doc.get("env")
     return "main" in doc or isinstance(environments, dict) and any(
         isinstance(e, dict) and "main" in e for e in environments.values()
