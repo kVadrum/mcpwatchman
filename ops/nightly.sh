@@ -20,7 +20,8 @@
 # manual scan started during one is on whoever started it.
 #
 # Exit status: 0 published — or, when not publishing, committed or nothing to
-# commit, or its data is on dev and the site waits for a sync. 11 a quiet skip:
+# commit, or its data is on dev and the site waits for a sync, or a sync during
+# the build put main's own data live. 11 a quiet skip:
 # main and dev score under different contracts, so nothing reached dev, and
 # nothing was published or a sync overtook the run (the unit counts it a
 # success). Any other non-zero means the site was not confirmed updated:
@@ -509,9 +510,11 @@ call_hook() {
 
 # The hook says a build STARTED, never that it landed, so the live site is what
 # counts: its index carries every server's scan time and scores.
+fetch_live() {
+  stage -- curl -q --silent --fail --compressed --max-time 60 --output "$WORK/live.json" "$LIVE_INDEX"
+}
 is_live() {
-  stage -- curl -q --silent --fail --compressed --max-time 60 --output "$WORK/live.json" "$LIVE_INDEX" \
-    && "$PY" - "$WORK/live.json" "$MAIN/site/dist/api/index.json" <<'PY'
+  fetch_live && "$PY" - "$WORK/live.json" "$MAIN/site/dist/api/index.json" <<'PY'
 import json
 import sys
 try:
@@ -522,20 +525,56 @@ sys.exit(live != ours)
 PY
 }
 
+# The same question for a main we have not built: its data, read from the
+# repository, against the fields `api/index.json.ts` copies from each report.
+shows_main() {
+  fetch_live && "$PY" - "$WORK/live.json" "$WORK/synced/site/src/data/scans.json" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+from mcpwatchman.store import read_reports
+
+
+def shown(rows):
+    return {r["name"]: (
+        [r.get(k) for k in ("slug", "version", "registry_state", "scanned_at")],
+        {axis: [v.get(k) for k in ("score", "assessed_weight", "fault")]
+         for axis, v in (r.get("axes") or {}).items()},
+    ) for r in rows}
+
+
+try:
+    live = json.load(open(sys.argv[1], encoding="utf-8"))["servers"]
+    sys.exit(shown(live) != shown(read_reports(Path(sys.argv[2]))))
+except (OSError, ValueError, KeyError, TypeError, AttributeError):
+    sys.exit(1)
+PY
+}
+
+wait_until() {
+  local deadline=$((SECONDS + LANDING_SECONDS))
+  until "$@"; do
+    ((SECONDS < deadline)) || return 1
+    sleep "$LANDING_INTERVAL"
+  done
+}
+
 call_hook
 log "waiting for the live site to show tonight's data"
-landed=0
-deadline=$((SECONDS + LANDING_SECONDS))
-while :; do
-  if is_live; then landed=1; break; fi
-  ((SECONDS < deadline)) || break
-  sleep "$LANDING_INTERVAL"
-done
+landed=1
+wait_until is_live || landed=0
 # A sync during the wait starts a build of its own, and ours may finish after
 # it: one more build of main, now the newer commit, is then the last to land.
 if main_moved; then
   call_hook
-  quiet_end "a sync landed while the site was building — asked for one more build, so the synced commit lands last"
+  mkdir -p "$WORK/synced/site/src/data"
+  "$PY" -m mcpwatchman.store checkout --repo "$REPO" --ref origin/main --into "$WORK/synced" >/dev/null \
+    || die 24 "could not read the synced main's data"
+  log "a sync landed while the site was building — asked for one more build, so the synced commit lands last"
+  wait_until shows_main \
+    || die 27 "THE SITE WAS NOT CONFIRMED UPDATED: after ${LANDING_SECONDS}s the live index is still not the synced main's — read the build log in Cloudflare"
+  quiet_end "the live site shows the synced main's data"
 fi
 ((landed)) \
   || die 27 "THE SITE WAS NOT CONFIRMED UPDATED: after ${LANDING_SECONDS}s the live index is still not tonight's — read the build log in Cloudflare"

@@ -17,8 +17,9 @@ ExecStart=%h/dev/projects/mcpwatchman/ops/nightly.sh
 # the site, MCPW_DEPLOY_HOOK=… (a Workers Builds deploy hook for main). Without
 # the file the job uses the operator's `gh` login and does NOT publish.
 EnvironmentFile=-%h/.config/mcpwatchman/nightly.env
-# 492 servers took 46 minutes; the budget leaves room for growth and a slow night.
-TimeoutStartSec=3h
+# 492 servers took 46 minutes; the budget leaves room for growth, a slow night and
+# two waits for the site (tests/test_scan_cohort_driver.py adds it up).
+TimeoutStartSec=4h
 # Exit 11 is "waiting for a sync": main and dev score under different contracts,
 # so nothing reached dev, and nothing was published or a sync overtook the run
 # (nightly.sh, "Exit status"). An EXPECTED state, so it must not mark the unit

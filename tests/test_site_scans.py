@@ -147,6 +147,27 @@ def test_slugs_are_unique_and_url_safe(reports) -> None:
         assert report["slug"] and all(c.isalnum() or c == "-" for c in report["slug"])
 
 
+def _links(value):
+    if isinstance(value, list):
+        for item in value:
+            yield from _links(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if key == "url" or key.endswith("_url"):
+                yield key, item
+            else:
+                yield from _links(item)
+
+
+def test_every_published_link_is_http(reports) -> None:
+    """`site/scripts/nightly-data.mjs` refuses the whole night over one that is
+    not, and does it in Cloudflare's build, after the data is on `dev`."""
+    found = [(r["name"], key, link) for r in reports for key, link in _links(r)]
+    assert found, "no link fields at all: the walk is reading the wrong shape"
+    bad = [f for f in found if f[2] and not re.match(r"https?://", str(f[2]), re.I)]
+    assert bad == []
+
+
 def test_findings_carry_the_evidence_they_claim(reports) -> None:
     """`03` §10: no point subtracted without an artefact behind it."""
     for report in reports:

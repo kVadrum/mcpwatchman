@@ -200,9 +200,10 @@ def test_a_symlink_is_refused(checkout: Checkout) -> None:
     assert checkout.data == OWN
 
 
-def test_an_empty_link_is_no_link(checkout: Checkout) -> None:
+@pytest.mark.parametrize("url", ["", "HTTPS://example.invalid/x"])
+def test_an_empty_link_and_an_upper_case_scheme_are_accepted(checkout: Checkout, url: str) -> None:
     """Most evidence carries `url: ""` — the page then renders no link."""
-    checkout.publish({"site/src/data/reports/b.json": _report("b", 1, repository_url="")})
+    checkout.publish({"site/src/data/reports/b.json": _report("b", 1, repository_url=url)})
     assert checkout.build()[0] == 0
 
 

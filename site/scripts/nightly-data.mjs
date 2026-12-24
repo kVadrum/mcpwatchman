@@ -113,7 +113,7 @@ function badLink(value) {
   if (value === null || typeof value !== "object") return undefined;
   for (const [key, v] of Object.entries(value)) {
     if (/(^|_)url$/.test(key)) {
-      if (v !== null && v !== "" && !(typeof v === "string" && /^https?:\/\//.test(v))) return key;
+      if (v !== null && v !== "" && !(typeof v === "string" && /^https?:\/\//i.test(v))) return key;
     } else {
       const found = badLink(v);
       if (found) return found;

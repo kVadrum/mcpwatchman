@@ -652,10 +652,12 @@ def test_the_nightly_deadline_leaves_the_unit_time_to_publish() -> None:
     """Only `ops/nightly.sh` sets the deadline, and the unit kills the night at
     `TimeoutStartSec`. The deadline stops scans STARTING, so the margin holds
     the last scan — its slowest measured, retried once — and what follows the
-    scan. Measured, 2026-10-15 → 11-16 (31 nights, 15,249 scans, STATE): the
-    slowest single scan took 302 s, p99 72 s. A scan that runs every tool to its
-    budget can still overrun the margin; then the unit kills the night, as it
-    did before the deadline existed (`scan_cohort.DEADLINE_ENV`)."""
+    scan: the gates and the build, then two waits for the live site and two
+    hook calls when a sync lands during the first. Measured, 2026-10-15 → 11-16
+    (31 nights, 15,249 scans, STATE): the slowest single scan took 302 s, p99
+    72 s. A scan that runs every tool to its budget can still overrun the
+    margin; then the unit kills the night, as it did before the deadline
+    existed (`scan_cohort.DEADLINE_ENV`)."""
     import re
 
     import ops.scan_cohort as sc
@@ -666,5 +668,10 @@ def test_the_nightly_deadline_leaves_the_unit_time_to_publish() -> None:
     nightly = (ops / "nightly.sh").read_text()
     found = re.findall(rf"\b{sc.DEADLINE_ENV}=(\d+)\b", nightly)
     assert len(found) == 1, "the nightly sets the deadline exactly once"
-    slowest_scan_measured, after_the_scan = 10 * 60, 15 * 60
+    landing = int(re.search(r"MCPW_LANDING_SECONDS:-(\d+)\}", nightly).group(1))  # type: ignore[union-attr]
+    most, tries = map(int, re.search(  # type: ignore[union-attr]
+        r"--request POST .*?--max-time (\d+) --retry (\d+)", nightly, re.S).groups())
+    hook = (tries + 1) * most + 2 ** tries
+    slowest_scan_measured, gates_and_build = 10 * 60, 15 * 60
+    after_the_scan = gates_and_build + 2 * (landing + hook)
     assert int(found[0]) + 2 * slowest_scan_measured + after_the_scan <= hours * 3600

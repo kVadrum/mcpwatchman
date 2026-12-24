@@ -120,6 +120,8 @@ if "POST" in sys.argv:
         new = git("-c", "user.name=t", "-c", "user.email=t@example.invalid",
                   "commit-tree", "-p", "main", "-m", "sync", tree).stdout.strip()
         git("update-ref", "refs/heads/main", new)
+    if knobs.get("builds_fail_after_sync"):
+        sys.exit(0)
     ref, main = "refs/data/published", git("rev-parse", "main").stdout.strip()
     manifest = git("show", ref + ":manifest.json")
     ours = manifest.returncode == 0 and json.loads(manifest.stdout)["main_commit"] == main
@@ -923,6 +925,15 @@ def test_a_sync_during_the_build_gets_the_last_build(world: World) -> None:
     assert world.hook_calls == 2, "a slow build of the old commit could otherwise land last"
     assert "the synced commit lands last" in out
     assert _live(world) == {"a": 1, "b": 1}, "the new commit builds its own data"
+
+
+def test_a_sync_whose_build_never_lands_is_not_a_success(world: World) -> None:
+    """Asking for a build is not landing one, whoever's commit it builds."""
+    world.cloud(sync_during_build=True, builds_fail_after_sync=True)
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 27, out
+    assert world.hook_calls == 2
+    assert "NOT CONFIRMED UPDATED" in out and "synced main's" in out
 
 
 def test_devs_data_changing_mid_run_publishes_nothing(world: World) -> None:

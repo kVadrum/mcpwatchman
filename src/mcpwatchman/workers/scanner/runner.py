@@ -39,7 +39,7 @@ from mcpwatchman.workers.crawler.registry import (
     resolve_source,
 )
 from mcpwatchman.workers.scanner.auth_check import assess_auth
-from mcpwatchman.workers.scanner.forge import ForgeOutcome, fetch_signals
+from mcpwatchman.workers.scanner.forge import ForgeOutcome, fetch_signals, parse_repo_url
 from mcpwatchman.workers.scanner.install_resolution import InstallResolution
 from mcpwatchman.workers.scanner.install_resolution import resolve as resolve_install
 from mcpwatchman.workers.scanner.install_scripts import RULE_ID as INSTALL_SCRIPT_RULE
@@ -805,7 +805,7 @@ def _assemble(
         scanned_at=scanned_at,
         methodology_version=version,
         ruleset_version=(code.ruleset_version if code else ""),
-        repository_url=entry.repository.url if entry.repository else "",
+        repository_url=_repository_link(entry.repository.url if entry.repository else ""),
         package=(
             resolution.primary or ""
             if resolution.kind in (SourceKind.NPM, SourceKind.PYPI) else ""
@@ -822,6 +822,22 @@ def _assemble(
         axes={k: axes[k] for k in AXES},
         install_resolution=install,
     )
+
+
+def _repository_link(url: str) -> str:
+    """The declared repository as a link a page may carry, or "" for none.
+
+    The field is the publisher's free text, and the site's build refuses the
+    WHOLE night over one link that is not http(s) (`site/scripts/nightly-data.mjs`).
+    A GitHub address in another form (`git+https:`, `ssh:`) becomes its https
+    one, never "": `ops/visibility_gate.py` reads this field to ask whether the
+    repository is private, and withholds a row it cannot ask about.
+    """
+    url = url.strip()
+    if re.match(r"https?://", url, re.I):
+        return url
+    ref = parse_repo_url(url)
+    return f"https://github.com/{ref.slug}" if ref else ""
 
 
 def _code_axis(
