@@ -179,6 +179,20 @@ def test_the_page_warns_when_the_wheel_is_built_differently(repo: Repo, table: s
     assert "\npyproject.toml (how the wheel is built)\n" in repo.page()
 
 
+def test_the_page_warns_when_a_build_setting_only_changes_type(repo: Repo) -> None:
+    """hatchling refuses the integer, and only the release builds the sdist."""
+    for value in ("true", "1"):
+        repo.commit("1.1.0", "chore: packaging")
+        with (repo.tree / "pyproject.toml").open("a") as handle:
+            handle.write(f"[tool.hatch.build]\nreproducible = {value}\n")
+        repo.git("commit", "-qam", "chore: packaging")
+        repo.publish_dev()
+        if value == "true":
+            tip = repo.git("rev-parse", "dev")
+            assert repo.run("push", tip, "--tag", "v1.1.0")[0] == 0
+    assert "\npyproject.toml (how the wheel is built)\n" in repo.page()
+
+
 @pytest.mark.parametrize("brk", ["\r", "\x0b", "\x0c", "\x1c", "\x85", "\u2028", "\u2029"])
 def test_a_commit_subject_cannot_write_on_the_page(repo: Repo, brk: str) -> None:
     """Each of these is a line break to Python; a fence on its own line would end
@@ -378,6 +392,18 @@ def test_a_tag_the_page_did_not_name_is_never_created(repo: Repo, promised: str)
     rc, out = repo.run("push", repo.tip, "--tag", promised)
     assert rc == 1 and "the page said tag" in out, out
     assert repo.refs() == before
+
+
+def test_main_reaching_the_approved_commit_during_the_push_still_gets_its_tag(
+        repo: Repo) -> None:
+    wrapper = repo.root / "bin/git"
+    wrapper.write_text(f'#!/bin/sh\n[ "$1" = push ] && '
+                       f'"{GIT}" push -q origin {repo.tip}:refs/heads/main\nexec "{GIT}" "$@"\n')
+    wrapper.chmod(0o755)
+    rc, out = repo.run("push", repo.tip, "--tag", "v1.1.0")
+    assert rc == 0, out
+    assert repo.main() == repo.tip
+    assert f"{repo.tip}\trefs/tags/v1.1.0^{{}}" in repo.refs()
 
 
 def test_main_moving_during_the_push_stops_it(repo: Repo) -> None:

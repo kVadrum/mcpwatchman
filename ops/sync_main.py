@@ -101,10 +101,12 @@ def manifest_at(commit: str) -> dict[str, Any]:
         raise RefusedError(f"pyproject.toml at {commit[:9]} is not readable") from exc
 
 
-def build_config(commit: str) -> tuple[Any, Any]:
-    """What decides the contents of the wheel PyPI receives."""
+def build_config(commit: str) -> str:
+    """What decides the contents of the wheel PyPI receives. As text, because Python
+    calls `true` and `1` equal and the builder does not."""
     manifest = manifest_at(commit)
-    return manifest.get("build-system"), manifest.get("tool", {}).get("hatch")
+    return json.dumps([manifest.get("build-system"), manifest.get("tool", {}).get("hatch")],
+                      sort_keys=True, default=repr)
 
 
 def version_at(commit: str) -> str:
@@ -229,7 +231,9 @@ def describe(plan: Plan) -> str:
 def push(plan: Plan) -> None:
     """`main` and the tag together or not at all, and only from the `main` on the
     page: a plain push would also land on one that moved part of the way since. The
-    lease forces nothing, because `verify` proved the commit descends from it."""
+    lease forces nothing, because `verify` proved the commit descends from it. If
+    `main` reaches the approved commit itself meanwhile, git sends the tag alone:
+    that is the state the page described, and refusing would leave it untagged."""
     # The token travels in the environment: an argument shows in the process list.
     basic = base64.b64encode(f"x-access-token:{setting('APP_TOKEN')}".encode()).decode()
     env = {**os.environ, "GIT_CONFIG_COUNT": "1",
