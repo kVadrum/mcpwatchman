@@ -193,9 +193,9 @@ _JS_COMMENT = re.compile(
     re.DOTALL,
 )
 # What may still be a comment the pattern above misread, or a string's tail: a `//`
-# that is no URL's, and a `/*` with nothing joined to its left.
+# that starts or continues no URL, and a `/*` with nothing joined to its left.
 _MAYBE_COMMENT = re.compile(
-    rf"(?<!:)//[^{_EOL}]*+|(?<![^\s{{}};])/\*(?:[^*]|\*(?!/))*+(?:\*/)?"
+    rf"(?<!:)(?<![\s(=,:\[{{+?][\"'`])//[^{_EOL}]*+|(?<![^\s{{}};])/\*(?:[^*]|\*(?!/))*+(?:\*/)?"
 )
 # A whole `//` line. One holding `${` may be a template's text and one holding
 # `*/` a block comment's end, and either can run what follows.
@@ -220,7 +220,8 @@ def _maybe_code(text: str) -> str:
     import after it; and without, since one inside an import statement hides it.
     """
     lines = _COMMENT_LINE.sub(" ", text)
-    return f"{lines}\n{_drop_comments(lines)}"
+    # No pattern that reads this can match across the line between the two.
+    return f"{lines}\n}};\n{_drop_comments(lines)}"
 
 
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
@@ -236,6 +237,7 @@ _SERVER_RUNTIMES = frozenset({
 _HONO_IMPORT = re.compile(
     r"\bimport\b((?:(?!\bimport\b)[^;\"']){1,500}?)\bfrom\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']"
 )
+_CLAUSE_COMMENT = re.compile(rf"/\*.*?\*/|//[^{_EOL}]*", re.DOTALL)
 _HONO_REQUIRE = re.compile(r"\brequire\(\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']")
 # These run in a page. `hono/jsx-renderer` is server middleware.
 _HONO_IN_A_PAGE = ("/client", "/jsx", "/jsx/dom")
@@ -259,11 +261,12 @@ def _imports_hono_server(text: str) -> bool:
     if "hono" not in text:
         return False
     for clause, module in _HONO_IMPORT.findall(text):
-        clause = clause.strip()
-        if module in _HONO_IN_A_PAGE or re.match(r"type\b", clause):
+        # An import clause holds no literal, so a comment in it is a comment.
+        clause = _CLAUSE_COMMENT.sub(" ", clause).strip()
+        if module in _HONO_IN_A_PAGE or re.match(r"type(?:\s+\w|\s*[{*])", clause):
             continue
         names = [n.strip() for n in clause.removeprefix("{").removesuffix("}").split(",")]
-        if not all(n.startswith("type ") for n in names if n):
+        if not all(re.match(r"type\s+(?!as\s)", n) for n in names if n):
             return True
     return any(m not in _HONO_IN_A_PAGE for m in _HONO_REQUIRE.findall(text))
 

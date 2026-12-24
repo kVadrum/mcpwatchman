@@ -1211,6 +1211,7 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
     'document.body.append("playwright-mcp"); fetch(u);\n',
     '// import { chromium } from "playwright";\ndocument.body.append(1); fetch(u);\n',
     "const r = /[/*?]/; document.body.append(1); fetch(u);\n",
+    'const u = "//cdn.example/"; document.body.append(1); fetch(u);\n',
     "s.split(/[/*]/); document.body.append(1); fetch(u); /* end */\n",
     "x => { return /\\/*/.test(x) }; document.body.append(1); fetch(u); /* end */\n",
 ])
@@ -1270,6 +1271,7 @@ def test_no_misread_comment_hides_a_server_import(
     "const n = settings.return / 2; // document.body\nfetch(u);\n",
     "const a = <p>don't</p>; // document.body\nfetch(u);\n",
     "fetch(u);\n/* cut off here: document.body.append(1)",
+    "const a = <p>Don't</p>, k = \"x\"//document.body\nfetch(u);\n",
     "const a = <p>don't</p>; /* document.body */\nfetch(u);\n",
     "const a = <p>Path: /x {/* document.body */}</p>;\nfetch(u);\n",
     "const a = `<b>${x ? `<p>don't</p>` : ''}\n</b>`;\n/** Uses document.body. */\nfetch(u);\n",
@@ -1296,3 +1298,35 @@ def test_a_comment_inside_a_server_statement_does_not_hide_it(tmp_path: Path, te
         (tmp_path / "package.json").write_text(json.dumps(deps))
         (tmp_path / "b.js").write_text("fetch(u);\n")
         assert _client_code(tmp_path).holds("b.js") is False
+
+
+@pytest.mark.parametrize("text", [
+    'import {\n  /* only the type */\n  type Context,\n} from "hono";\n',
+    'import {\n  type Context, // only the type\n} from "hono";\n',
+    'import /* c */ type { Context } from "hono";\n',
+    'export { type Context } from "hono"; // Keep this a type-only import',
+])
+def test_a_commented_type_import_from_hono_runs_no_server(tmp_path: Path, text: str) -> None:
+    deps = {"dependencies": {"react-dom": "1", "hono": "4"}}
+    (tmp_path / "package.json").write_text(json.dumps(deps))
+    (tmp_path / "a.ts").write_text(text)
+    (tmp_path / "b.ts").write_text("fetch(u);\n")
+    assert _client_code(tmp_path).holds("b.ts") is True
+
+
+def test_no_server_pattern_matches_across_the_two_readings() -> None:
+    for start, end in (("import", '"express"'), ("require(", '"hono"'), ("export {", "default }"),
+                       ("export", "default"), ("import { Hono }", 'from "hono"')):
+        text = sc._maybe_code(f"{end}\n{start}")
+        assert not sc._SERVER_IMPORT.search(text)
+        assert not sc._imports_hono_server(text)
+        assert not sc._HANDLER.search(text)
+
+
+@pytest.mark.parametrize(("clause", "runs"), [
+    ("type { Context }", False), ("type Hono", False), ("type * as h", False),
+    ("{ type Context, type Env }", False), ("{ type Context, Hono }", True),
+    ("type", True), ("type, { Hono }", True), ("{ type as T }", True), ("typed", True),
+])
+def test_a_type_import_is_told_from_an_import_named_type(clause: str, runs: bool) -> None:
+    assert sc._imports_hono_server(f'import {clause} from "hono";') is runs
