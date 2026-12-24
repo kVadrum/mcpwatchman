@@ -42,8 +42,8 @@ SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
 
 # Code that decides or performs a sync or a release, and what hatchling reads to
 # choose the wheel's files: it leaves out an ignored module even if git tracks it.
-# The approval page names any that change.
-GATE_PATHS = (".github/", "ops/sync_main.py", "requirements/build.txt", "hatch.toml",
+# The approval page names any that change, and everything under .github/.
+GATE_FILES = ("ops/sync_main.py", "requirements/build.txt", "hatch.toml",
               ".gitignore", ".hgignore")
 # GitHub drops a job summary over 1 MiB and leaves the job green, so the operator
 # would approve a blank page. Two lists at these limits stay under it.
@@ -104,11 +104,14 @@ def manifest_at(commit: str) -> dict[str, Any]:
 
 
 def build_config(commit: str) -> str:
-    """What decides the contents of the wheel PyPI receives. As `repr`, which
+    """What the manifest decides about the wheel PyPI receives: how it is built, and
+    what installing it brings in. Not the version, which most syncs change and the
+    page's title gives. As `repr`, which
     keeps every TOML type apart: `==` calls `true` and `1` equal, and JSON has no
     dates. Reordered settings differ too, which costs only a needless warning."""
     manifest = manifest_at(commit)
-    return repr([manifest.get("build-system"), manifest.get("tool", {}).get("hatch")])
+    project = {key: value for key, value in manifest["project"].items() if key != "version"}
+    return repr([manifest.get("build-system"), project, manifest.get("tool", {}).get("hatch")])
 
 
 def version_at(commit: str) -> str:
@@ -202,7 +205,7 @@ def block(records: str) -> list[str]:
     """NUL-separated records as a code block, one short line each. The text is
     anyone's: a subject or a path that kept a line break could close the block and
     write the rest of the page. The caller's records start with an id, a path
-    under GATE_PATHS or fixed words, so none can be a closing fence itself."""
+    under .github/ or fixed words, so none can be a closing fence itself."""
     items = [item for item in records.split("\0") if item]
     lines = ["".join(c for c in item if c.isprintable()) for item in items[:MAX_LISTED]]
     lines = [line if len(line) <= MAX_WIDTH else f"{line[:MAX_WIDTH]}..." for line in lines]
@@ -215,15 +218,20 @@ def describe(plan: Plan) -> str:
     """What the operator reads before approving."""
     span = f"{plan.base}..{plan.commit}"
     commits = git("log", "-z", "--format=%h %s", span)
-    notes = []  # listed first, so that no number of paths can push them off the end
+
+    def changed(path: str) -> str:
+        return git("diff", "-z", "--name-only", plan.base, plan.commit, "--", path)
+
+    # One line each, ahead of .github/, whose paths can be too many to list.
+    gates = [path for path in GATE_FILES if changed(path)]
     if build_config(plan.base) != build_config(plan.commit):
-        notes.append("pyproject.toml (how the wheel is built)")
+        gates.append("pyproject.toml (how the wheel is built, or what installing it brings in)")
     # In any directory, one can make the checkout a build reads differ from the commit
     # shown here. Its path is left out: a long one would be cut before the file's name.
-    if git("diff", "--name-only", plan.base, plan.commit, "--", ":(glob)**/.gitattributes"):
-        notes.append(".gitattributes (can rewrite files as they are checked out)")
-    gates = "\0".join(
-        [*notes, git("diff", "-z", "--name-only", plan.base, plan.commit, "--", *GATE_PATHS)])
+    if changed(":(glob)**/.gitattributes"):
+        gates.append(".gitattributes (can rewrite files as they are checked out)")
+    if workflows := changed(".github/"):
+        gates.append(workflows)
     url = f"{SERVER}/{setting('GITHUB_REPOSITORY')}/compare/{plan.base}...{plan.commit}"
     tag = (f"creates `{plan.tag}`, which **publishes to PyPI**" if plan.tag
            else f"none: `v{plan.version}` already names an earlier commit of this version")
@@ -233,7 +241,7 @@ def describe(plan: Plan) -> str:
              f"- Commits: {git('rev-list', '--count', span)} ([compare]({url}))"]
     if gates:
         lines += ["", "⚠ **Changes the sync, release or CI code, or how the package is built:**",
-                  *block(gates)]
+                  *block("\0".join(gates))]
     return "\n".join([*lines, *block(commits)])
 
 

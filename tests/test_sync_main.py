@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "ops/sync_main.py"
 WORKFLOWS = ROOT / ".github/workflows"
 GIT = shutil.which("git") or "git"
+MANIFEST_WARNING = "pyproject.toml (how the wheel is built, or what installing it brings in)"
 
 pytestmark = pytest.mark.skipif(not shutil.which("git"), reason="needs git")
 
@@ -179,30 +180,48 @@ def test_the_page_warns_when_a_checkout_could_differ_from_the_commit(
     assert sum(line.startswith("```") for line in page.splitlines()) == 4
 
 
-def test_no_number_of_changed_files_hides_how_the_package_is_built(repo: Repo) -> None:
+@pytest.mark.parametrize("flooded", [".github", ".gitignore"])
+def test_no_number_of_changed_files_hides_a_named_one(repo: Repo, flooded: str) -> None:
+    """git matches a path to a directory of that name too, and lists all it holds."""
+    (repo.tree / flooded).mkdir()
     for n in range(501):
-        path = repo.tree / f".github/{n}"
-        path.parent.mkdir(exist_ok=True)
-        path.touch()
-    (repo.tree / ".gitattributes").touch()
+        (repo.tree / flooded / str(n)).touch()
+    named = ["ops/sync_main.py", "requirements/build.txt", "hatch.toml", ".gitignore", ".hgignore"]
+    for path in (*named, ".gitattributes"):
+        file = repo.tree / path
+        file.parent.mkdir(exist_ok=True)
+        if not file.is_dir():
+            file.touch()
     with (repo.tree / "pyproject.toml").open("a") as handle:
         handle.write("[build-system]\nrequires = []\n")
     repo.git("add", "-A")
     repo.git("commit", "-qm", "chore: many files")
     repo.publish_dev()
     page = repo.page()
-    assert "more NOT LISTED" in page
-    assert "\npyproject.toml (how the wheel is built)\n.gitattributes (can rewrite" in page
+    assert ("more NOT LISTED" in page) == (flooded == ".github")
+    assert "\n".join([
+        "```text", *named, MANIFEST_WARNING,
+        ".gitattributes (can rewrite files as they are checked out)", ""]) in page
 
 
 @pytest.mark.parametrize("table", ["build-system]\nrequires = []",
-                                   "tool.hatch.build]\nskip = true"])
+                                   "tool.hatch.build]\nskip = true",
+                                   "project.scripts]\nother = 'x:y'"])
 def test_the_page_warns_when_the_wheel_is_built_differently(repo: Repo, table: str) -> None:
     with (repo.tree / "pyproject.toml").open("a") as handle:
         handle.write(f"[{table}\n")
     repo.git("commit", "-qam", "chore: packaging")
     repo.publish_dev()
-    assert "\npyproject.toml (how the wheel is built)\n" in repo.page()
+    assert f"\n{MANIFEST_WARNING}\n" in repo.page()
+
+
+def test_the_page_warns_of_a_new_dependency(repo: Repo) -> None:
+    """Everyone who installs the package would install it too."""
+    with (repo.tree / "pyproject.toml").open("a") as handle:
+        handle.write('dependencies = ["other"]\n')
+    repo.git("commit", "-qam", "chore: tidy")
+    repo.publish_dev()
+    assert f"\n{MANIFEST_WARNING}\n" in repo.page()
 
 
 @pytest.mark.parametrize(("before", "after"), [
@@ -219,7 +238,7 @@ def test_the_page_warns_when_a_build_setting_only_changes_type(
         if value == before:
             tip = repo.git("rev-parse", "dev")
             assert repo.run("push", tip, "--tag", "v1.1.0")[0] == 0
-    assert "\npyproject.toml (how the wheel is built)\n" in repo.page()
+    assert f"\n{MANIFEST_WARNING}\n" in repo.page()
 
 
 @pytest.mark.parametrize("brk", ["\r", "\x0b", "\x0c", "\x1c", "\x85", "\u2028", "\u2029"])
