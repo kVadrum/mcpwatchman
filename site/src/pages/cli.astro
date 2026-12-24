@@ -4,6 +4,8 @@ import scans from "../lib/reports";
 
 // A real record, rendered as `check --format compact` renders it
 // (`cli/check.py` `render_compact`), so the example is one a reader can run.
+// It is a record read at its own tag, which prints neither `package=` nor a
+// source note.
 const SHORT: [string, string][] = [
   ["code_safety", "code"],
   ["auth_posture", "auth"],
@@ -12,7 +14,11 @@ const SHORT: [string, string][] = [
   ["transparency", "trans"],
 ];
 const sample =
-  scans.find((r) => Object.values(r.axes).some((a) => a.score !== null && Number(a.assessed_weight) < 1)) ??
+  scans.find(
+    (r) =>
+      r.ref_matched_version === true &&
+      Object.values(r.axes).some((a) => a.score !== null && Number(a.assessed_weight) < 1),
+  ) ??
   scans[0];
 const compact = sample
   ? [
@@ -78,8 +84,12 @@ mcpwatchman check @scope/some-mcp-server --format json</code></pre>
     <p>
       One line per server: each axis as <code>score@measured-share</code>, or{" "}
       <code>null</code> when not assessed. When the scanned package's version
-      is not the registry entry's, <code>package=</code> names it. A real
-      record:
+      is not the registry entry's, <code>package=</code> names it. When the
+      scores were read from the repository's default branch, not the release,
+      the line ends <code>source=default-branch</code>;{" "}
+      <code>code_source=default-branch</code> or{" "}
+      <code>code_source=repository</code> says the same of Code Safety alone,
+      for a package that ships only build output. A real record:
     </p>
     <pre><code>{compact}</code></pre>
 

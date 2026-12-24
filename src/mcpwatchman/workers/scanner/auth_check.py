@@ -44,7 +44,6 @@ from mcpwatchman.workers.crawler.registry import RegistryEntry
 from mcpwatchman.workers.scanner.inventory import (
     Inventory,
     Role,
-    entry_paths,
     is_test_path,
     read_text,
 )
@@ -916,6 +915,9 @@ CREDENTIAL_SCAN_FAILED = (
 )
 
 
+NONE_COMMITTED = "no committed credential found"
+
+
 def _secret_handling(
     secrets: list[SecretFinding] | None,
     source: str | None,
@@ -944,8 +946,11 @@ def _secret_handling(
     shown = named[:5]
     listed = "; ".join(f"{f.kind} at {f.path}:{f.line}" for f in shown)
     more = f"; …and {len(in_test) - len(shown)} more" if len(in_test) > len(shown) else ""
+    served_says = tuple(
+        e.replace(NONE_COMMITTED, f"{NONE_COMMITTED} outside test code") for e in result.evidence
+    )
     return replace(result, evidence=(
-        *result.evidence, f"in test code, listed and not scored: {listed}{more}",
+        *served_says, f"in test code, listed and not scored: {listed}{more}",
     ))
 
 
@@ -1020,7 +1025,7 @@ def _served_secret_handling(
     if not credential_vars and not loads_secrets:
         return SubCheck(
             name, 100,
-            evidence=("no committed credential found, and no environment "
+            evidence=(f"{NONE_COMMITTED}, and no environment "
                       "variable with a credential-shaped name is read anywhere "
                       "in the source",),
         )
@@ -1180,7 +1185,7 @@ def assess_auth(
             transport.subcheck,
             _secret_handling(
                 secrets, source, readme, absent_reason, tool_reason=tool_reason,
-                declared=entry_paths(inventory.entry_points if inventory is not None else ()),
+                declared=inventory.entry_files if inventory is not None else frozenset(),
             ),
             _authorization_granularity(source, inventory, absent_reason),
         ],

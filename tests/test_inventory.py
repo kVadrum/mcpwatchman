@@ -899,3 +899,38 @@ def test_an_exported_test_helper_is_still_test_code(tmp_path: Path, root_export:
     (tmp_path / "tests").mkdir()
     (tmp_path / "tests/helper.js").write_text("run()\n")
     assert {f.role for f in enumerate_tree(tmp_path).files if "helper" in f.path} == {Role.TEST}
+
+
+def test_a_nested_projects_entry_point_is_never_test_code(tmp_path: Path) -> None:
+    files = {
+        "package.json": "{}",
+        "packages/server/package.json": '{"bin": "run-smoke.js"}',
+        "packages/server/run-smoke.js": "run()",
+        "packages/server/other-smoke.js": "run()",
+        # A manifest inside a test tree declares a fixture.
+        "tests/fixture/package.json": '{"main": "index.js"}',
+        "tests/fixture/index.js": "run()",
+    }
+    for name, text in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text)
+    inv = enumerate_tree(tmp_path)
+    roles = {f.path: f.role for f in inv.files}
+    assert roles["packages/server/run-smoke.js"] is Role.SOURCE
+    assert roles["packages/server/other-smoke.js"] is Role.TEST
+    assert roles["tests/fixture/index.js"] is Role.TEST
+    assert "packages/server/run-smoke.js" in inv.entry_files
+
+
+def test_nested_manifests_share_one_reading_budget(tmp_path: Path, monkeypatch) -> None:
+    for name in ("a", "b", "c"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "package.json").write_text('{"bin": "run-smoke.js"}')
+        (tmp_path / name / "run-smoke.js").write_text("run()")
+    (tmp_path / "0").mkdir()
+    (tmp_path / "0/package.json").write_text('{"x": "' + "y" * 500 + '"}')
+    monkeypatch.setattr(inventory, "NESTED_MANIFEST_BYTES", 60)
+    assert enumerate_tree(tmp_path).entry_files == {"a/run-smoke.js", "b/run-smoke.js"}
+    # A project with no test-named file is never read, so it costs nothing.
+    monkeypatch.setattr(inventory, "NESTED_MANIFEST_BYTES", 80)
+    assert len(enumerate_tree(tmp_path).entry_files) == 3

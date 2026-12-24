@@ -63,6 +63,7 @@ from mcpwatchman.workers.scanner.inventory import (
     FileRecord,
     Inventory,
     Role,
+    alias_targets,
     load_toml,
     read_manifest,
 )
@@ -531,6 +532,8 @@ def _strings(value: object) -> list[str]:
 def _keys(value: object) -> set[str]:
     return {k.lower() for k in value if isinstance(k, str)} if isinstance(value, dict) else set()
 
+
+
 def direct_dependencies(
     root: Path, inventory: Inventory, projects: OtherProjects | None = None
 ) -> set[str]:
@@ -578,6 +581,7 @@ def _declared_by(root: Path, records: Iterable[FileRecord]) -> set[str]:
             for table in ("dependencies", "devDependencies",
                           "optionalDependencies", "peerDependencies"):
                 names.update(_keys(doc.get(table)))
+                names.update(alias_targets(doc.get(table)))
         elif name == "pyproject.toml":
             try:
                 doc = load_toml(text)

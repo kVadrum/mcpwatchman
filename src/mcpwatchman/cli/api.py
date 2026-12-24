@@ -142,6 +142,30 @@ def package_note(data: dict[str, Any]) -> str:
     return f"Scanned package: {spec}" if spec and version != data["version"] else ""
 
 
+# How `runner._code_from_supplement` words a score read from the repository
+# instead of the package, and one read from its default branch.
+FROM_REPOSITORY = "scored on the declared repository"
+FROM_BRANCH = "the repository's default branch was read"
+
+
+def source_notes(data: dict[str, Any]) -> list[tuple[str, str]]:
+    """(compact token, sentence) for each score not measured on the release named."""
+    if data.get("ref_matched_version") is False:
+        return [("source=default-branch",
+                 "No tag matched this version: the scores describe the repository's "
+                 "default branch, not necessarily the release.")]
+    code = (data.get("axes") or {}).get("code_safety") or {}
+    reason = str(code.get("reason") or "")
+    if code.get("score") is None or not reason.startswith(FROM_REPOSITORY):
+        return []
+    if FROM_BRANCH in reason:
+        return [("code_source=default-branch",
+                 "Code Safety describes the repository's default branch, not "
+                 "necessarily the release: no tag matched this version.")]
+    return [("code_source=repository",
+             "Code Safety was read from the repository, not the package.")]
+
+
 def get_index(base: str) -> list[dict[str, Any]]:
     index = get_json(f"{base}/api/index.json")
     if index is None:

@@ -67,7 +67,7 @@ from mcpwatchman.workers.scanner.inventory import (
     Inventory,
     Language,
     Role,
-    entry_paths,
+    alias_targets,
     enumerate_tree,
     is_test_path,
     load_toml,
@@ -163,11 +163,33 @@ _SERVER_IMPORT = re.compile(
     r"[\"']node:|@modelcontextprotocol/(?:sdk/)?(?:server|node|express|hono)\b"
     r"|(?:\bfrom\s+|\brequire\(\s*|\bimport\s+)[\"']"
     r"(?:fs|fs/promises|http|https|net|child_process|express|fastify|koa)[\"']"
+    # What drives or imitates a browser from outside one.
+    r"|(?:\bfrom\s+|\brequire\(\s*|\bimport\s+|\bimport\(\s*)[\"']"
+    r"(?:(?:@cloudflare/)?(?:playwright|puppeteer)(?:-core)?|@playwright/test|puppeteer-extra"
+    r"|selenium-webdriver|webdriverio|jsdom|happy-dom|linkedom)[\"']"
 )
 # Nor does a plain page have these, though an app's bundler may supply them. A
-# server that drives a browser (`page.evaluate(() => document.body)`) names
-# both kinds, and keeps its finding deducting.
-_NODE_GLOBAL = re.compile(r"\brequire\(|\bprocess\.")
+# server that drives a browser it was handed (`page.evaluate(() => document.body)`)
+# names both kinds, and keeps its finding deducting. The receiver is pinned:
+# `model.evaluate(` and an extension's `chrome.scripting.executeScript(` are pages.
+_NODE_GLOBAL = re.compile(
+    r"\brequire\(|\bprocess\."
+    r"|(?:[pP]age|[fF]rame|[lL]ocator|[dD]river)"
+    r"\.(?:evaluate|evaluateHandle|evaluateAll|\$\$?eval|addInitScript|executeScript)\("
+)
+# A comment names nothing the file runs. Strings are matched first and kept, so
+# the `/*` in `"image/*"` and the `//` in a URL open no comment.
+_JS_COMMENT = re.compile(
+    r"(\"(?:[^\"\\\n]|\\.)*+\"?|'(?:[^'\\\n]|\\.)*+'?|`(?:[^`\\]|\\.)*+`?)"
+    r"|//[^\n]*+|/\*(?:[^*]|\*(?!/))*+(?:\*/)?",
+    re.DOTALL,
+)
+
+
+def _without_comments(text: str) -> str:
+    return _JS_COMMENT.sub(lambda m: m[1] or " ", text)
+
+
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
 # A project that also declares one of these can run its code on a server. `hono`
 # and `wrangler` are not proof: a web app declares hono for its typed API client
@@ -310,7 +332,8 @@ class _ClientCode:
             self._files[rel] = not (
                 _SERVER_IMPORT.search(text) or _imports_hono_server(text)
             ) and (
-                bool(_BROWSER.search(text) and not _NODE_GLOBAL.search(text))
+                not _NODE_GLOBAL.search(text)
+                and bool(_BROWSER.search(_without_comments(text)))
                 or self._in_client_project(rel)
             )
         return self._files[rel]
@@ -338,7 +361,7 @@ def _declared_packages(root: Path, manifest: str) -> set[str]:
     if not isinstance(doc, dict):
         return set()
     tables = (doc.get(k) for k in ("dependencies", "devDependencies"))
-    return {n for t in tables if isinstance(t, dict) for n in t}
+    return {n for t in tables if isinstance(t, dict) for n in (*t, *alias_targets(t))}
 
 
 @dataclass(frozen=True, slots=True)
@@ -1041,7 +1064,7 @@ def run_semgrep(
     order = [Confidence.LOW, Confidence.MEDIUM, Confidence.HIGH]
     # By path, not by inventory record: semgrep walks the tree itself and reaches
     # files past the inventory's bounds.
-    declared_paths = entry_paths(inventory.entry_points if inventory is not None else ())
+    declared_paths = inventory.entry_files if inventory is not None else frozenset()
 
     @cache
     def in_test(rel: str | None) -> bool:

@@ -498,3 +498,12 @@ def test_a_walk_that_stopped_early_scores_no_absence(tmp_path: Path) -> None:
         "changelog": 100, "security_contact": None,
     }
     assert {c.fault for c in after if c.score is None} == {"project"}
+
+
+def test_poor_scopes_need_both_documents_when_the_walk_stopped_early(tmp_path: Path) -> None:
+    from dataclasses import replace
+
+    (tmp_path / "README.md").write_text("# x\n" + "words " * 200)
+    inv = replace(enumerate_tree(tmp_path), truncated=True)
+    scores = {c.name: c.score for c in assess_transparency(tmp_path, inv).subchecks}
+    assert scores["declared_scopes"] is None and scores["readme_quality"] is not None

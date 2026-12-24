@@ -227,3 +227,39 @@ def test_third_party_text_cannot_drive_the_terminal(monkeypatch, fmt) -> None:
     assert result.exit_code == 0, result.output
     assert "\x1b" not in result.output and "‮" not in result.output
     assert "\x07" not in result.output
+
+
+_BRANCH = (
+    "scored on the declared repository, because the published package carries its code "
+    "only as build output; no tag matched this version, so the repository's default "
+    "branch was read and the findings describe that code"
+)
+
+
+@pytest.mark.parametrize(("record", "token", "words"), [
+    ({"ref_matched_version": False}, "source=default-branch", "No tag matched this version"),
+    ({"reason": _BRANCH}, "code_source=default-branch", "Code Safety describes the"),
+    ({"reason": "scored on the declared repository at version 1.2.0, because x"},
+     "code_source=repository", "read from the repository, not the package"),
+    ({"ref_matched_version": True}, None, None),
+    ({}, None, None),
+])
+def test_a_score_not_read_from_the_release_says_so(record, token, words) -> None:
+    server = _server(ref_matched_version=record.get("ref_matched_version"))["server"]
+    server["axes"]["code_safety"]["reason"] = record.get("reason", "")
+    compact, pretty = chk.render_compact(server), chk.render_pretty(server, "u")
+    if token is None:
+        assert "source=" not in compact and "default branch" not in pretty
+    else:
+        assert token in compact.split("  ") and words in pretty
+
+
+def test_the_words_the_cli_looks_for_are_the_ones_the_scanner_writes() -> None:
+    """The CLI cannot import the scanner, so the shared wording is pinned here."""
+    import inspect
+
+    from mcpwatchman.workers.scanner import runner
+
+    source = "".join(inspect.getsource(runner._code_from_supplement).split())
+    for words in (cli_api.FROM_REPOSITORY, cli_api.FROM_BRANCH):
+        assert "".join(words.split()) in source.replace('""', "")

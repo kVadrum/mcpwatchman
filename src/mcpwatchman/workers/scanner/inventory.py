@@ -35,7 +35,7 @@ import posixpath
 import re
 import tomllib
 from collections.abc import Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -234,6 +234,10 @@ class Inventory:
     files: tuple[FileRecord, ...] = ()
     mcp_manifest: FileRecord | None = None
     entry_points: tuple[str, ...] = ()
+    # Every path a declared entry point can resolve to: the root manifest's, and
+    # those a nested project's manifest declares for files that exist. What a
+    # user runs is never test code, whatever its name says.
+    entry_files: frozenset[str] = frozenset()
     total_bytes: int = 0
     # Why files were not recorded, counted by reason. Surfaced rather than
     # logged: "we skipped 4,000 files" is a fact a per-server page may owe its
@@ -395,8 +399,8 @@ def is_test_path(path: str, declared: frozenset[str] = frozenset()) -> bool:
     """Whether a tree-relative path is test code, as the inventory classifies it.
 
     For a check whose tool walks the tree itself and names files the inventory
-    may not list (detect-secrets, semgrep). `declared` is `entry_paths`: a file
-    the root manifest declares is what a user runs, whatever its name says.
+    may not list (detect-secrets, semgrep). `declared` is
+    `Inventory.entry_files`: a declared entry point is what a user runs.
     """
     rel = Path(path)
     return _is_test(
@@ -572,6 +576,48 @@ def _entry_points(root: Path) -> tuple[str, ...]:
     return tuple(ordered)
 
 
+def alias_targets(table: object) -> set[str]:
+    """The packages npm aliases install: `"sdk": "npm:@scope/name@^1"`."""
+    specs = (v for v in table.values() if isinstance(v, str)) if isinstance(table, dict) else ()
+    return {
+        name.lower() for s in specs if s.startswith("npm:")
+        and (name := re.sub(r"(?<=.)@.*", "", s.removeprefix("npm:"), count=1, flags=re.DOTALL))
+    }
+
+
+# All nested manifests together. Parsing costs up to a second per MB, outside
+# any tool's timeout; 500 ordinary manifests come to about 1 MB.
+NESTED_MANIFEST_BYTES = 4 * 1024 * 1024
+
+
+def _nested_entry_files(root: Path, records: list[FileRecord]) -> frozenset[str]:
+    """Files classed as test code that a nested project declares it runs.
+
+    A manifest that is itself in a test tree declares a fixture, not a program.
+    Only files that exist are kept, so what this holds is bounded by the tree,
+    and only projects holding a file named like a test are read. Reading stops
+    at `NESTED_MANIFEST_BYTES`: past it, a file keeps the role its name gives.
+    """
+    tests = {r.path for r in records if r.role is Role.TEST}
+    if not tests:
+        return frozenset()
+    found: set[str] = set()
+    above = {str(p) for t in tests for p in PurePosixPath(t).parents}
+    folders: dict[str, int] = {}
+    for r in records:
+        folder, _, name = r.path.rpartition("/")
+        if name in ("package.json", "pyproject.toml") and folder in above and r.path not in tests:
+            folders[folder] = folders.get(folder, 0) + r.size_bytes
+    budget = NESTED_MANIFEST_BYTES
+    for folder, size in folders.items():
+        budget -= size
+        if budget < 0:
+            break
+        paths = entry_paths(_entry_points(root / folder))
+        found.update(p for e in paths if (p := f"{folder}/{e}") in tests)
+    return frozenset(found)
+
+
 def enumerate_tree(root: Path) -> Inventory:
     """Walk `root` and classify every regular file under it (`04` §3).
 
@@ -727,12 +773,20 @@ def enumerate_tree(root: Path) -> Inventory:
     # it is what lets the traversal stay unordered and therefore streaming; the
     # list is bounded by MAX_FILES, so this sort is too.
     records.sort(key=lambda r: r.path.split("/"))
+    if nested := _nested_entry_files(root, records):
+        declared |= nested
+        records = [
+            replace(r, role=_role_of(Path(r.path), r.language, declared))
+            if r.path in nested else r
+            for r in records
+        ]
 
     manifest = next((f for f in records if f.role is Role.MCP_MANIFEST), None)
     return Inventory(
         files=tuple(records),
         mcp_manifest=manifest,
         entry_points=entry_points,
+        entry_files=declared,
         total_bytes=total,
         skipped=skipped,
         truncated=truncated,

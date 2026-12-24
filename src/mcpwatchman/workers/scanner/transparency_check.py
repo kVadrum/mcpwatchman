@@ -436,6 +436,8 @@ def _unless_absent(
         "license": bool(inventory.by_role(Role.LICENSE)),
         "changelog": facts.changelog_path is not None,
         "security_contact": facts.security_path is not None,
+        # Either document can declare them, so a poor grade needs both read.
+        "declared_scopes": facts.readme_path is not None and inventory.mcp_manifest is not None,
     }.get(check.name, facts.readme_path is not None)
     if found or check.score is None or check.score == 100:
         return check

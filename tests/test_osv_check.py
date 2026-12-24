@@ -1434,3 +1434,14 @@ def test_deeply_nested_servers_cost_one_pass_over_the_files(
     started = time.perf_counter()
     assert oc.run_osv(tmp_path, inv).status is oc.OsvStatus.OK
     assert time.perf_counter() - started < 2
+
+
+@pytest.mark.parametrize(("spec", "is_server"), [
+    ("npm:@modelcontextprotocol/sdk@^1", True), ("npm:@modelcontextprotocol/sdk", True),
+    ("npm:fastmcp@3", True), ("npm:left-pad@1", False), ("^1", False),
+])
+def test_an_aliased_sdk_still_marks_the_server(
+    tmp_path: Path, spec: str, is_server: bool
+) -> None:
+    inv = _tree(tmp_path, {"s/package.json": json.dumps({"dependencies": {"sdk": spec}})})
+    assert ("s" in oc.other_projects(tmp_path, inv).servers) is is_server

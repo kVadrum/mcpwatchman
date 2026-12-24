@@ -1165,3 +1165,59 @@ def test_a_padded_worker_config_does_not_hide_the_worker(tmp_path: Path) -> None
     for size in (600_000, 1_200_000):
         (tmp_path / "wrangler.toml").write_text('main = "w.js"\n#' + "x" * size)
         assert _client_code(tmp_path).holds("w.js") is False
+
+
+@pytest.mark.parametrize("text", [
+    'import { chromium } from "playwright";\nawait p.evaluate(() => document.body);\nfetch(u);\n',
+    'export const f = (page, u) => { page.$eval("a", () => document.body); return fetch(u); };\n',
+    'import { JSDOM } from "jsdom";\nwindow.document;\nfetch(u);\n',
+    "// localStorage.x\nfetch(u);\n",
+    "/* document.body */ fetch(u);\n",
+])
+def test_a_server_that_drives_or_mentions_a_browser_is_not_a_page(
+    tmp_path: Path, text: str
+) -> None:
+    (tmp_path / "package.json").write_text("{}")
+    (tmp_path / "a.ts").write_text(text)
+    (tmp_path / "page.js").write_text("// a page\ndocument.body.append(1);\nfetch(u);\n")
+    code = _client_code(tmp_path)
+    assert code.holds("a.ts") is False
+    assert code.holds("page.js") is True
+
+
+def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
+    import time
+
+    started = time.perf_counter()
+    for text in ("/*" * 250_000, "/* *" * 125_000, "/" * 500_000, "\"\\\\" * 170_000,
+                 "`'\"" * 170_000, "\\" * 500_000, "page." * 100_000):
+        sc._without_comments(text)
+        sc._NODE_GLOBAL.search(text)
+    assert time.perf_counter() - started < 1
+
+
+@pytest.mark.parametrize("text", [
+    'fetch(u, {headers: {Accept: "*/*"}}); document.body.append(1);\n',
+    'i.accept = "image/*"; document.body.append(i); fetch(u);\n',
+    'fetch("https://api.x/" + q).then(r => document.body.append(r));\n',
+    "chrome.scripting.executeScript({}); document.body.append(1); fetch(u);\n",
+    "model.evaluate(x); document.body.append(1); fetch(u);\n",
+    'document.body.append("playwright-mcp"); fetch(u);\n',
+])
+def test_ordinary_page_code_is_still_read_as_a_page(tmp_path: Path, text: str) -> None:
+    (tmp_path / "package.json").write_text("{}")
+    (tmp_path / "a.js").write_text(text)
+    assert _client_code(tmp_path).holds("a.js") is True
+
+
+def test_a_web_project_still_owns_its_automation_and_aliased_sdk(tmp_path: Path) -> None:
+    for folder, deps in (("w", {"react-dom": "1"}),
+                         ("s", {"react-dom": "1", "sdk": "npm:@modelcontextprotocol/sdk@1"})):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "package.json").write_text(json.dumps({"dependencies": deps}))
+        (tmp_path / folder / "a.ts").write_text("fetch(u);\n")
+    (tmp_path / "w/drive.ts").write_text('import { chromium } from "playwright";\nfetch(u);\n')
+    code = _client_code(tmp_path)
+    assert code.holds("w/a.ts") is True
+    assert code.holds("w/drive.ts") is False
+    assert code.holds("s/a.ts") is False

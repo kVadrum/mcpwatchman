@@ -995,3 +995,11 @@ def test_a_detect_secrets_RUNTIME_failure_is_attributed_and_named_honestly(
 def test_a_private_network_switch_is_not_a_credential(name: str, is_credential: bool) -> None:
     found = ac._env_credential_names(f"const x = process.env.{name};")
     assert found == ((name,) if is_credential else ())
+
+
+def test_a_key_in_test_code_is_not_denied_beside_its_own_listing() -> None:
+    found = ac.SecretFinding(path="tests/a.js", line=1, kind="AWS Access Key")
+    said = ac._secret_handling([found], "x = 1", "").evidence
+    assert said[0].startswith("no committed credential found outside test code,")
+    assert "AWS Access Key at tests/a.js:1" in said[1]
+    assert "outside test code" not in ac._secret_handling([], "x = 1", "").evidence[0]
