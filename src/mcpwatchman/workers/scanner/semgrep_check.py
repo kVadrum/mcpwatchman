@@ -192,10 +192,10 @@ _JS_COMMENT = re.compile(
     rf"|//[^{_EOL}]*+|/\*(?:[^*]|\*(?!/))*+(?:\*/)?",
     re.DOTALL,
 )
-# What may still be a comment the pattern above misread, or a string's tail: a `//`
-# that starts or continues no URL, and a `/*` with nothing joined to its left.
+# What may still be a comment the pattern above misread: a `//` that continues no
+# URL, and a `/*` with nothing joined to its left.
 _MAYBE_COMMENT = re.compile(
-    rf"(?<!:)(?<![\s(=,:\[{{+?][\"'`])//[^{_EOL}]*+|(?<![^\s{{}};])/\*(?:[^*]|\*(?!/))*+(?:\*/)?"
+    rf"(?<!:)//[^{_EOL}]*+|(?<![^\s{{}};])/\*(?:[^*]|\*(?!/))*+(?:\*/)?"
 )
 # A whole `//` line. One holding `${` may be a template's text and one holding
 # `*/` a block comment's end, and either can run what follows.
@@ -208,9 +208,33 @@ def _drop_comments(text: str) -> str:
     return _JS_COMMENT.sub(lambda m: m["kept"] or " ", text)
 
 
+_PLACEHOLDER = re.compile(r"\$\{([^{}]*)\}")
+
+
+def _bare(m: re.Match[str]) -> str:
+    """One match of `_JS_COMMENT` as browser evidence sees it.
+
+    A string that names `document.body` runs nothing, so only a template's
+    placeholders stay. A misread quote may have taken in a comment's opening: one
+    still open where the string ends is put back, to drop what follows. What
+    matched as a regex literal stays, since JSX text can look like one and end on
+    a comment's `/`.
+    """
+    kept = m["kept"]
+    if not kept:
+        return " "
+    if kept[0] not in "\"'`":
+        return kept
+    placeholders = _PLACEHOLDER.findall(kept) if kept[0] == "`" else ()
+    code = " ".join(_JS_COMMENT.sub(_bare, p) for p in placeholders)
+    # From 2: a string that opens with `//` is a URL.
+    opened = (c[0][:2] for c in _MAYBE_COMMENT.finditer(kept, 2) if c.end() == len(kept))
+    return f'"" {code} {"".join(opened)}'
+
+
 def _surely_code(text: str) -> str:
     """For browser evidence: everything that may be a comment is dropped."""
-    return _MAYBE_COMMENT.sub(" ", _drop_comments(text))
+    return _MAYBE_COMMENT.sub(" ", _JS_COMMENT.sub(_bare, text))
 
 
 def _maybe_code(text: str) -> str:
@@ -237,7 +261,7 @@ _SERVER_RUNTIMES = frozenset({
 _HONO_IMPORT = re.compile(
     r"\bimport\b((?:(?!\bimport\b)[^;\"']){1,500}?)\bfrom\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']"
 )
-_CLAUSE_COMMENT = re.compile(rf"/\*.*?\*/|//[^{_EOL}]*", re.DOTALL)
+_CLAUSE_COMMENT = re.compile(rf"/\*.*?\*/|//[^{_EOL}]*|\ufeff", re.DOTALL)
 _HONO_REQUIRE = re.compile(r"\brequire\(\s{0,50}[\"']hono(/[\w./-]{1,100})?[\"']")
 # These run in a page. `hono/jsx-renderer` is server middleware.
 _HONO_IN_A_PAGE = ("/client", "/jsx", "/jsx/dom")
@@ -262,11 +286,12 @@ def _imports_hono_server(text: str) -> bool:
         return False
     for clause, module in _HONO_IMPORT.findall(text):
         # An import clause holds no literal, so a comment in it is a comment.
+        # U+FEFF is whitespace to JavaScript and not to `re`.
         clause = _CLAUSE_COMMENT.sub(" ", clause).strip()
         if module in _HONO_IN_A_PAGE or re.match(r"type(?:\s+\w|\s*[{*])", clause):
             continue
         names = [n.strip() for n in clause.removeprefix("{").removesuffix("}").split(",")]
-        if not all(re.match(r"type\s+(?!as\s)", n) for n in names if n):
+        if not all(re.match(r"type\s++(?!as\s)", n) for n in names if n):
             return True
     return any(m not in _HONO_IN_A_PAGE for m in _HONO_REQUIRE.findall(text))
 

@@ -1193,7 +1193,8 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
                  "/* *" * 125_000, "/" * 500_000, "\"\\\\" * 170_000,
                  "`'\"" * 170_000, "\\" * 500_000, "page." * 100_000, "=/[" * 170_000,
                  "=/a[" * 125_000, "( " * 250_000, "=/\\" * 170_000, "return /" * 60_000,
-                 "(" + " " * 500_000, "*/ /*" * 100_000):
+                 "(" + " " * 500_000,
+                 "`${" * 120_000, "`${a}" * 100_000, "' //" * 120_000, "*/ /*" * 100_000):
         sc._surely_code(text)
         sc._maybe_code(text)
         sc._maybe_code(text.replace(" ", "\n"))
@@ -1212,6 +1213,8 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
     '// import { chromium } from "playwright";\ndocument.body.append(1); fetch(u);\n',
     "const r = /[/*?]/; document.body.append(1); fetch(u);\n",
     'const u = "//cdn.example/"; document.body.append(1); fetch(u);\n',
+    "fetch(u, {headers: {A: `Bearer ${localStorage.getItem('token')}`}});\n",
+    "fetch(`/api?next=${window.location.pathname}`);\n",
     "s.split(/[/*]/); document.body.append(1); fetch(u); /* end */\n",
     "x => { return /\\/*/.test(x) }; document.body.append(1); fetch(u); /* end */\n",
 ])
@@ -1272,6 +1275,13 @@ def test_no_misread_comment_hides_a_server_import(
     "const a = <p>don't</p>; // document.body\nfetch(u);\n",
     "fetch(u);\n/* cut off here: document.body.append(1)",
     "const a = <p>Don't</p>, k = \"x\"//document.body\nfetch(u);\n",
+    "const a = <p>Don't</p>, k = \"x \"// document.body\nfetch(u);\n",
+    'const s = "//cdn.example/document.body.js";\nfetch(u);\n',
+    'const s = "uses document.body";\nfetch(u);\n',
+    "const s = `uses document.body ${x ? 'document.body' : 1 /* document.body */}`;\nfetch(u);\n",
+    "const a = <p>Don't</p>; // it's in document.body\nfetch(u);\n",
+    "const a = <p>Don't {/* it's document.body */}</p>;\nfetch(u);\n",
+    "const a = `<b>${x ? `<p>don't</p>` : ''}\n</b>`;\n/** Uses `document.body`. */\nfetch(u);\n",
     "const a = <p>don't</p>; /* document.body */\nfetch(u);\n",
     "const a = <p>Path: /x {/* document.body */}</p>;\nfetch(u);\n",
     "const a = `<b>${x ? `<p>don't</p>` : ''}\n</b>`;\n/** Uses document.body. */\nfetch(u);\n",
@@ -1327,6 +1337,7 @@ def test_no_server_pattern_matches_across_the_two_readings() -> None:
     ("type { Context }", False), ("type Hono", False), ("type * as h", False),
     ("{ type Context, type Env }", False), ("{ type Context, Hono }", True),
     ("type", True), ("type, { Hono }", True), ("{ type as T }", True), ("typed", True),
+    ("{ type/* alias */ as T }", True), ("{ type   as T }", True), ("type\ufeff{ Context }", False),
 ])
 def test_a_type_import_is_told_from_an_import_named_type(clause: str, runs: bool) -> None:
     assert sc._imports_hono_server(f'import {clause} from "hono";') is runs
