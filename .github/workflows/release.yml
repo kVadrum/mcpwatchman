@@ -15,6 +15,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # `python -m` and `python -c` otherwise import from the checkout first, so a
+      # `build.py` in the repo would write the wheel in place of the locked one.
+      PYTHONSAFEPATH: "1"
     permissions:
       contents: read
     steps:

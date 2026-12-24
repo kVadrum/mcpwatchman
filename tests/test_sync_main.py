@@ -161,11 +161,22 @@ def test_an_ordinary_sync_carries_no_gate_warning(repo: Repo) -> None:
     assert "Changes the sync" not in repo.page()
 
 
-@pytest.mark.parametrize("path", ["ops/sync_main.py", "requirements/build.txt"])
+@pytest.mark.parametrize("path", [
+    "ops/sync_main.py", "requirements/build.txt", "hatch.toml"])
 def test_the_page_warns_about_code_that_guards_a_sync_or_release(repo: Repo, path: str) -> None:
     repo.commit("1.1.0", "chore: helper", extra=path)
     repo.publish_dev()
     assert f"\n{path}\n" in repo.page()
+
+
+@pytest.mark.parametrize("table", ["build-system]\nrequires = []",
+                                   "tool.hatch.build]\nskip = true"])
+def test_the_page_warns_when_the_wheel_is_built_differently(repo: Repo, table: str) -> None:
+    with (repo.tree / "pyproject.toml").open("a") as handle:
+        handle.write(f"[{table}\n")
+    repo.git("commit", "-qam", "chore: packaging")
+    repo.publish_dev()
+    assert "\npyproject.toml (how the wheel is built)\n" in repo.page()
 
 
 @pytest.mark.parametrize("brk", ["\r", "\x0b", "\x0c", "\x1c", "\x85", "\u2028", "\u2029"])
@@ -267,7 +278,9 @@ def test_a_ci_answer_that_is_not_json_is_refused(repo: Repo) -> None:
 
 @pytest.mark.parametrize(("version", "because"), [
     ("1.2.0rc1", "not an X.Y.Z version"),
-    ('1.2.0"\nversion = "1.2.0', "no readable version"),
+    ("1.02.0", "not an X.Y.Z version"),
+    ("1.\u0662.0", "not an X.Y.Z version"),
+    ('1.2.0"\nversion = "1.2.0', "is not readable"),
     ("0.9.0", "goes back"),
 ])
 def test_a_version_that_cannot_be_released_is_refused(
@@ -275,6 +288,46 @@ def test_a_version_that_cannot_be_released_is_refused(
     bad = repo.commit(version, "bad version", init=version.split('"')[0])
     repo.publish_dev()
     repo.refused(bad, because=because)
+
+
+def test_a_manifest_without_a_version_is_refused(repo: Repo) -> None:
+    (repo.tree / "pyproject.toml").write_text("[project]\n")
+    repo.git("commit", "-qam", "no version")
+    repo.publish_dev()
+    repo.refused(repo.git("rev-parse", "dev"), because="no readable version")
+
+
+@pytest.mark.parametrize("path", ["pyproject.toml", "src/mcpwatchman/__init__.py"])
+def test_a_symlinked_version_file_is_refused(repo: Repo, path: str) -> None:
+    """The link's target text would be read here, and the file behind it by the build."""
+    file = repo.tree / path
+    text = file.read_text()
+    file.unlink()
+    file.symlink_to(text + "#")
+    repo.git("commit", "-qam", "chore: tidy")
+    repo.publish_dev()
+    repo.refused(repo.git("rev-parse", "dev"), because=f"{path} at")
+
+
+def test_the_version_is_read_exactly_as_the_release_reads_it(repo: Repo) -> None:
+    pattern = SCRIPT.read_text().split("INIT_VERSION = re.compile(r'")[1].split("')")[0]
+    release = (WORKFLOWS / "release.yml").read_text()
+    assert f"re.search(r'{pattern}'" in release.replace('\\"', '"')
+    (repo.tree / "src/mcpwatchman/__init__.py").write_text(
+        '# was __version__ = "1.0.0"\n__version__ = "1.1.0"\n')
+    repo.git("commit", "-qam", "a comment the release would read first")
+    repo.publish_dev()
+    repo.refused(repo.git("rev-parse", "dev"), because="versions disagree")
+
+
+def test_a_tag_pushed_before_main_got_there_is_refused(repo: Repo) -> None:
+    """release.yml refused it, and a sync that kept it would never publish."""
+    repo.git("tag", "v1.1.0", repo.tip)
+    repo.git("push", "-q", "origin", "v1.1.0")
+    repo.refused(repo.tip, because="already names")
+    later = repo.commit("1.1.0", "test: only a test")
+    repo.publish_dev()
+    repo.refused(later, because="already names")
 
 
 def test_a_tag_on_an_earlier_commit_of_another_version_is_refused(repo: Repo) -> None:
@@ -325,6 +378,19 @@ def test_a_tag_the_page_did_not_name_is_never_created(repo: Repo, promised: str)
     rc, out = repo.run("push", repo.tip, "--tag", promised)
     assert rc == 1 and "the page said tag" in out, out
     assert repo.refs() == before
+
+
+def test_main_moving_during_the_push_stops_it(repo: Repo) -> None:
+    """To a commit still below the approved one, which a plain push would accept."""
+    later = repo.commit("1.1.0", "third")
+    repo.publish_dev()
+    wrapper = repo.root / "bin/git"
+    wrapper.write_text(f'#!/bin/sh\n[ "$1" = push ] && '
+                       f'"{GIT}" push -q origin {repo.tip}:refs/heads/main\nexec "{GIT}" "$@"\n')
+    wrapper.chmod(0o755)
+    rc, out = repo.run("push", later, "--tag", "v1.1.0")
+    assert rc == 1 and "git push failed" in out, out
+    assert repo.main() == repo.tip and "v1.1.0" not in repo.refs()
 
 
 def test_the_token_reaches_git_only_through_its_environment(repo: Repo) -> None:
@@ -391,6 +457,10 @@ def test_a_synced_module_cannot_run_in_place_of_the_standard_library() -> None:
 def test_sync_can_only_be_started_by_hand() -> None:
     # YAML 1.1 reads the bare key `on` as True.
     assert list(_workflow("sync.yml")[True]) == ["workflow_dispatch"]  # type: ignore[index]
+
+
+def test_the_release_build_never_imports_from_the_checkout() -> None:
+    assert _workflow("release.yml")["jobs"]["build"]["env"] == {"PYTHONSAFEPATH": "1"}
 
 
 def test_publishing_to_pypi_goes_through_its_environment() -> None:

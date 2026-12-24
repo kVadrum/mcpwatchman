@@ -28,17 +28,21 @@ import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 SHA = re.compile(r"[0-9a-f]{40}")
-VERSION = re.compile(r"\d+\.\d+\.\d+")
-INIT_VERSION = re.compile(r'^__version__ = "([^"]+)"$', re.MULTILINE)
+# No leading zeroes: the wheel's name drops them, and release.yml then refuses it.
+VERSION = re.compile(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}")
+# release.yml's own search, character for character: where the two read a file
+# differently, `main` moves and then the release fails.
+INIT_VERSION = re.compile(r'__version__ = "([^"]+)"')
 GIT = shutil.which("git") or "git"
 GH = shutil.which("gh") or "gh"
 SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
 
 # Code that decides or performs a sync or a release. The approval page names
 # any of it that changes, because the next sync runs under the changed copy.
-GATE_PATHS = (".github/", "ops/sync_main.py", "requirements/build.txt")
+GATE_PATHS = (".github/", "ops/sync_main.py", "requirements/build.txt", "hatch.toml")
 # GitHub drops a job summary over 1 MiB and leaves the job green, so the operator
 # would approve a blank page. Two lists at these limits stay under it.
 MAX_LISTED = 500
@@ -54,7 +58,7 @@ class Plan:
     base: str
     commit: str
     version: str
-    #: The tag to create, or None when `v<version>` already names an older commit.
+    #: The tag to create, or None when `v<version>` already names a commit on `main`.
     tag: str | None
 
 
@@ -82,14 +86,35 @@ def is_ancestor(older: str, newer: str) -> bool:
     return done.returncode == 0
 
 
+def file_at(commit: str, path: str) -> str:
+    """Regular files only. For a symlink git returns the link's target as text,
+    which can itself be valid TOML, while a build reads the file it points to."""
+    if not git("ls-tree", commit, "--", path).startswith("100"):
+        raise RefusedError(f"{path} at {commit[:9]} is not a regular file")
+    return git("show", f"{commit}:{path}")
+
+
+def manifest_at(commit: str) -> dict[str, Any]:
+    try:
+        return tomllib.loads(file_at(commit, "pyproject.toml"))
+    except tomllib.TOMLDecodeError as exc:
+        raise RefusedError(f"pyproject.toml at {commit[:9]} is not readable") from exc
+
+
+def build_config(commit: str) -> tuple[Any, Any]:
+    """What decides the contents of the wheel PyPI receives."""
+    manifest = manifest_at(commit)
+    return manifest.get("build-system"), manifest.get("tool", {}).get("hatch")
+
+
 def version_at(commit: str) -> str:
     """The version `commit` declares. Both files, because release.yml refuses a
     tag they disagree on, and by then `main` has moved."""
     try:
-        project = tomllib.loads(git("show", f"{commit}:pyproject.toml"))["project"]["version"]
-    except (tomllib.TOMLDecodeError, KeyError, TypeError) as exc:
+        project = manifest_at(commit)["project"]["version"]
+    except (KeyError, TypeError) as exc:
         raise RefusedError(f"pyproject.toml at {commit[:9]} has no readable version") from exc
-    found = INIT_VERSION.search(git("show", f"{commit}:src/mcpwatchman/__init__.py"))
+    found = INIT_VERSION.search(file_at(commit, "src/mcpwatchman/__init__.py"))
     if found is None or found[1] != project:
         raise RefusedError(f"versions disagree at {commit[:9]}: pyproject.toml says {project}, "
                            f"__init__.py says {found[1] if found else 'nothing readable'}")
@@ -102,16 +127,18 @@ def ordered(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in version.split("."))
 
 
-def tag_for(commit: str, version: str) -> str | None:
-    """The tag this sync creates. A range that never bumped keeps the tag it has."""
+def tag_for(base: str, version: str) -> str | None:
+    """The tag this sync creates. A range that never bumped keeps the tag it has,
+    if `main` already holds it: one pushed from `dev` was refused by release.yml,
+    and keeping it would move `main` with no release to follow."""
     tag = f"v{version}"
     if not git("tag", "--list", tag):
         return tag
     tagged = git("rev-parse", f"refs/tags/{tag}^{{commit}}")
-    if is_ancestor(tagged, commit) and version_at(tagged) == version:
+    if is_ancestor(tagged, base) and version_at(tagged) == version:
         return None
-    raise RefusedError(f"{tag} already names {tagged[:9]}, which is not an earlier commit "
-                       f"of this version; bump the version")
+    raise RefusedError(f"{tag} already names {tagged[:9]}, which is not a commit "
+                       "of this version on main; bump the version")
 
 
 def require_green_ci(commit: str) -> None:
@@ -162,7 +189,7 @@ def verify(commit: str) -> Plan:
     version, current = version_at(commit), version_at(base)
     if ordered(version) < ordered(current):
         raise RefusedError(f"the version goes back, from {current} to {version}")
-    tag = tag_for(commit, version)
+    tag = tag_for(base, version)
     require_green_ci(commit)
     return Plan(base, commit, version, tag)
 
@@ -185,6 +212,8 @@ def describe(plan: Plan) -> str:
     span = f"{plan.base}..{plan.commit}"
     commits = git("log", "-z", "--format=%h %s", span)
     gates = git("diff", "-z", "--name-only", plan.base, plan.commit, "--", *GATE_PATHS)
+    if build_config(plan.base) != build_config(plan.commit):
+        gates += "\0pyproject.toml (how the wheel is built)"
     url = f"{SERVER}/{setting('GITHUB_REPOSITORY')}/compare/{plan.base}...{plan.commit}"
     tag = (f"creates `{plan.tag}`, which **publishes to PyPI**" if plan.tag
            else f"none: `v{plan.version}` already names an earlier commit of this version")
@@ -198,7 +227,9 @@ def describe(plan: Plan) -> str:
 
 
 def push(plan: Plan) -> None:
-    """`main` and the tag together or not at all, and never by force."""
+    """`main` and the tag together or not at all, and only from the `main` on the
+    page: a plain push would also land on one that moved part of the way since. The
+    lease forces nothing, because `verify` proved the commit descends from it."""
     # The token travels in the environment: an argument shows in the process list.
     basic = base64.b64encode(f"x-access-token:{setting('APP_TOKEN')}".encode()).decode()
     env = {**os.environ, "GIT_CONFIG_COUNT": "1",
@@ -213,7 +244,8 @@ def push(plan: Plan) -> None:
         git("tag", "-a", plan.tag, plan.commit, "-m", plan.tag,
             env={**os.environ, "GIT_COMMITTER_NAME": actor, "GIT_COMMITTER_EMAIL": email})
         refs.append(f"refs/tags/{plan.tag}")
-    git("push", "--atomic", "origin", *refs, env=env)
+    git("push", "--atomic", f"--force-with-lease=refs/heads/main:{plan.base}", "origin", *refs,
+        env=env)
 
 
 def append(variable: str, text: str) -> None:
