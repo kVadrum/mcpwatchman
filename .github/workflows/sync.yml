@@ -1,0 +1,77 @@
+name: sync
+
+# Moves `main` to a commit of `dev` and tags it, after the operator approves on
+# this run's page. Start it from `main` with the full commit id:
+#
+#   gh workflow run sync.yml --ref main -f commit=<40 hex>
+#
+# What holds the gate is the `main-sync` environment's settings, not this file:
+# a required reviewer, no administrator bypass, and `main` as its only branch,
+# so another branch's edited copy of this workflow gets neither secret nor
+# approval. Without those settings there is no App key either, and the second
+# job fails before it can push.
+run-name: sync ${{ inputs.commit }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full id of the dev commit that main moves to
+        required: true
+        type: string
+
+permissions: {}
+
+# A newer request replaces one still waiting for approval. Cancelling is safe at
+# any moment: the push is one atomic step.
+concurrency:
+  group: sync
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read  # CI's result on the commit
+    outputs:
+      base: ${{ steps.check.outputs.base }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        run: python3 ops/sync_main.py check "$COMMIT"
+        env:
+          COMMIT: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+
+  push:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: main-sync
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The App's token, not this job's own: GitHub starts no workflow for a push
+      # made with GITHUB_TOKEN, so the tag would never reach release.yml.
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          # GitHub can refuse an App's push that changes .github/workflows without it.
+          permission-workflows: write
+      - run: python3 ops/sync_main.py push "$COMMIT" --base "$BASE"
+        env:
+          COMMIT: ${{ inputs.commit }}
+          BASE: ${{ needs.check.outputs.base }}
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}

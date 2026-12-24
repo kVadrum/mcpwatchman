@@ -69,6 +69,10 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
+    # Must be on `main` BEFORE PyPI's publisher is set to require it: PyPI takes
+    # a job that names an environment when the publisher names none, and refuses
+    # the reverse.
+    environment: pypi
     permissions:
       id-token: write
     # Actions are pinned to commit SHAs, not tags: a tag is mutable, and any
