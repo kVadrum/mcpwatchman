@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import shlex
 import shutil
 import subprocess
 from pathlib import Path
@@ -162,11 +163,12 @@ def test_a_manifest_git_cannot_read_fails_the_build(checkout: Checkout, tmp_path
     broken = tmp_path / "bin" / "git"
     broken.parent.mkdir()
     broken.write_text('#!/bin/sh\ncase " $* " in *" cat-file "*) exit 128 ;; esac\n'
-                      f'exec {GIT} "$@"\n')
+                      f'exec {shlex.quote(GIT)} "$@"\n')
     broken.chmod(0o755)
     rc, out = checkout.build(PATH=f"{broken.parent}:{os.environ['PATH']}")
     assert rc == 1, out
-    assert "REFUSED" in out and checkout.data == OWN
+    assert "REFUSED" in out and "cat-file" in out, out
+    assert checkout.data == OWN
 
 
 @pytest.mark.parametrize("manifest", ["not json", "null", '{"main_commit": null}', "{}"])
