@@ -177,17 +177,37 @@ _NODE_GLOBAL = re.compile(
     r"|(?:[pP]age|[fF]rame|[lL]ocator|[dD]river)"
     r"\.(?:evaluate|evaluateHandle|evaluateAll|\$\$?eval|addInitScript|executeScript)\("
 )
-# A comment names nothing the file runs. Strings are matched first and kept, so
-# the `/*` in `"image/*"` and the `//` in a URL open no comment.
+# A comment names nothing the file runs. Strings and regex literals are matched
+# first and kept, so the `/*` in `"image/*"` or `/[/*]/` opens no comment. One
+# that never closes is kept too: it was not a comment. Every alternative runs on
+# to its end or the line's, so no text is read twice.
 _JS_COMMENT = re.compile(
-    r"(\"(?:[^\"\\\n]|\\.)*+\"?|'(?:[^'\\\n]|\\.)*+'?|`(?:[^`\\]|\\.)*+`?)"
-    r"|//[^\n]*+|/\*(?:[^*]|\*(?!/))*+(?:\*/)?",
+    r"(?P<kept>\"(?:[^\"\\\n]|\\.)*+\"?|'(?:[^'\\\n]|\\.)*+'?|`(?:[^`\\]|\\.)*+`?"
+    r"|(?:=>|[(,=:\[!&|?{;]|\breturn\b)\s*+/(?![/*])"
+    r"(?:[^\\/\[\n]|\\[^\n]|\[(?:[^\]\\\n]|\\[^\n])*+\]?)*+/?"
+    r"|/\*(?:[^*]|\*(?!/))*+\Z)"
+    r"|//[^\n]*+|/\*(?:[^*]|\*(?!/))*+\*/",
     re.DOTALL,
 )
 
 
+# Only a comment that starts its line. Telling every regex literal, JSX text and
+# nested template from a comment takes a parser, and a misread one can swallow
+# the code after it. So this decides what SERVER evidence is read: losing that
+# would stop a server's finding deducting.
+_COMMENT_LINE = re.compile(
+    r"^[ \t]*+(?://[^\n]*+|/\*(?:[^*]|\*(?!/))*+(?:\*/|(?P<kept>\Z)))", re.MULTILINE
+)
+
+
 def _without_comments(text: str) -> str:
-    return _JS_COMMENT.sub(lambda m: m[1] or " ", text)
+    """For browser evidence: losing some keeps the finding deducting."""
+    return _JS_COMMENT.sub(lambda m: m["kept"] or " ", text)
+
+
+def _without_comment_lines(text: str) -> str:
+    """For server evidence."""
+    return _COMMENT_LINE.sub(lambda m: " " if m["kept"] is None else m[0], text)
 
 
 _CLIENT_FRAMEWORKS = frozenset({"react-native", "expo", "react-dom", "vue", "svelte"})
@@ -314,7 +334,10 @@ class _ClientCode:
             elif f.language in (Language.JAVASCRIPT, Language.TYPESCRIPT):
                 inside = f.path if project == "." else f.path.removeprefix(project + "/")
                 hosted = inside.startswith(_FUNCTION_DIRS)
-                text = read_text(self._root, f.path) if hosted or uses_hono else ""
+                text = (
+                    _without_comment_lines(read_text(self._root, f.path))
+                    if hosted or uses_hono else ""
+                )
                 if (hosted and _HANDLER.search(text)) or _imports_hono_server(text):
                     return True
         return False
@@ -328,7 +351,7 @@ class _ClientCode:
         as the server's. The finding stays listed either way.
         """
         if rel not in self._files:
-            text = read_text(self._root, rel)
+            text = _without_comment_lines(read_text(self._root, rel))
             self._files[rel] = not (
                 _SERVER_IMPORT.search(text) or _imports_hono_server(text)
             ) and (

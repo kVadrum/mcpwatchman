@@ -934,3 +934,18 @@ def test_nested_manifests_share_one_reading_budget(tmp_path: Path, monkeypatch) 
     # A project with no test-named file is never read, so it costs nothing.
     monkeypatch.setattr(inventory, "NESTED_MANIFEST_BYTES", 80)
     assert len(enumerate_tree(tmp_path).entry_files) == 3
+
+
+def test_a_manifest_too_large_to_parse_costs_the_others_nothing(
+    tmp_path: Path, monkeypatch
+) -> None:
+    monkeypatch.setattr(inventory, "MANIFEST_MAX_BYTES", 100)
+    monkeypatch.setattr(inventory, "NESTED_MANIFEST_BYTES", 150)
+    for name, padding in (("a", 90), ("b", 60), ("c", 60), ("d", 1)):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "package.json").write_text(
+            '{"bin": "run-smoke.js", "x": "' + "y" * padding + '"}'
+        )
+        (tmp_path / name / "run-smoke.js").write_text("run()")
+    # `a` is never parsed, `c` no longer fits, and neither stops the walk.
+    assert enumerate_tree(tmp_path).entry_files == {"b/run-smoke.js", "d/run-smoke.js"}

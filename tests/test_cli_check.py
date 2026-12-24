@@ -237,7 +237,7 @@ _BRANCH = (
 
 
 @pytest.mark.parametrize(("record", "token", "words"), [
-    ({"ref_matched_version": False}, "source=default-branch", "No tag matched this version"),
+    ({"ref_matched_version": False}, "source=default-branch", "the source read is"),
     ({"reason": _BRANCH}, "code_source=default-branch", "Code Safety describes the"),
     ({"reason": "scored on the declared repository at version 1.2.0, because x"},
      "code_source=repository", "read from the repository, not the package"),

@@ -595,8 +595,9 @@ def _nested_entry_files(root: Path, records: list[FileRecord]) -> frozenset[str]
 
     A manifest that is itself in a test tree declares a fixture, not a program.
     Only files that exist are kept, so what this holds is bounded by the tree,
-    and only projects holding a file named like a test are read. Reading stops
-    at `NESTED_MANIFEST_BYTES`: past it, a file keeps the role its name gives.
+    and only projects holding a file named like a test are read. A project that
+    does not fit in what is left of `NESTED_MANIFEST_BYTES` is passed over, and
+    its files keep the role their names give.
     """
     tests = {r.path for r in records if r.role is Role.TEST}
     if not tests:
@@ -606,13 +607,16 @@ def _nested_entry_files(root: Path, records: list[FileRecord]) -> frozenset[str]
     folders: dict[str, int] = {}
     for r in records:
         folder, _, name = r.path.rpartition("/")
-        if name in ("package.json", "pyproject.toml") and folder in above and r.path not in tests:
+        if (
+            name in ("package.json", "pyproject.toml") and folder in above
+            and r.path not in tests and r.size_bytes <= MANIFEST_MAX_BYTES  # else never parsed
+        ):
             folders[folder] = folders.get(folder, 0) + r.size_bytes
     budget = NESTED_MANIFEST_BYTES
     for folder, size in folders.items():
+        if size > budget:
+            continue
         budget -= size
-        if budget < 0:
-            break
         paths = entry_paths(_entry_points(root / folder))
         found.update(p for e in paths if (p := f"{folder}/{e}") in tests)
     return frozenset(found)

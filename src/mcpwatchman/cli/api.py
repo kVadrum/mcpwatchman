@@ -149,10 +149,10 @@ FROM_BRANCH = "the repository's default branch was read"
 
 
 def source_notes(data: dict[str, Any]) -> list[tuple[str, str]]:
-    """(compact token, sentence) for each score not measured on the release named."""
+    """(compact token, sentence) when source was not read from the release named."""
     if data.get("ref_matched_version") is False:
         return [("source=default-branch",
-                 "No tag matched this version: the scores describe the repository's "
+                 "No tag matched this version: the source read is the repository's "
                  "default branch, not necessarily the release.")]
     code = (data.get("axes") or {}).get("code_safety") or {}
     reason = str(code.get("reason") or "")

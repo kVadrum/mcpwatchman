@@ -1189,9 +1189,14 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
     import time
 
     started = time.perf_counter()
-    for text in ("/*" * 250_000, "/* *" * 125_000, "/" * 500_000, "\"\\\\" * 170_000,
-                 "`'\"" * 170_000, "\\" * 500_000, "page." * 100_000):
+    for text in ("/*" * 250_000, "/* " * 20_000,
+                 "/* *" * 125_000, "/" * 500_000, "\"\\\\" * 170_000,
+                 "`'\"" * 170_000, "\\" * 500_000, "page." * 100_000, "=/[" * 170_000,
+                 "=/a[" * 125_000, "( " * 250_000, "=/\\" * 170_000, "return /" * 60_000,
+                 "(" + " " * 500_000, "*/ /*" * 100_000):
         sc._without_comments(text)
+        sc._without_comment_lines(text)
+        sc._without_comment_lines(text.replace(" ", "\n"))
         sc._NODE_GLOBAL.search(text)
     assert time.perf_counter() - started < 1
 
@@ -1203,6 +1208,12 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
     "chrome.scripting.executeScript({}); document.body.append(1); fetch(u);\n",
     "model.evaluate(x); document.body.append(1); fetch(u);\n",
     'document.body.append("playwright-mcp"); fetch(u);\n',
+    '// import { chromium } from "playwright";\ndocument.body.append(1); fetch(u);\n',
+    '/* require("express") process.env */ document.body.append(1); fetch(u);\n',
+    "const r = /[/*?]/; document.body.append(1); fetch(u);\n",
+    "s.split(/[/*]/); document.body.append(1); fetch(u); /* end */\n",
+    "x => { return /\\/*/.test(x) }; document.body.append(1); fetch(u); /* end */\n",
+    "a /* never closed\ndocument.body.append(1); fetch(u);\n",
 ])
 def test_ordinary_page_code_is_still_read_as_a_page(tmp_path: Path, text: str) -> None:
     (tmp_path / "package.json").write_text("{}")
@@ -1221,3 +1232,40 @@ def test_a_web_project_still_owns_its_automation_and_aliased_sdk(tmp_path: Path)
     assert code.holds("w/a.ts") is True
     assert code.holds("w/drive.ts") is False
     assert code.holds("s/a.ts") is False
+
+
+def test_a_commented_out_server_import_does_not_make_a_project_a_server(tmp_path: Path) -> None:
+    deps = {"dependencies": {"react-dom": "1", "hono": "4"}}
+    (tmp_path / "package.json").write_text(json.dumps(deps))
+    (tmp_path / "a.ts").write_text('// import { Hono } from "hono";\nfetch(u);\n')
+    assert _client_code(tmp_path).holds("a.ts") is True
+    (tmp_path / "b.ts").write_text('import { Hono } from "hono";\n')
+    assert _client_code(tmp_path).holds("a.ts") is False
+
+
+@pytest.mark.parametrize("text", [
+    "const P = [\n  // path segment\n  /^[^/*]+$/,\n];\n{SERVER}\n/* end */\n{PAGE}\n",
+    "if (x) /[/*]/.test(u);\n{SERVER}\n/* end */\n{PAGE}\n",
+    "const a = <p>Match src/*.ts</p>;\n{SERVER}\n/* end */\n{PAGE}\n",
+    "const a = `${b ? `src/*` : 1}`;\n{SERVER}\n/* end */\n{PAGE}\n",
+    "if(a)/^https?:\\/\\//.test(u);{SERVER}\n{PAGE}\n",
+])
+@pytest.mark.parametrize("server", [
+    'const express = require("express");', 'import { chromium } from "playwright";',
+])
+def test_no_misread_comment_hides_a_server_import(
+    tmp_path: Path, text: str, server: str
+) -> None:
+    page = "document.body.append(1); fetch(u);"
+    (tmp_path / "package.json").write_text("{}")
+    (tmp_path / "a.js").write_text(text.replace("{SERVER}", server).replace("{PAGE}", page))
+    assert _client_code(tmp_path).holds("a.js") is False
+
+
+@pytest.mark.parametrize("text", [
+    "const a = <A b={c} />; // document.body\nfetch(u);\n", "{b}/2; // document.body\nfetch(u);\n",
+])
+def test_a_browser_global_in_a_trailing_comment_is_no_evidence(tmp_path: Path, text: str) -> None:
+    (tmp_path / "package.json").write_text("{}")
+    (tmp_path / "a.js").write_text(text)
+    assert _client_code(tmp_path).holds("a.js") is False
