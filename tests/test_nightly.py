@@ -2,10 +2,11 @@
 
 The nightly is a gate whose failure mode is reporting success while doing
 nothing, so each outcome is pinned by what the run DID — what reached
-`origin/dev`, whether a deploy was attempted — alongside its exit code and the
-line it logs. The world is small but real: a bare origin with `main` and `dev`,
-a clone running the committed script, `npm`/`npx` stubbed on PATH, and a stub
-scanner standing in for the 46-minute cohort run (`FAKE_SCAN` shapes it).
+`origin/dev` and `refs/data/published`, whether Cloudflare was asked to build —
+alongside its exit code and the line it logs. The world is small but real: a
+bare origin with `main` and `dev`, a clone running the committed script, `npm`
+and `curl` stubbed on PATH, and a stub scanner standing in for the 46-minute
+cohort run (`FAKE_SCAN` shapes it).
 """
 
 from __future__ import annotations
@@ -61,7 +62,8 @@ move = knobs.get("FAKE_MOVE")
 if move:
     d = tempfile.mkdtemp()
     run = lambda *c: subprocess.run(c, cwd=d, check=True, capture_output=True)
-    run("git", "clone", "-q", "-b", "dev", knobs["FAKE_ORIGIN"], ".")
+    branch = "main" if move == "main" else "dev"
+    run("git", "clone", "-q", "-b", branch, knobs["FAKE_ORIGIN"], ".")
     path, body = (("rules/_meta/changelog.md", "## 0.1.2 — moved\\n")
                   if move == "contract" else ("README.md", "moved\\n"))
     open(os.path.join(d, path), "w").write(body)
@@ -69,9 +71,74 @@ if move:
     # no git config, by design.
     run("git", "-c", "user.name=t", "-c", "user.email=t@example.invalid",
         "commit", "-qam", f"concurrent: {move}")
-    run("git", "push", "-q", "origin", "dev")
+    run("git", "push", "-q", "origin", branch)
 sys.exit(0)
 '''
+
+# `npm run build`: the one built file the nightly compares the live site with.
+NPM_STUB = '''\
+#!{python}
+import json, sys
+from pathlib import Path
+if sys.argv[1] == "run":
+    data = Path("src/data")
+    mono = data / "scans.json"
+    rows = (json.loads(mono.read_text()) if mono.exists()
+            else [json.loads(f.read_text()) for f in sorted((data / "reports").iterdir())])
+    out = Path("dist/api"); out.mkdir(parents=True, exist_ok=True)
+    (out / "index.json").write_text(json.dumps({{"servers": rows}}))
+'''
+
+# Cloudflare: a POST builds origin's `main` with the ref's data when its manifest
+# names that commit, else with main's own — `site/scripts/nightly-data.mjs`'s
+# rule, tested for real in test_nightly_data.py — and a GET serves the result.
+CURL_STUB = '''\
+#!{python}
+import json, os, subprocess, sys
+from pathlib import Path
+root = Path({root!r})
+def git(*a):
+    return subprocess.run(["git", "--git-dir", str(root / "origin.git"), *a],
+                          capture_output=True, text=True)
+with open(root / "curl.log", "a") as f:
+    f.write(json.dumps({{"argv": sys.argv, "env": dict(os.environ)}}) + "\\n")
+knobs = json.loads((root / "cloud.json").read_text()) if (root / "cloud.json").exists() else {{}}
+live = root / "live.json"
+if "POST" in sys.argv:
+    with open(root / "hook.log", "a") as f:
+        f.write(sys.stdin.read())
+    if knobs.get("refuse"):
+        print("404", end="")
+        print("curl: could not reach", (root / "hook.log").read_text(), file=sys.stderr)
+        sys.exit(22)
+    print("200", end="")
+    if knobs.get("build_fails"):
+        sys.exit(0)
+    if knobs.pop("sync_during_build", None):
+        (root / "cloud.json").write_text(json.dumps(knobs))
+        tree = git("rev-parse", "main^{{tree}}").stdout.strip()
+        new = git("-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                  "commit-tree", "-p", "main", "-m", "sync", tree).stdout.strip()
+        git("update-ref", "refs/heads/main", new)
+    ref, main = "refs/data/published", git("rev-parse", "main").stdout.strip()
+    manifest = git("show", ref + ":manifest.json")
+    ours = manifest.returncode == 0 and json.loads(manifest.stdout)["main_commit"] == main
+    base = (ref if ours else "main") + ":site/src/data/"
+    mono = git("show", base + "scans.json")
+    if mono.returncode == 0:
+        rows = json.loads(mono.stdout)
+    else:
+        names = git("ls-tree", "--name-only", base + "reports").stdout.split()
+        rows = [json.loads(git("show", base + "reports/" + n).stdout) for n in sorted(names)]
+    live.write_text(json.dumps({{"servers": rows}}))
+elif live.exists():
+    Path(sys.argv[sys.argv.index("--output") + 1]).write_text(live.read_text())
+else:
+    sys.exit(22)
+'''
+
+HOOK = "https://hooks.example.invalid/deploy/hook-sentinel"
+PUBLISHED = "refs/data/published"
 
 FILES = {
     "README.md": "fixture\n",
@@ -84,6 +151,9 @@ FILES = {
         "registry_state": "listed", "registry_note": "", "v": 1,
         "axes": {"maintenance": {"assessed_weight": "0"}},
     } for name in ("a", "b")]) + "\n",
+    "site/src/data/history.json": json.dumps(
+        {"schema": 1, "axes": list(AXES), "through": None, "drops": [], "servers": {}}) + "\n",
+    "site/package.json": '{"scripts": {"build": "node scripts/nightly-data.mjs && x"}}\n',
     "rules/_meta/changelog.md": "## 0.1.1 — fixture\n",
     "src/mcpwatchman/__init__.py": "",
     "src/mcpwatchman/cohort.py": "def systemic_staleness():\n    pass\n",
@@ -138,16 +208,37 @@ class World:
         return done.returncode, done.stdout + done.stderr
 
     @property
+    def hook_calls(self) -> int:
+        log = self.root / "hook.log"
+        return len(log.read_text().splitlines()) if log.exists() else 0
+
+    @property
     def deployed(self) -> bool:
-        return (self.root / "deployed").exists()
+        """Cloudflare was asked to build."""
+        return self.hook_calls > 0
+
+    def cloud(self, **knobs: bool) -> None:
+        (self.root / "cloud.json").write_text(json.dumps(knobs))
+
+    def curls(self) -> list[dict]:
+        return [json.loads(x) for x in (self.root / "curl.log").read_text().splitlines()]
+
+    def published(self) -> dict[str, dict] | None:
+        """Every file `refs/data/published` holds, or None when there is no ref."""
+        refs = self.git("--git-dir", str(self.origin), "for-each-ref", PUBLISHED)
+        if not refs.strip():
+            return None
+        names = self.git("--git-dir", str(self.origin), "ls-tree", "-r", "--name-only", PUBLISHED)
+        return {n: json.loads(self.git("--git-dir", str(self.origin), "show", f"{PUBLISHED}:{n}"))
+                for n in names.split()}
 
 
 @pytest.fixture
 def world(tmp_path: Path) -> World:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    (bin_dir / "npm").write_text("#!/bin/sh\nexit 0\n")
-    (bin_dir / "npx").write_text(f'#!/bin/sh\necho "$@" > "{tmp_path}/deployed"\n')
+    (bin_dir / "npm").write_text(NPM_STUB.format(python=sys.executable))
+    (bin_dir / "curl").write_text(CURL_STUB.format(python=sys.executable, root=str(tmp_path)))
     for stub in bin_dir.iterdir():
         stub.chmod(0o755)
     (tmp_path / "hooks").mkdir()
@@ -166,6 +257,8 @@ def world(tmp_path: Path) -> World:
         "FAKE_ORIGIN": str(tmp_path / "origin.git"),
         # Never the real /var/tmp from a test.
         "MCPW_SCAN_TMP": str(tmp_path / "scan-tmp"),
+        "MCPW_DEPLOY_HOOK": HOOK,
+        "MCPW_LANDING_SECONDS": "0",
     }
     w = World(tmp_path, env)
 
@@ -400,34 +493,36 @@ def test_a_main_without_the_staleness_guard_is_a_fault_not_a_skip(world: World) 
 # received, not by reading the script.
 
 
-def _recording(world: World, name: str, extra: str = "") -> Path:
+def _recording(world: World, name: str) -> Path:
     """Replace a stubbed binary with one that records its environment — every
     call APPENDED, so a credential reaching any one invocation (`npm ci` as well
     as `npm run build`) is caught, not just whichever ran last."""
     record = world.root / f"{name}.env"
     stub = world.root / "bin" / name
-    stub.write_text(f'#!/bin/sh\nenv >> "{record}"\n{extra}exit 0\n')
+    real = stub.rename(stub.with_name(name + ".real"))
+    stub.write_text(f'#!/bin/sh\nenv >> "{record}"\nexec "{real}" "$@"\n')
     stub.chmod(0o755)
     return record
 
 
-def test_only_the_scan_sees_the_github_token_and_nothing_sees_it_twice(world: World) -> None:
+def test_only_the_scan_sees_the_github_token_and_no_stage_sees_the_hook(world: World) -> None:
     npm = _recording(world, "npm")
-    npx = _recording(world, "npx", f'echo "$@" > "{world.root}/deployed"\n')
     scan_seen = _record_scan_env(world)
-    rc, out = world.run(MCPW_PUBLISH="1", CLOUDFLARE_API_TOKEN="cf-sentinel",
-                        DBUS_SESSION_BUS_ADDRESS="unix:path=/nonexistent")
+    rc, out = world.run(MCPW_PUBLISH="1", DBUS_SESSION_BUS_ADDRESS="unix:path=/nonexistent",
+                        CLOUDFLARE_ACCOUNT_ID="cf-sentinel")
     assert rc == 0, out
-    assert world.deployed
-    built, deployed = npm.read_text(), npx.read_text()
-    assert "MCPWATCHMAN_GITHUB_TOKEN" not in built and "MCPWATCHMAN_GITHUB_TOKEN" not in deployed
-    assert "DBUS_SESSION_BUS_ADDRESS" not in built and "DBUS_SESSION_BUS_ADDRESS" not in deployed
-    assert "cf-sentinel" not in built, "the build has no use for the Cloudflare credential"
-    assert "cf-sentinel" in deployed, "the deploy does"
-    assert "WRANGLER_SEND_METRICS=false" in deployed
-    scanned = json.loads(scan_seen.read_text())
+    calls = world.curls()
+    assert len(calls) == 2, "one POST to the hook, one look at the live site"
+    built, scanned, curled = npm.read_text(), scan_seen.read_text(), json.dumps(calls)
     assert "MCPWATCHMAN_GITHUB_TOKEN" in scanned, "Maintenance needs it"
-    assert "CLOUDFLARE_API_TOKEN" not in scanned
+    for seen in (built, curled):
+        assert "MCPWATCHMAN_GITHUB_TOKEN" not in seen
+        assert "DBUS_SESSION_BUS_ADDRESS" not in seen
+    # argv and environment both: either is readable in /proc by this user.
+    for seen in (built, scanned, curled, out):
+        assert "hook-sentinel" not in seen
+        assert "cf-sentinel" not in seen
+    assert (world.root / "hook.log").read_text() == f'url = "{HOOK}"\n', "curl reads it on stdin"
 
 
 def test_every_third_party_stage_gets_only_the_allowlisted_environment(world: World) -> None:
@@ -436,7 +531,6 @@ def test_every_third_party_stage_gets_only_the_allowlisted_environment(world: Wo
     finds the session bus with its address unset. A name nobody has thought of
     yet is the case an allowlist exists for."""
     npm = _recording(world, "npm")
-    npx = _recording(world, "npx", f'echo "$@" > "{world.root}/deployed"\n')
     scan_seen = _record_scan_env(world)
     gate_seen = world.root / "gate.env"
     (world.root / "repo" / "ops" / "visibility_gate.py").write_text(
@@ -455,32 +549,12 @@ def test_every_third_party_stage_gets_only_the_allowlisted_environment(world: Wo
     rc, out = world.run(MCPW_PUBLISH="1", **{k: v for k, v in leaked.items()
                                               if k != "MCPW_DEPLOY_KEY"})
     assert rc == 0, out
-    seen["deploy"] = npx.read_text()
+    seen["hook"] = json.dumps(world.curls())
     for stage, env in seen.items():
         for name in leaked:
             assert name not in env, f"{name} reached the {stage}"
         assert "HOME" in env and "PATH" in env, f"the {stage} lost what it needs"
     assert "MCPWATCHMAN_GITHUB_TOKEN" in seen["scan"] and "MCPWATCHMAN_GITHUB_TOKEN" in seen["gate"]
-
-
-def test_a_lockfile_wrangler_is_deployed_rather_than_npx(world: World) -> None:
-    """`npm ci` installing wrangler from the lockfile is what pins its transitive
-    dependencies; once it is there, the npx fallback must not run."""
-    fake = f'#!/bin/sh\\necho locked > "{world.root}/locked"\\n'
-    _recording(world, "npm", "mkdir -p node_modules/.bin\n"
-               f"printf '{fake}' > node_modules/.bin/wrangler\n"
-               "chmod +x node_modules/.bin/wrangler\n")
-    rc, out = world.run(MCPW_PUBLISH="1")
-    assert rc == 0, out
-    assert (world.root / "locked").exists()
-    assert not world.deployed, "npx ran although the lockfile's wrangler was installed"
-
-
-def test_without_a_lockfile_wrangler_the_pinned_npx_still_deploys(world: World) -> None:
-    rc, out = world.run(MCPW_PUBLISH="1")
-    assert rc == 0, out
-    assert world.deployed
-    assert "transitive dependencies unpinned" in out
 
 
 def test_a_deploy_key_with_a_non_github_origin_is_a_fault_not_a_push(world: World) -> None:
@@ -527,15 +601,6 @@ def test_a_scratch_path_we_do_not_own_is_never_used(world: World) -> None:
     assert "not a directory we own" in out
     env = json.loads(seen.read_text())
     assert env.get("TMPDIR") != str(world.root / "scan-tmp")
-
-
-def test_the_npx_fallback_pins_the_lockfiles_wrangler() -> None:
-    """Two declarations of one version: the fallback exists for a `main` whose
-    lockfile predates wrangler, and is meant to deploy the same release the
-    lockfile would. Moving one and not the other is silent until a deploy."""
-    declared = json.loads((SCRIPT.parent.parent / "site" / "package.json").read_text())
-    locked = declared["devDependencies"]["wrangler"]
-    assert f'WRANGLER="wrangler@{locked}"' in SCRIPT.read_text()
 
 
 UNIT = SCRIPT.parent / "systemd" / "mcpwatchman-nightly.service"
@@ -760,7 +825,7 @@ def test_a_sharded_store_is_scanned_and_committed_in_its_own_layout(sharded: Wor
     assert "committed to dev" in out
     data = _dev_data(sharded)
     assert "site/src/data/scans.json" not in data
-    assert {n: d["v"] for n, d in data.items()} == {
+    assert {n: d["v"] for n, d in data.items() if "/reports/" in n} == {
         "site/src/data/reports/a.json": 2, "site/src/data/reports/b.json": 2}
 
 
@@ -774,3 +839,124 @@ def test_a_server_new_to_a_sharded_store_is_committed_not_read_as_unchanged(
     assert rc == 0, out
     assert "committed to dev" in out
     assert "site/src/data/reports/c.json" in _dev_data(sharded)
+
+
+# --- publishing without a Cloudflare login: the ref, the hook, the live site --
+
+
+def _main_sha(world: World) -> str:
+    return world.git("--git-dir", str(world.origin), "rev-parse", "main").strip()
+
+
+def _live(world: World) -> dict[str, int]:
+    rows = json.loads((world.root / "live.json").read_text())["servers"]
+    return {r["name"]: r["v"] for r in rows}
+
+
+@pytest.mark.parametrize("flipped", [False, True])
+def test_publishing_saves_the_gated_data_and_sees_it_live(world: World, flipped: bool) -> None:
+    if flipped:
+        _commit_tree(world, "main", {**{rel: (SCRIPT.parents[1] / rel).read_text()
+                                        for rel in STORE_MODULES},
+                                     "ops/scan_cohort.py": SHARDED_SCAN})
+        _commit_tree(world, "dev", split=True)
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 0, out
+    assert out.rstrip().endswith("published")
+    held = world.published()
+    assert held is not None
+    assert held.pop("manifest.json") == {"main_commit": _main_sha(world)}
+    assert sorted(held) == ["site/src/data/history.json", "site/src/data/reports/a.json",
+                            "site/src/data/reports/b.json"]
+    assert _live(world) == {"a": 2, "b": 2}
+    assert world.hook_calls == 1
+
+
+def test_the_ref_only_grows(world: World) -> None:
+    assert world.run(MCPW_PUBLISH="1")[0] == 0
+    first = world.git("--git-dir", str(world.origin), "rev-parse", PUBLISHED).strip()
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 0, out
+    assert world.git("--git-dir", str(world.origin), "rev-parse", f"{PUBLISHED}~1").strip() == first
+    assert _live(world) == {"a": 3, "b": 3}
+
+
+def test_not_publishing_saves_no_ref_and_asks_for_no_build(world: World) -> None:
+    rc, out = world.run(MCPW_PUBLISH="0")
+    assert rc == 0, out
+    assert world.published() is None and not world.deployed
+
+
+def test_a_mismatch_night_publishes_what_dev_does_not_get(world: World) -> None:
+    world.commit_to("dev", "rules/_meta/changelog.md", "## 0.1.2 — newer\n")
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 0, out
+    assert not world.dev_log()[0].startswith("data")
+    assert _live(world) == {"a": 2, "b": 2}
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_a_main_that_cannot_read_the_ref_waits_for_a_sync(world: World, mismatch: bool) -> None:
+    """Its build would put main's own older data live. Expected until the sync,
+    so not a fault; 11 only when the night's data is kept nowhere."""
+    world.commit_to("main", "site/package.json", '{"scripts": {"build": "x"}}\n')
+    if mismatch:
+        world.commit_to("dev", "rules/_meta/changelog.md", "## 0.1.2 — newer\n")
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == (11 if mismatch else 0), out
+    assert "waiting for a sync" in out
+    assert world.published() is None and not world.deployed
+
+
+def test_a_sync_during_the_scan_is_left_to_publish_itself(world: World) -> None:
+    rc, out = world.run(MCPW_PUBLISH="1", FAKE_MOVE="main")
+    assert rc == 0, out
+    assert "a sync landed during the run" in out
+    assert world.dev_log()[0].startswith("data"), "dev still gets the night's data"
+    assert world.published() is None and not world.deployed
+
+
+def test_a_sync_during_the_build_gets_the_last_build(world: World) -> None:
+    world.cloud(sync_during_build=True)
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 0, out
+    assert world.hook_calls == 2, "a slow build of the old commit could otherwise land last"
+    assert "the synced commit lands last" in out
+    assert _live(world) == {"a": 1, "b": 1}, "the new commit builds its own data"
+
+
+def test_devs_data_changing_mid_run_publishes_nothing(world: World) -> None:
+    world.commit_to("main", "ops/scan_cohort.py", SCAN_STUB.replace(
+        '"README.md", "moved\\n"', '"site/src/data/scans.json", "[]\\n"'))
+    rc, out = world.run(MCPW_PUBLISH="1", FAKE_MOVE="data")
+    assert rc == 14, out
+    assert world.published() is None and not world.deployed
+
+
+def test_no_hook_saves_the_data_and_fails_the_run(world: World) -> None:
+    rc, out = world.run(MCPW_PUBLISH="1", MCPW_DEPLOY_HOOK="")
+    assert rc == 25, out
+    assert "THE SITE WAS NOT UPDATED" in out
+    assert world.published() is not None and not world.deployed
+
+
+def test_a_refused_hook_fails_without_printing_it(world: World) -> None:
+    world.cloud(refuse=True)
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 16, out
+    assert "HTTP 404" in out and "hook-sentinel" not in out
+
+
+def test_a_malformed_hook_is_refused_without_printing_it(world: World) -> None:
+    rc, out = world.run(MCPW_PUBLISH="1", MCPW_DEPLOY_HOOK=HOOK + '"\noutput = "x')
+    assert rc == 25, out
+    assert "hook-sentinel" not in out and not world.deployed
+
+
+def test_a_build_that_never_lands_is_never_called_published(world: World) -> None:
+    """The hook answers 200 for a build that then fails."""
+    world.cloud(build_fails=True)
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 27, out
+    assert "NOT CONFIRMED UPDATED" in out
+    assert not out.rstrip().endswith("published")

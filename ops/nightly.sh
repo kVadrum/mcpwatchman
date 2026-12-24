@@ -2,8 +2,10 @@
 # mcpwatchman nightly rescan — the nightly batch `10-operations.md` §2 specifies.
 #
 # Rescans the pinned cohort, gates the result, commits the data to `dev`, and
-# (only when MCPW_PUBLISH=1) deploys it. Run by ops/systemd/mcpwatchman-nightly.*;
-# safe to run by hand.
+# (only when MCPW_PUBLISH=1) publishes it. This box holds no Cloudflare login:
+# the gated data goes to `refs/data/published`, a deploy hook asks Cloudflare to
+# rebuild `main`, and `site/scripts/nightly-data.mjs` picks the data up there.
+# Run by ops/systemd/mcpwatchman-nightly.*; safe to run by hand.
 #
 # ⚠ CODE FROM `main`, DATA FROM `dev`. `main` is the human gate: an unreviewed
 # scanner change on `dev` must not publish statements about third parties
@@ -18,10 +20,12 @@
 # manual scan started during one is on whoever started it.
 #
 # Exit status: 0 published — or, when not publishing, committed or nothing to
-# commit. 11 a quiet skip: nothing committed or deployed because origin/main has
-# not caught up with dev (the unit counts it a success). Any other non-zero
-# means nothing was deployed: scan_cohort.py's own codes pass through — 2 a
-# refused page set, 3 a systemic our-side failure — and 10+ are this wrapper's.
+# commit, or its data is on dev and the site waits for a sync. 11 a quiet skip:
+# nothing committed or published because origin/main has not caught up with dev,
+# or moved during the run (the unit counts it a success). Any other non-zero
+# means the site was not confirmed updated: scan_cohort.py's own codes pass
+# through — 2 a refused page set, 3 a systemic our-side failure — and 10+ are
+# this wrapper's.
 
 set -euo pipefail
 umask 077
@@ -31,19 +35,20 @@ STAMP="$(date -u +%Y-%m-%d)"
 WORK="$REPO/scratch/nightly/$STAMP-$$"
 PY="$REPO/.venv/bin/python"
 PUBLISH="${MCPW_PUBLISH:-0}"
-# The deploy runs the wrangler that `npm ci` installed from site/package-lock.json,
-# where every transitive dependency is pinned with an integrity hash: `npx
-# wrangler@X` pins only the top package and resolves the rest fresh on a cold
-# cache, inside the process holding the Cloudflare login. The npx form remains
-# only for a `main` whose lockfile predates wrangler, and is pinned to the
-# version the lockfile now carries.
-WRANGLER="wrangler@4.171.1"
+# Whoever holds the hook's URL can start builds of `main`, so it is a credential:
+# taken out of the environment before anything runs, and handed to curl on stdin.
+DEPLOY_HOOK="${MCPW_DEPLOY_HOOK:-}"
+unset MCPW_DEPLOY_HOOK
+PUBLISHED_REF="refs/data/published"
+LIVE_INDEX="${MCPW_LIVE_INDEX:-https://mcpwatchman.com/api/index.json}"
+LANDING_SECONDS="${MCPW_LANDING_SECONDS:-1800}"
+LANDING_INTERVAL="${MCPW_LANDING_INTERVAL:-30}"
 
 log() { printf '[nightly %s] %s\n' "$(date -u +%H:%M:%S)" "$*"; }
 die() { log "FAILED: $2"; exit "$1"; }
 
 # Every stage that runs code we did not write — the scanner's tools over
-# attacker-controlled repositories, npm's dependencies in the build, wrangler,
+# attacker-controlled repositories, npm's dependencies in the build,
 # and the gates over the data they produced — starts from an EMPTY environment
 # plus what it names: an allowlist, for the reason `bounded.py` gives for the
 # scanner's own children. The denylist it replaces removed the tokens and the
@@ -52,7 +57,7 @@ die() { log "FAILED: $2"; exit "$1"; }
 # where libdbus finds the session bus, and so the keyring holding the `gh`
 # login, with its address unset. Removing a variable deters rather than
 # confines (the unit says why); what is kept is what the stages were measured
-# to need, HOME above all: npm's cache and wrangler's login live there.
+# to need, HOME above all: npm's cache lives there.
 STAGE_ENV=" PATH HOME USER LOGNAME LANG LANGUAGE TZ TMPDIR XDG_CONFIG_HOME XDG_CACHE_HOME \
 XDG_DATA_HOME SSL_CERT_FILE SSL_CERT_DIR HTTP_PROXY HTTPS_PROXY NO_PROXY ALL_PROXY \
 http_proxy https_proxy no_proxy all_proxy "
@@ -74,7 +79,6 @@ stage() {
   )
 }
 GITHUB_CREDENTIAL=(MCPWATCHMAN_GITHUB_TOKEN GITHUB_TOKEN)
-DEPLOY_CREDENTIAL=(CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID)
 
 # Where the scan unpacks third-party trees: TMPDIR, which every mkdtemp in the
 # scanner and every scanner binary honours. Not /tmp — on this box a tmpfs, so
@@ -83,14 +87,14 @@ DEPLOY_CREDENTIAL=(CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID)
 # for months. /var/tmp is disk, unsnapshotted, and swept by systemd-tmpfiles.
 SCAN_TMP="${MCPW_SCAN_TMP:-/var/tmp/mcpwatchman-$(id -u)}"
 
-# The data push. With MCPW_DEPLOY_KEY (a write deploy key for this repository
+# push_ref REFSPEC: the data push. With MCPW_DEPLOY_KEY (a write deploy key for this repository
 # alone) it goes over SSH with that key; without it, through the operator's git
 # credential helper — whatever `gh` holds, which is every repository they can
 # write. Only the deploy key lets a tag ruleset stop this process creating a
 # release tag, because a deploy key is not the operator.
-push_dev() {
+push_ref() {
   if [[ -z "${MCPW_DEPLOY_KEY:-}" ]]; then
-    git push -q origin HEAD:dev
+    git push -q origin "$1"
     return
   fi
   local url
@@ -102,12 +106,13 @@ push_dev() {
   # a pinned key exists to avoid.
   GIT_SSH_COMMAND="ssh -i $(printf '%q' "$MCPW_DEPLOY_KEY") -o IdentitiesOnly=yes -o BatchMode=yes \
 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$(printf '%q' "$REPO/ops/github_known_hosts")" \
-    git push -q "git@github.com:${url#https://github.com/}" HEAD:dev
+    git push -q "git@github.com:${url#https://github.com/}" "$1"
 }
 
 cleanup() {
   git -C "$REPO" worktree remove --force "$WORK/main" 2>/dev/null || true
   git -C "$REPO" worktree remove --force "$WORK/dev" 2>/dev/null || true
+  git -C "$REPO" worktree remove --force "$WORK/published" 2>/dev/null || true
   git -C "$REPO" worktree prune
   rm -rf "$WORK"
   # A scan killed mid-fetch (the unit's timeout) leaves its workspace behind.
@@ -134,7 +139,7 @@ if ! command -v npm >/dev/null 2>&1; then
     set -u
   fi
 fi
-for tool in git npm npx; do
+for tool in git npm curl; do
   command -v "$tool" >/dev/null 2>&1 || die 18 "$tool is not on PATH — nothing was scanned"
 done
 
@@ -388,7 +393,7 @@ EOF
     || exit 17
   [[ "$(git rev-parse HEAD)" != "$DEV_SHA" ]] || exit 17
   for attempt in 1 2; do
-    push_dev && exit 0
+    push_ref HEAD:dev && exit 0
     [[ $? -eq 21 ]] && exit 21  # misconfigured push credential: a fault, not a race
     # dev moved during the run. Rebase only if nobody else touched the data:
     # two writers of the published record is a conflict to surface, not merge.
@@ -422,10 +427,10 @@ fi
 if [[ "$PUBLISH" != "1" ]]; then
   case "$DATA" in
     committed)
-      log "committed to dev; MCPW_PUBLISH is not 1, so not deployed (the next sync publishes it)"
+      log "committed to dev; MCPW_PUBLISH is not 1, so not published (the next sync publishes it)"
       exit 0 ;;
     unchanged)
-      log "nothing to commit; MCPW_PUBLISH is not 1, so not deployed"
+      log "nothing to commit; MCPW_PUBLISH is not 1, so not published"
       exit 0 ;;
   esac
   # Neither committed nor deployed. The contract mismatch behind it is the
@@ -435,13 +440,109 @@ if [[ "$PUBLISH" != "1" ]]; then
   exit 11
 fi
 
-log "deploying"
-if [[ -x "$MAIN/site/node_modules/.bin/wrangler" ]]; then
-  deploy=("$MAIN/site/node_modules/.bin/wrangler" deploy)
-else
-  log "main's site lockfile carries no wrangler: deploying with npx $WRANGLER (transitive dependencies unpinned)"
-  deploy=(npx --yes "$WRANGLER" deploy)
+# Nothing more to do tonight, and that is expected: 0 when the data reached dev
+# (or had nothing new), 11 when it did not.
+quiet_end() {
+  log "$1"
+  [[ "$DATA" == contract ]] && exit 11
+  exit 0
+}
+
+# main_moved: origin/main is no longer the commit tonight's data was gated on.
+main_moved() {
+  git -C "$REPO" fetch -q origin main || die 15 "could not read origin/main"
+  [[ "$(git -C "$REPO" rev-parse origin/main)" != "$MAIN_SHA" ]]
+}
+
+# The build that would pick the data up is main's, so a main from before it
+# would build its own older data over what is live.
+git -C "$REPO" grep -q 'scripts/nightly-data\.mjs' "$MAIN_SHA" -- site/package.json \
+  || quiet_end "NOT PUBLISHED: main's site build cannot read $PUBLISHED_REF yet — waiting for a sync"
+if main_moved; then
+  quiet_end "NOT PUBLISHED: a sync landed during the run and builds its own data — the next night publishes"
 fi
-( cd "$MAIN/site" && stage "${DEPLOY_CREDENTIAL[@]}" -- env WRANGLER_SEND_METRICS=false "${deploy[@]}" ) \
-  || die 16 "wrangler deploy failed"
+
+# Saved apart from dev because a mismatch night leaves dev alone, and because
+# dev moves for other reasons: this ref holds only what passed the gates above.
+# A worktree and `git commit`, so the repository's own commit hooks read it.
+log "saving the gated data to $PUBLISHED_REF"
+rc=0
+git -C "$REPO" ls-remote --exit-code origin "$PUBLISHED_REF" >/dev/null || rc=$?
+case "$rc" in
+  0) git -C "$REPO" fetch -q origin "$PUBLISHED_REF" || die 26 "could not fetch $PUBLISHED_REF"
+     base="$(git -C "$REPO" rev-parse FETCH_HEAD)" ;;
+  2) empty="$(git -C "$REPO" hash-object -w -t tree /dev/null)"
+     base="$(git -C "$REPO" commit-tree -m "published data: root" "$empty")" ;;
+  *) die 26 "could not ask origin for $PUBLISHED_REF" ;;
+esac
+PUB="$WORK/published"
+git -C "$REPO" worktree add -q --detach "$PUB" "$base"
+mkdir -p "$PUB/site/src/data"
+layout="$("$PY" -m mcpwatchman.store copy "$MAIN/site/src/data/scans.json" "$PUB/site/src/data/scans.json")" \
+  || die 24 "could not copy the gated data"
+if [[ "$layout" == monolith ]]; then
+  "$PY" -m mcpwatchman.store split "$PUB/site/src/data/scans.json" >/dev/null \
+    || die 24 "could not split the gated data"
+fi
+cp "$MAIN/site/src/data/history.json" "$PUB/site/src/data/history.json" \
+  || die 24 "the gated site has no score history"
+printf '{"main_commit": "%s"}\n' "$MAIN_SHA" > "$PUB/manifest.json"
+git -C "$PUB" add -A -f .
+if ! git -C "$PUB" diff --cached --quiet; then
+  git -C "$PUB" commit -q -m "published data — ${STAMP}, gated against main ${MAIN_SHA:0:9}" \
+    || die 26 "could not commit the gated data"
+  # Never forced: the ref only grows, and a push that lost a race is a fault.
+  ( cd "$PUB" && push_ref "HEAD:$PUBLISHED_REF" ) || die 26 "could not push $PUBLISHED_REF"
+fi
+
+[[ -n "$DEPLOY_HOOK" ]] \
+  || die 25 "THE SITE WAS NOT UPDATED: the data is saved, but MCPW_DEPLOY_HOOK is not set, so nothing asked Cloudflare to build it"
+hook_shape='^https://[A-Za-z0-9._~/?=&%-]+$'
+[[ "$DEPLOY_HOOK" =~ $hook_shape ]] \
+  || die 25 "THE SITE WAS NOT UPDATED: MCPW_DEPLOY_HOOK is not a plain https URL"
+[[ -f "$MAIN/site/dist/api/index.json" ]] \
+  || die 27 "the gated site has no api/index.json to compare the live one with"
+
+# curl's own errors stay unprinted: they can quote the URL. `printf` is a bash
+# builtin, so the URL is on no command line either.
+call_hook() {
+  local code
+  code="$(printf 'url = "%s"\n' "$DEPLOY_HOOK" | stage -- curl -q --config - --request POST \
+    --silent --fail --max-time 60 --retry 3 --output /dev/null --write-out '%{http_code}' 2>/dev/null)" \
+    || die 16 "the deploy hook did not accept the request (HTTP ${code:-none}), so Cloudflare was not asked to build"
+  log "asked Cloudflare to build main (HTTP $code)"
+}
+
+# The hook says a build STARTED, never that it landed, so the live site is what
+# counts: its index carries every server's scan time and scores.
+is_live() {
+  stage -- curl -q --silent --fail --compressed --max-time 60 --output "$WORK/live.json" "$LIVE_INDEX" \
+    && "$PY" - "$WORK/live.json" "$MAIN/site/dist/api/index.json" <<'PY'
+import json
+import sys
+try:
+    live, ours = (json.load(open(p, encoding="utf-8"))["servers"] for p in sys.argv[1:])
+except (OSError, ValueError, KeyError, TypeError):
+    sys.exit(1)
+sys.exit(live != ours)
+PY
+}
+
+call_hook
+log "waiting for the live site to show tonight's data"
+landed=0
+deadline=$((SECONDS + LANDING_SECONDS))
+while :; do
+  if is_live; then landed=1; break; fi
+  ((SECONDS < deadline)) || break
+  sleep "$LANDING_INTERVAL"
+done
+# A sync during the wait starts a build of its own, and ours may finish after
+# it: one more build of main, now the newer commit, is then the last to land.
+if main_moved; then
+  call_hook
+  quiet_end "a sync landed while the site was building — asked for one more build, so the synced commit lands last"
+fi
+((landed)) \
+  || die 27 "THE SITE WAS NOT CONFIRMED UPDATED: after ${LANDING_SECONDS}s the live index is still not tonight's — read the build log in Cloudflare"
 log "published"
