@@ -111,12 +111,14 @@ if "POST" in sys.argv:
         print("404", end="")
         print("curl: could not reach", (root / "hook.log").read_text(), file=sys.stderr)
         sys.exit(22)
-    print("200", end="")
+    print(knobs.get("hook_status", "200"), end="")
+    if "hook_status" in knobs:
+        sys.exit(0)
     if knobs.get("build_fails"):
         sys.exit(0)
     if knobs.pop("sync_during_build", None):
         (root / "cloud.json").write_text(json.dumps(knobs))
-        tree = git("rev-parse", "main^{{tree}}").stdout.strip()
+        tree = knobs.get("synced_tree") or git("rev-parse", "main^{{tree}}").stdout.strip()
         new = git("-c", "user.name=t", "-c", "user.email=t@example.invalid",
                   "commit-tree", "-p", "main", "-m", "sync", tree).stdout.strip()
         git("update-ref", "refs/heads/main", new)
@@ -219,7 +221,7 @@ class World:
         """Cloudflare was asked to build."""
         return self.hook_calls > 0
 
-    def cloud(self, **knobs: bool) -> None:
+    def cloud(self, **knobs: object) -> None:
         (self.root / "cloud.json").write_text(json.dumps(knobs))
 
     def curls(self) -> list[dict]:
@@ -936,6 +938,26 @@ def test_a_sync_whose_build_never_lands_is_not_a_success(world: World) -> None:
     assert "NOT CONFIRMED UPDATED" in out and "synced main's" in out
 
 
+@pytest.mark.parametrize("field", ["repository_url", "package"])
+def test_a_synced_correction_is_not_live_because_the_scan_times_match(
+    world: World, field: str,
+) -> None:
+    """The live site shows main's older data, the sync corrects one field without
+    a rescan, and its build fails."""
+    main = f"{_main_sha(world)}:site/src/data/scans.json"
+    rows = json.loads(world.git("--git-dir", str(world.origin), "show", main))
+    (world.root / "live.json").write_text(json.dumps({"servers": rows}))
+    world.git("push", "-q", "origin", "main:refs/heads/correction")
+    world.git("fetch", "-q", "origin")
+    world.commit_to("correction", "site/src/data/scans.json",
+                    json.dumps([{**r, field: "https://github.com/acme/moved"} for r in rows]))
+    tree = world.git("--git-dir", str(world.origin), "rev-parse", "correction^{tree}").strip()
+    world.cloud(sync_during_build=True, builds_fail_after_sync=True, synced_tree=tree)
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 27, out
+    assert "synced main's" in out
+
+
 def test_devs_data_changing_mid_run_publishes_nothing(world: World) -> None:
     world.commit_to("main", "ops/scan_cohort.py", SCAN_STUB.replace(
         '"README.md", "moved\\n"', '"site/src/data/scans.json", "[]\\n"'))
@@ -956,6 +978,14 @@ def test_a_refused_hook_fails_without_printing_it(world: World) -> None:
     rc, out = world.run(MCPW_PUBLISH="1")
     assert rc == 16, out
     assert "HTTP 404" in out and "hook-sentinel" not in out
+
+
+def test_a_redirecting_hook_is_not_an_accepted_request(world: World) -> None:
+    """curl's `--fail` exits 0 on a 3xx, and nothing was asked to build."""
+    world.cloud(hook_status="302")
+    rc, out = world.run(MCPW_PUBLISH="1")
+    assert rc == 16, out
+    assert "HTTP 302" in out and "asked Cloudflare to build" not in out
 
 
 def test_a_malformed_hook_is_refused_without_printing_it(world: World) -> None:

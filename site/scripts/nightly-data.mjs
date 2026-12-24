@@ -183,8 +183,11 @@ function install({ reports, history }) {
 function manifestCommit(store, entries) {
   const entry = entries.get(MANIFEST);
   if (!entry || entry.type !== "blob" || entry.size > 65536) return null;
+  // Outside the `try`: a read that fails is a fault, never "names another commit",
+  // which would put the tree's older data over what is live.
+  const text = String(readBlobs(store, [[MANIFEST, entry]]).get(MANIFEST));
   try {
-    const { main_commit } = JSON.parse(String(readBlobs(store, [[MANIFEST, entry]]).get(MANIFEST)));
+    const { main_commit } = JSON.parse(text);
     return typeof main_commit === "string" ? main_commit : null;
   } catch {
     return null;

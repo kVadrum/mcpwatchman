@@ -42,6 +42,8 @@ DEPLOY_HOOK="${MCPW_DEPLOY_HOOK:-}"
 unset MCPW_DEPLOY_HOOK
 PUBLISHED_REF="refs/data/published"
 LIVE_INDEX="${MCPW_LIVE_INDEX:-https://mcpwatchman.com/api/index.json}"
+# Longer than the 20 minutes Cloudflare lets a build run, so a build that started
+# promptly has landed or died by the end of the wait. Time spent queued is on top.
 LANDING_SECONDS="${MCPW_LANDING_SECONDS:-1800}"
 LANDING_INTERVAL="${MCPW_LANDING_INTERVAL:-30}"
 
@@ -505,6 +507,9 @@ call_hook() {
   code="$(printf 'url = "%s"\n' "$DEPLOY_HOOK" | stage -- curl -q --config - --request POST \
     --silent --fail --max-time 60 --retry 3 --output /dev/null --write-out '%{http_code}' 2>/dev/null)" \
     || die 16 "the deploy hook did not accept the request (HTTP ${code:-none}), so Cloudflare was not asked to build"
+  # `--fail` lets a redirect through, and a redirect reached no hook.
+  [[ "$code" == 2?? ]] \
+    || die 16 "the deploy hook answered HTTP $code, so Cloudflare was not asked to build"
   log "asked Cloudflare to build main (HTTP $code)"
 }
 
@@ -527,6 +532,10 @@ PY
 
 # The same question for a main we have not built: its data, read from the
 # repository, against the fields `api/index.json.ts` copies from each report.
+# The rows scanned tonight carry a new scan time and a build lands whole, so for
+# tonight's data the index is enough. A sync can change what no index field
+# shows, and this cannot see that land: Cloudflare's check on the synced commit
+# is what reports it.
 shows_main() {
   fetch_live && "$PY" - "$WORK/live.json" "$WORK/synced/site/src/data/scans.json" <<'PY'
 import json
@@ -538,7 +547,8 @@ from mcpwatchman.store import read_reports
 
 def shown(rows):
     return {r["name"]: (
-        [r.get(k) for k in ("slug", "version", "registry_state", "scanned_at")],
+        [r.get(k) for k in ("slug", "version", "repository_url", "registry_state", "scanned_at")],
+        r.get("package") or "",
         {axis: [v.get(k) for k in ("score", "assessed_weight", "fault")]
          for axis, v in (r.get("axes") or {}).items()},
     ) for r in rows}
@@ -574,7 +584,7 @@ if main_moved; then
   log "a sync landed while the site was building — asked for one more build, so the synced commit lands last"
   wait_until shows_main \
     || die 27 "THE SITE WAS NOT CONFIRMED UPDATED: after ${LANDING_SECONDS}s the live index is still not the synced main's — read the build log in Cloudflare"
-  quiet_end "the live site shows the synced main's data"
+  quiet_end "the live index matches the synced main's — Cloudflare's check on that commit covers the rest of the sync"
 fi
 ((landed)) \
   || die 27 "THE SITE WAS NOT CONFIRMED UPDATED: after ${LANDING_SECONDS}s the live index is still not tonight's — read the build log in Cloudflare"
