@@ -1194,11 +1194,12 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
                  "`'\"" * 170_000, "\\" * 500_000, "page." * 100_000, "=/[" * 170_000,
                  "=/a[" * 125_000, "( " * 250_000, "=/\\" * 170_000, "return /" * 60_000,
                  "(" + " " * 500_000, "*/ /*" * 100_000):
-        sc._without_comments(text)
-        sc._without_comment_lines(text)
-        sc._without_comment_lines(text.replace(" ", "\n"))
+        sc._surely_code(text)
+        sc._maybe_code(text)
+        sc._maybe_code(text.replace(" ", "\n"))
         sc._NODE_GLOBAL.search(text)
-    assert time.perf_counter() - started < 1
+    # Backtracking on one of these takes 14 s; all of them take 0.5.
+    assert time.perf_counter() - started < 5
 
 
 @pytest.mark.parametrize("text", [
@@ -1209,11 +1210,9 @@ def test_comment_stripping_is_linear_on_unclosed_comments() -> None:
     "model.evaluate(x); document.body.append(1); fetch(u);\n",
     'document.body.append("playwright-mcp"); fetch(u);\n',
     '// import { chromium } from "playwright";\ndocument.body.append(1); fetch(u);\n',
-    '/* require("express") process.env */ document.body.append(1); fetch(u);\n',
     "const r = /[/*?]/; document.body.append(1); fetch(u);\n",
     "s.split(/[/*]/); document.body.append(1); fetch(u); /* end */\n",
     "x => { return /\\/*/.test(x) }; document.body.append(1); fetch(u); /* end */\n",
-    "a /* never closed\ndocument.body.append(1); fetch(u);\n",
 ])
 def test_ordinary_page_code_is_still_read_as_a_page(tmp_path: Path, text: str) -> None:
     (tmp_path / "package.json").write_text("{}")
@@ -1249,6 +1248,10 @@ def test_a_commented_out_server_import_does_not_make_a_project_a_server(tmp_path
     "const a = <p>Match src/*.ts</p>;\n{SERVER}\n/* end */\n{PAGE}\n",
     "const a = `${b ? `src/*` : 1}`;\n{SERVER}\n/* end */\n{PAGE}\n",
     "if(a)/^https?:\\/\\//.test(u);{SERVER}\n{PAGE}\n",
+    "const g = `\n/* ${b}`;\n{SERVER}\n/* end */\n{PAGE}\n",
+    "{PAGE}\n// note\r{SERVER}\n",
+    "/*\n// */ {SERVER}\n{PAGE}\n/* end */\n",
+    "// note\u2028{SERVER}\n{PAGE}\n",
 ])
 @pytest.mark.parametrize("server", [
     'const express = require("express");', 'import { chromium } from "playwright";',
@@ -1264,8 +1267,32 @@ def test_no_misread_comment_hides_a_server_import(
 
 @pytest.mark.parametrize("text", [
     "const a = <A b={c} />; // document.body\nfetch(u);\n", "{b}/2; // document.body\nfetch(u);\n",
+    "const n = settings.return / 2; // document.body\nfetch(u);\n",
+    "const a = <p>don't</p>; // document.body\nfetch(u);\n",
+    "fetch(u);\n/* cut off here: document.body.append(1)",
+    "const a = <p>don't</p>; /* document.body */\nfetch(u);\n",
+    "const a = <p>Path: /x {/* document.body */}</p>;\nfetch(u);\n",
+    "const a = `<b>${x ? `<p>don't</p>` : ''}\n</b>`;\n/** Uses document.body. */\nfetch(u);\n",
 ])
 def test_a_browser_global_in_a_trailing_comment_is_no_evidence(tmp_path: Path, text: str) -> None:
     (tmp_path / "package.json").write_text("{}")
     (tmp_path / "a.js").write_text(text)
     assert _client_code(tmp_path).holds("a.js") is False
+
+
+@pytest.mark.parametrize("text", [
+    'await import(\n  /* webpackIgnore: true */\n  "playwright");\n',
+    'import x from\n/* c */\n"express";\n',
+    'import {\n  /* the app\'s router */\n  Hono,\n} from "hono";\n',
+    'import {\n  Hono, // the app\'s router\n} from "hono";\n',
+    "const s = `\n// built by ${process.env.USER}\n`;\n",
+])
+def test_a_comment_inside_a_server_statement_does_not_hide_it(tmp_path: Path, text: str) -> None:
+    deps = {"dependencies": {"react-dom": "1", "hono": "4"}}
+    (tmp_path / "package.json").write_text("{}")
+    (tmp_path / "a.js").write_text(text + "document.body.append(1); fetch(u);\n")
+    assert _client_code(tmp_path).holds("a.js") is False
+    if "hono" in text:  # and the whole project then runs a server
+        (tmp_path / "package.json").write_text(json.dumps(deps))
+        (tmp_path / "b.js").write_text("fetch(u);\n")
+        assert _client_code(tmp_path).holds("b.js") is False

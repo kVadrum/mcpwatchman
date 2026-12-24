@@ -34,7 +34,7 @@ import os
 import posixpath
 import re
 import tomllib
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field, replace
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
@@ -521,7 +521,9 @@ def _main_export(exports: object) -> list[str]:
     return found
 
 
-def _entry_points(root: Path) -> tuple[str, ...]:
+def _entry_points(
+    root: Path, manifests: Collection[str] = ("package.json", "pyproject.toml")
+) -> tuple[str, ...]:
     """Declared executables: `package.json` bin, `pyproject.toml` scripts.
 
     `04` §3 wants these so auth and transparency checks can start at the code
@@ -533,7 +535,7 @@ def _entry_points(root: Path) -> tuple[str, ...]:
     found: list[str] = []
 
     pkg = root / "package.json"
-    if pkg.is_file() and not pkg.is_symlink():
+    if pkg.name in manifests and pkg.is_file() and not pkg.is_symlink():
         try:
             data = json.loads(_read_manifest(pkg))
         except (ValueError, OSError, RecursionError):
@@ -550,7 +552,7 @@ def _entry_points(root: Path) -> tuple[str, ...]:
             found.extend(_main_export(data.get("exports")))
 
     pyproject = root / "pyproject.toml"
-    if pyproject.is_file() and not pyproject.is_symlink():
+    if pyproject.name in manifests and pyproject.is_file() and not pyproject.is_symlink():
         try:
             data = load_toml(_read_manifest(pyproject))
         except (ValueError, OSError, RecursionError):
@@ -604,20 +606,21 @@ def _nested_entry_files(root: Path, records: list[FileRecord]) -> frozenset[str]
         return frozenset()
     found: set[str] = set()
     above = {str(p) for t in tests for p in PurePosixPath(t).parents}
-    folders: dict[str, int] = {}
+    folders: dict[str, dict[str, int]] = {}
     for r in records:
         folder, _, name = r.path.rpartition("/")
         if (
             name in ("package.json", "pyproject.toml") and folder in above
             and r.path not in tests and r.size_bytes <= MANIFEST_MAX_BYTES  # else never parsed
         ):
-            folders[folder] = folders.get(folder, 0) + r.size_bytes
+            folders.setdefault(folder, {})[name] = r.size_bytes
     budget = NESTED_MANIFEST_BYTES
-    for folder, size in folders.items():
+    for folder, manifests in folders.items():
+        size = sum(manifests.values())
         if size > budget:
             continue
         budget -= size
-        paths = entry_paths(_entry_points(root / folder))
+        paths = entry_paths(_entry_points(root / folder, manifests))
         found.update(p for e in paths if (p := f"{folder}/{e}") in tests)
     return frozenset(found)
 

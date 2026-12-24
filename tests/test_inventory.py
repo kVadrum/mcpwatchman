@@ -949,3 +949,24 @@ def test_a_manifest_too_large_to_parse_costs_the_others_nothing(
         (tmp_path / name / "run-smoke.js").write_text("run()")
     # `a` is never parsed, `c` no longer fits, and neither stops the walk.
     assert enumerate_tree(tmp_path).entry_files == {"b/run-smoke.js", "d/run-smoke.js"}
+
+
+@pytest.mark.parametrize(("small", "large", "entries"), [
+    ("package.json", "pyproject.toml", {"a/run-smoke.js"}),
+    ("pyproject.toml", "package.json", set()),
+])
+def test_only_the_manifests_charged_to_the_budget_are_read(
+    tmp_path: Path, monkeypatch, small: str, large: str, entries: set[str]
+) -> None:
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / small).write_text('{"bin": "run-smoke.js"}')
+    (tmp_path / "a/run-smoke.js").write_text("run()")
+    (tmp_path / "a" / large).write_text("# " + "y" * 200)
+    monkeypatch.setattr(inventory, "MANIFEST_MAX_BYTES", 100)
+    read: list[str] = []
+    real = inventory._read_manifest
+    monkeypatch.setattr(
+        inventory, "_read_manifest", lambda p: (read.append(p.name), real(p))[1]
+    )
+    assert enumerate_tree(tmp_path).entry_files == entries
+    assert read == [small]
