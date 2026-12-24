@@ -19,11 +19,11 @@ ExecStart=%h/dev/projects/mcpwatchman/ops/nightly.sh
 EnvironmentFile=-%h/.config/mcpwatchman/nightly.env
 # 492 servers took 46 minutes; the budget leaves room for growth and a slow night.
 TimeoutStartSec=3h
-# Exit 11 is "waiting for a sync": when not publishing, main and dev score under
-# different contracts, so there is nothing to commit or deploy. An EXPECTED
-# state until the next sync, so it must not mark the unit failed (base.md §
-# Signal design). The journal still carries the line. Every other non-zero exit
-# is a real failure and fails the unit.
+# Exit 11 is "waiting for a sync": main and dev score under different contracts,
+# so nothing reached dev, and nothing was published or a sync overtook the run
+# (nightly.sh, "Exit status"). An EXPECTED state, so it must not mark the unit
+# failed (base.md § Signal design). The journal still carries the line. Every
+# other non-zero exit is a real failure and fails the unit.
 SuccessExitStatus=11
 Nice=10
 IOSchedulingClass=idle
@@ -32,8 +32,8 @@ IOSchedulingClass=idle
 # to bite (2026-10-19 — setuid chmod, a personality change and an AF_PACKET
 # socket each refused inside, allowed outside) and the whole pipeline measured
 # to work beneath them: the full suite with the scanner binaries, anonymous git
-# over HTTPS, osv-scanner against its API, npm, the site build, a wrangler
-# dry-run and `gh` reaching its keyring.
+# over HTTPS, osv-scanner against its API, npm, the site build and `gh`
+# reaching its keyring.
 #
 # A child that tries to raise privilege (setuid, file capabilities), plant a
 # setuid file, change execution domain, create a namespace, take realtime
@@ -57,7 +57,7 @@ KeyringMode=private
 # host /tmp. Written here they would read as confinement and confine nothing.
 # They need a system unit (User=kv), which is an operator change.
 # Also absent: MemoryMax (the scan host runs without memory caps by the
-# operator's ruling), MemoryDenyWriteExecute (V8's JIT, in node and workerd) and a
-# SystemCallFilter (unmeasured against semgrep-core and workerd).
+# operator's ruling), MemoryDenyWriteExecute (V8's JIT, in node) and a
+# SystemCallFilter (unmeasured against semgrep-core).
 #
 # A linked user unit is re-read only on `systemctl --user daemon-reload`.

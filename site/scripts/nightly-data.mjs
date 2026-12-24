@@ -16,7 +16,7 @@
 // READ, or matching data we cannot accept, fails the build, which leaves the
 // live site as it was. Nothing from the ref is ever run.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -122,7 +122,8 @@ function badLink(value) {
   return undefined;
 }
 
-/** The reports and history to install, or a throw naming what was refused. */
+/** The reports and history to install, or a throw naming what was refused.
+ *  The report names it allows are `slug.py`'s output shape; keep them in step. */
 function accept(store, entries) {
   let total = 0;
   for (const [path, e] of entries) {
@@ -210,7 +211,7 @@ async function main() {
     install(accepted);
     say(`building the nightly's data: ${accepted.reports.size} reports gated against this commit`);
   } finally {
-    if (existsSync(store)) rmSync(store, { recursive: true, force: true });
+    rmSync(store, { recursive: true, force: true });
   }
 }
 

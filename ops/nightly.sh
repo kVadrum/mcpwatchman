@@ -21,11 +21,11 @@
 #
 # Exit status: 0 published — or, when not publishing, committed or nothing to
 # commit, or its data is on dev and the site waits for a sync. 11 a quiet skip:
-# nothing committed or published because origin/main has not caught up with dev,
-# or moved during the run (the unit counts it a success). Any other non-zero
-# means the site was not confirmed updated: scan_cohort.py's own codes pass
-# through — 2 a refused page set, 3 a systemic our-side failure — and 10+ are
-# this wrapper's.
+# main and dev score under different contracts, so nothing reached dev, and
+# nothing was published or a sync overtook the run (the unit counts it a
+# success). Any other non-zero means the site was not confirmed updated:
+# scan_cohort.py's own codes pass through — 2 a refused page set, 3 a systemic
+# our-side failure — and 10+ are this wrapper's.
 
 set -euo pipefail
 umask 077
@@ -87,11 +87,11 @@ GITHUB_CREDENTIAL=(MCPWATCHMAN_GITHUB_TOKEN GITHUB_TOKEN)
 # for months. /var/tmp is disk, unsnapshotted, and swept by systemd-tmpfiles.
 SCAN_TMP="${MCPW_SCAN_TMP:-/var/tmp/mcpwatchman-$(id -u)}"
 
-# push_ref REFSPEC: the data push. With MCPW_DEPLOY_KEY (a write deploy key for this repository
-# alone) it goes over SSH with that key; without it, through the operator's git
-# credential helper — whatever `gh` holds, which is every repository they can
-# write. Only the deploy key lets a tag ruleset stop this process creating a
-# release tag, because a deploy key is not the operator.
+# push_ref REFSPEC: the data push. With MCPW_DEPLOY_KEY (a write deploy key for
+# this repository alone) it goes over SSH with that key; without it, through the
+# operator's git credential helper — whatever `gh` holds, which is every
+# repository they can write. Only the deploy key lets a tag ruleset stop this
+# process creating a release tag, because a deploy key is not the operator.
 push_ref() {
   if [[ -z "${MCPW_DEPLOY_KEY:-}" ]]; then
     git push -q origin "$1"
@@ -110,9 +110,10 @@ push_ref() {
 }
 
 cleanup() {
-  git -C "$REPO" worktree remove --force "$WORK/main" 2>/dev/null || true
-  git -C "$REPO" worktree remove --force "$WORK/dev" 2>/dev/null || true
-  git -C "$REPO" worktree remove --force "$WORK/published" 2>/dev/null || true
+  local tree
+  for tree in main dev published; do
+    git -C "$REPO" worktree remove --force "$WORK/$tree" 2>/dev/null || true
+  done
   git -C "$REPO" worktree prune
   rm -rf "$WORK"
   # A scan killed mid-fetch (the unit's timeout) leaves its workspace behind.
@@ -283,8 +284,8 @@ stage "${GITHUB_CREDENTIAL[@]}" -- env "${SCAN_GIT[@]}" "$PY" "$REPO/ops/visibil
 # the one the file was last brought up to. main's code derives it, like the
 # scan; a main that predates it is the ordinary between-syncs state, logged and
 # passed over. Tonight's scans join it only when they will be committed — under
-# a contract mismatch they are deployed but never recorded in git, and the
-# history records what git does.
+# a contract mismatch they are published but never recorded on `dev`, and the
+# history records what `dev` does.
 # ⚠ UNDER A MISMATCH main's own committed history deploys, and nothing of
 # dev's: a history file is a published surface like the pages (Codex leg,
 # 2026-11-03). Withholding dev's points by contract was not enough. A server
@@ -424,29 +425,22 @@ case "$rc" in
 esac
 fi
 
-if [[ "$PUBLISH" != "1" ]]; then
-  case "$DATA" in
-    committed)
-      log "committed to dev; MCPW_PUBLISH is not 1, so not published (the next sync publishes it)"
-      exit 0 ;;
-    unchanged)
-      log "nothing to commit; MCPW_PUBLISH is not 1, so not published"
-      exit 0 ;;
-  esac
-  # Neither committed nor deployed. The contract mismatch behind it is the
-  # ordinary between-syncs state, so this is the same quiet "waiting for a
-  # sync" as a main without the guard — never a success that claims a commit.
-  log "SKIPPED: nothing committed or deployed — the contracts differ until the next sync"
-  exit 11
-fi
-
 # Nothing more to do tonight, and that is expected: 0 when the data reached dev
-# (or had nothing new), 11 when it did not.
+# (or had nothing new), 11 when it did not — a contract mismatch is the ordinary
+# between-syncs state, never a success that claims a commit.
 quiet_end() {
   log "$1"
   [[ "$DATA" == contract ]] && exit 11
   exit 0
 }
+
+if [[ "$PUBLISH" != "1" ]]; then
+  case "$DATA" in
+    committed) quiet_end "committed to dev; MCPW_PUBLISH is not 1, so not published (the next sync publishes it)" ;;
+    unchanged) quiet_end "nothing to commit; MCPW_PUBLISH is not 1, so not published" ;;
+    contract) quiet_end "SKIPPED: nothing committed or deployed — the contracts differ until the next sync" ;;
+  esac
+fi
 
 # main_moved: origin/main is no longer the commit tonight's data was gated on.
 main_moved() {
