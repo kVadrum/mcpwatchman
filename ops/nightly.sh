@@ -280,11 +280,11 @@ stage "${GITHUB_CREDENTIAL[@]}" -- env "${SCAN_GIT[@]}" "$PY" "$REPO/ops/visibil
 # passed over. Tonight's scans join it only when they will be committed — under
 # a contract mismatch they are deployed but never recorded in git, and the
 # history records what git does.
-# ⚠ UNDER A MISMATCH the history is seeded from dev's, which carries dev's own
-# contract (the regeneration a ruleset bump ships with) — scores this night's
-# scans.json was composed to leave out. So dev's contract is WITHHELD from what
-# deploys, and every fallback is main's committed history, never dev's: a
-# history file is a published surface like the pages (Codex leg, 2026-11-03).
+# ⚠ UNDER A MISMATCH main's own committed history deploys, and nothing of
+# dev's: a history file is a published surface like the pages (Codex leg,
+# 2026-11-03). Withholding dev's points by contract was not enough. A server
+# with no Code Safety score carries no ruleset version, so 194 points from an
+# unsynced scanner passed that filter (rehearsed 2026-12-23).
 HISTORY=unchanged
 hist_fallback="$DEV_SHA"
 [[ "$MAIN_CONTRACT" == "$DEV_CONTRACT" ]] || hist_fallback="$MAIN_SHA"
@@ -301,11 +301,9 @@ if [[ -f "$MAIN/ops/score_history.py" ]]; then
   hist_ok=1
   if [[ "$MAIN_CONTRACT" == "$DEV_CONTRACT" ]]; then
     hist_args+=(--scans "$MAIN/site/src/data/scans.json")
-  elif grep -q -- '--withhold-contract' "$MAIN/ops/score_history.py"; then
-    hist_args+=(--withhold-contract "$DEV_CONTRACT")
   else
     hist_ok=0
-    log "main's score_history.py cannot withhold dev's contract — main's own history deploys tonight"
+    log "contracts differ — main's own history deploys tonight"
     keep_fallback_history
   fi
   if [[ $hist_ok -eq 1 ]]; then
