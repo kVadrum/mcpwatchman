@@ -38,6 +38,7 @@ class Repo:
         self.env = {"PATH": f"{bin_dir}:{os.environ['PATH']}", "HOME": str(root),
                     "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
                     "GITHUB_REF": "refs/heads/main", "GITHUB_REPOSITORY": "o/r",
+                    "GITHUB_ACTOR": "operator", "GITHUB_ACTOR_ID": "7",
                     "APP_TOKEN": "t", "GITHUB_OUTPUT": str(root / "output"),
                     "GITHUB_STEP_SUMMARY": str(root / "summary")}
         self.tree.mkdir()
@@ -72,6 +73,16 @@ class Repo:
         self.git("commit", "-q", "--allow-empty", "-m", subject)
         return self.git("rev-parse", "HEAD")
 
+    def raw_commit(self, subject: bytes, count: int = 1) -> None:
+        """Onto `dev` byte for byte: `git commit` would repair the encoding."""
+        stream = b"".join(
+            b"commit refs/heads/dev\ncommitter T <t@example.invalid> 0 +0000\n"
+            b"data %d\n%s\n%s" % (len(subject), subject,
+                                 b"" if n else b"from refs/heads/dev^0\n")
+            for n in range(count))
+        subprocess.run([GIT, "fast-import", "--quiet"],  # noqa: S603
+                       cwd=self.tree, env=self.env, input=stream, check=True)
+
     def publish_dev(self, **run: object) -> None:
         self.git("push", "-qf", "origin", "dev")
         self.ci({"head_sha": self.git("rev-parse", "dev"), **run})
@@ -83,11 +94,23 @@ class Repo:
             json.dumps({"workflow_runs": [{**green, **run} for run in runs]}))
 
     def run(self, *args: str, **env: str) -> tuple[int, str]:
+        """As a run just started from `main` would, unless `env` says otherwise."""
+        started = {"GITHUB_SHA": self.main()}
         done = subprocess.run(  # noqa: S603
-            [sys.executable, str(SCRIPT), *args], cwd=self.tree, env={**self.env, **env},
-            capture_output=True, text=True)
+            [sys.executable, "-I", str(SCRIPT), *args], cwd=self.tree,
+            env={**self.env, **started, **env}, capture_output=True, text=True)
         assert not done.stderr, done.stderr
         return done.returncode, done.stdout
+
+    def main(self) -> str:
+        return self.git("ls-remote", str(self.origin), "refs/heads/main").split()[0]
+
+    def page(self) -> str:
+        """The approval page for `dev`, which must not reach the log."""
+        rc, out = self.run("check", self.git("rev-parse", "dev"))
+        assert rc == 0, out
+        assert len(out.splitlines()) == 1 and "##[" not in out
+        return (self.root / "summary").read_text()
 
     def refs(self) -> str:
         return self.git("ls-remote", str(self.origin))
@@ -95,8 +118,7 @@ class Repo:
     def refused(self, *args: str, because: str, **env: str) -> None:
         """Refused by BOTH commands, for this reason, with origin untouched."""
         before = self.refs()
-        base = self.git("ls-remote", str(self.origin), "refs/heads/main").split()[0]
-        for command in (["check", *args], ["push", *args, "--base", base]):
+        for command in (["check", *args], ["push", *args, "--tag", "v1.1.0"]):
             rc, out = self.run(*command, **env)
             assert rc == 1, out
             assert out.startswith("::error::sync refused: "), out
@@ -112,31 +134,75 @@ def repo(tmp_path: Path) -> Repo:
 def test_an_approved_sync_moves_main_and_tags_exactly_that_commit(repo: Repo) -> None:
     rc, out = repo.run("check", repo.tip)
     assert rc == 0, out
-    assert (repo.root / "output").read_text() == f"base={repo.base}\n"
+    assert (repo.root / "output").read_text() == "tag=v1.1.0\n"
     assert repo.tip not in repo.git("ls-remote", str(repo.origin), "refs/heads/main")
 
-    rc, out = repo.run("push", repo.tip, "--base", repo.base)
+    rc, out = repo.run("push", repo.tip, "--tag", "v1.1.0")
     assert rc == 0, out
     refs = repo.refs()
     assert f"{repo.tip}\trefs/heads/main" in refs
     assert f"{repo.tip}\trefs/tags/v1.1.0^{{}}" in refs
+    assert "tagger operator <7+operator@users.noreply.github.com>" in repo.git(
+        "cat-file", "tag", "v1.1.0")
 
 
 def test_the_approval_page_names_the_move_the_tag_and_every_commit(repo: Repo) -> None:
     repo.commit("1.1.0", "third \u202e reversed", extra=".github/workflows/ci.yml")
     repo.publish_dev()
-    assert repo.run("check", repo.git("rev-parse", "dev"))[0] == 0
-    page = (repo.root / "summary").read_text()
+    page = repo.page()
     assert repo.base[:9] in page and repo.git("rev-parse", "dev") in page
     assert "`v1.1.0`" in page and "publishes to PyPI" in page
     assert "second" in page and "third  reversed" in page
     assert "Changes the sync, release or CI code" in page
-    assert "`.github/workflows/ci.yml`" in page
+    assert "\n.github/workflows/ci.yml\n" in page
 
 
 def test_an_ordinary_sync_carries_no_gate_warning(repo: Repo) -> None:
-    assert repo.run("check", repo.tip)[0] == 0
-    assert "Changes the sync" not in (repo.root / "summary").read_text()
+    assert "Changes the sync" not in repo.page()
+
+
+@pytest.mark.parametrize("path", ["ops/sync_main.py", "requirements/build.txt"])
+def test_the_page_warns_about_code_that_guards_a_sync_or_release(repo: Repo, path: str) -> None:
+    repo.commit("1.1.0", "chore: helper", extra=path)
+    repo.publish_dev()
+    assert f"\n{path}\n" in repo.page()
+
+
+@pytest.mark.parametrize("brk", ["\r", "\x0b", "\x0c", "\x1c", "\x85", "\u2028", "\u2029"])
+def test_a_commit_subject_cannot_write_on_the_page(repo: Repo, brk: str) -> None:
+    """Each of these is a line break to Python; a fence on its own line would end
+    the block, and an unclosed comment after it hide every older commit."""
+    repo.commit("1.1.0", f"ok{brk}```{brk}<!--{brk}##[add-mask]second")
+    repo.publish_dev()
+    lines = repo.page().splitlines()
+    assert lines.count("```") == 1 and lines[-1] == "```"
+    assert not any(line.startswith("<!--") for line in lines)
+
+
+def test_a_file_name_cannot_write_on_the_page(repo: Repo) -> None:
+    repo.commit("1.1.0", "x", extra=".github/a\n```\n<!--")
+    repo.publish_dev()
+    lines = repo.page().splitlines()
+    assert ".github/a```<!--" in lines and lines.count("```") == 2
+
+
+def test_the_page_stays_under_githubs_limit_and_says_what_it_leaves_out(repo: Repo) -> None:
+    """Over 1 MiB, GitHub drops the page and leaves the job green."""
+    repo.raw_commit(b"y" * 3000, count=501)
+    repo.publish_dev()
+    page = repo.page()
+    assert len(page.encode()) < 2**20 and "Commits: 502 " in page
+    assert "... and 2 more NOT LISTED" in page
+    assert sum("yyy" in line for line in page.splitlines()) == 500
+
+
+def test_a_subject_that_is_not_utf8_or_is_empty_still_syncs(repo: Repo) -> None:
+    repo.raw_commit(b"caf\xe9")
+    repo.raw_commit(b"")
+    repo.publish_dev()
+    assert "caf\ufffd" in repo.page()
+    rc, out = repo.run("push", repo.git("rev-parse", "dev"), "--tag", "v1.1.0")
+    assert rc == 0, out
 
 
 def test_a_commit_not_on_dev_is_refused(repo: Repo) -> None:
@@ -194,6 +260,30 @@ def test_an_unreadable_ci_result_is_refused(repo: Repo) -> None:
     repo.refused(repo.tip, because="could not read CI's result")
 
 
+def test_a_ci_answer_that_is_not_json_is_refused(repo: Repo) -> None:
+    (repo.root / "runs.json").write_text("<html>")
+    repo.refused(repo.tip, because="not the expected JSON")
+
+
+@pytest.mark.parametrize(("version", "because"), [
+    ("1.2.0rc1", "not an X.Y.Z version"),
+    ('1.2.0"\nversion = "1.2.0', "no readable version"),
+    ("0.9.0", "goes back"),
+])
+def test_a_version_that_cannot_be_released_is_refused(
+        repo: Repo, version: str, because: str) -> None:
+    bad = repo.commit(version, "bad version", init=version.split('"')[0])
+    repo.publish_dev()
+    repo.refused(bad, because=because)
+
+
+def test_a_tag_on_an_earlier_commit_of_another_version_is_refused(repo: Repo) -> None:
+    """`v1.1.0` put on the 1.0.0 commit: it would never be released as itself."""
+    repo.git("tag", "v1.1.0", repo.base)
+    repo.git("push", "-q", "origin", "v1.1.0")
+    repo.refused(repo.tip, because="already names")
+
+
 def test_versions_that_disagree_are_refused_before_main_moves(repo: Repo) -> None:
     half = repo.commit("1.2.0", "half a bump", init="1.1.0")
     repo.publish_dev()
@@ -209,25 +299,47 @@ def test_a_version_already_released_from_another_commit_is_refused(repo: Repo) -
 
 
 def test_a_range_without_a_bump_keeps_its_tag(repo: Repo) -> None:
-    assert repo.run("push", repo.tip, "--base", repo.base)[0] == 0
+    assert repo.run("push", repo.tip, "--tag", "v1.1.0")[0] == 0
     later = repo.commit("1.1.0", "test: only a test")
     repo.publish_dev()
-    rc, out = repo.run("push", later, "--base", repo.tip)
+    assert "Tag: none" in repo.page()
+    rc, out = repo.run("push", later, "--tag", "")
     assert rc == 0 and "none created" in out, out
     refs = repo.refs()
     assert f"{later}\trefs/heads/main" in refs
     assert f"{repo.tip}\trefs/tags/v1.1.0^{{}}" in refs
 
 
-def test_an_approval_for_an_older_main_is_refused(repo: Repo) -> None:
-    """Approved, then another sync landed first: the page no longer describes this."""
-    assert repo.run("push", repo.tip, "--base", repo.base)[0] == 0
+def test_a_run_started_from_an_older_main_is_refused(repo: Repo) -> None:
+    """Another sync landed during the wait, or an old run was re-run: the page, or
+    this script, is not the current one."""
+    assert repo.run("push", repo.tip, "--tag", "v1.1.0")[0] == 0
     later = repo.commit("1.2.0", "next")
     repo.publish_dev()
+    repo.refused(later, because="start a new run", GITHUB_SHA=repo.base)
+
+
+@pytest.mark.parametrize("promised", ["", "v1.0.9"])
+def test_a_tag_the_page_did_not_name_is_never_created(repo: Repo, promised: str) -> None:
     before = repo.refs()
-    rc, out = repo.run("push", later, "--base", repo.base)
-    assert rc == 1 and "main moved" in out, out
+    rc, out = repo.run("push", repo.tip, "--tag", promised)
+    assert rc == 1 and "the page said tag" in out, out
     assert repo.refs() == before
+
+
+def test_the_token_reaches_git_only_through_its_environment(repo: Repo) -> None:
+    log = repo.root / "git.log"
+    wrapper = repo.root / "bin/git"
+    wrapper.write_text(f'#!/bin/sh\necho "$* | $GIT_CONFIG_COUNT | $GIT_CONFIG_KEY_0 '
+                       f'| $GIT_CONFIG_VALUE_0" >> "{log}"\nexec "{GIT}" "$@"\n')
+    wrapper.chmod(0o755)
+    assert repo.run("push", repo.tip, "--tag", "v1.1.0")[0] == 0
+    calls = [line for line in log.read_text().splitlines() if "AUTHORIZATION" in line]
+    assert len(calls) == 1
+    command, count, key, value = calls[0].split(" | ")
+    assert command.startswith("push --atomic") and "eC1hY2Nlc3M" not in command
+    assert count == "1" and key == "http.https://github.com/.extraheader"
+    assert value == "AUTHORIZATION: basic eC1hY2Nlc3MtdG9rZW46dA=="  # x-access-token:t
 
 
 def test_a_refused_tag_leaves_main_where_it_was(repo: Repo) -> None:
@@ -236,7 +348,7 @@ def test_a_refused_tag_leaves_main_where_it_was(repo: Repo) -> None:
     hook.write_text('#!/bin/sh\ncase "$1" in refs/tags/*) exit 1;; esac\n')
     hook.chmod(0o755)
     before = repo.refs()
-    rc, out = repo.run("push", repo.tip, "--base", repo.base)
+    rc, out = repo.run("push", repo.tip, "--tag", "v1.1.0")
     assert rc == 1 and "git push failed" in out, out
     assert repo.refs() == before
 
@@ -265,6 +377,15 @@ def test_sync_never_checks_out_the_commit_or_pastes_it_into_a_shell() -> None:
             if step.get("uses", "").startswith("actions/checkout@"):
                 assert "ref" not in step["with"]
                 assert step["with"]["persist-credentials"] is False
+
+
+def test_a_synced_module_cannot_run_in_place_of_the_standard_library() -> None:
+    """Without -I, `ops/` comes first on the import path: an `ops/json.py` synced
+    once would run beside the App's token from then on."""
+    runs = [step["run"] for job in _workflow("sync.yml")["jobs"].values()
+            for step in job["steps"] if "run" in step]
+    assert len(runs) == 2
+    assert all(run.startswith("python3 -I ops/sync_main.py ") for run in runs)
 
 
 def test_sync_can_only_be_started_by_hand() -> None:

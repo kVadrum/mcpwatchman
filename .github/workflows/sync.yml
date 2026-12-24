@@ -35,14 +35,14 @@ jobs:
       contents: read
       actions: read  # CI's result on the commit
     outputs:
-      base: ${{ steps.check.outputs.base }}
+      tag: ${{ steps.check.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - id: check
-        run: python3 ops/sync_main.py check "$COMMIT"
+        run: python3 -I ops/sync_main.py check "$COMMIT"
         env:
           COMMIT: ${{ inputs.commit }}
           GH_TOKEN: ${{ github.token }}
@@ -69,9 +69,9 @@ jobs:
           permission-contents: write
           # GitHub can refuse an App's push that changes .github/workflows without it.
           permission-workflows: write
-      - run: python3 ops/sync_main.py push "$COMMIT" --base "$BASE"
+      - run: python3 -I ops/sync_main.py push "$COMMIT" --tag "$TAG"
         env:
           COMMIT: ${{ inputs.commit }}
-          BASE: ${{ needs.check.outputs.base }}
+          TAG: ${{ needs.check.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}
