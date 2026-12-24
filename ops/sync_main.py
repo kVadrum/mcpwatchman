@@ -33,6 +33,7 @@ VERSION = re.compile(r"\d+\.\d+\.\d+")
 INIT_VERSION = re.compile(r'^__version__ = "([^"]+)"$', re.MULTILINE)
 GIT = shutil.which("git") or "git"
 GH = shutil.which("gh") or "gh"
+SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
 
 # Code that decides or performs a sync or a release. The approval page names
 # any of it that changes, because the next sync runs under the changed copy.
@@ -154,8 +155,7 @@ def describe(plan: Plan) -> str:
     if count > MAX_LISTED:
         commits.append(f"... and {count - MAX_LISTED} older commits NOT LISTED")
     gates = git("diff", "--name-only", plan.base, plan.commit, "--", *GATE_PATHS).splitlines()
-    url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
-           f"{os.environ['GITHUB_REPOSITORY']}/compare/{plan.base}...{plan.commit}")
+    url = f"{SERVER}/{os.environ['GITHUB_REPOSITORY']}/compare/{plan.base}...{plan.commit}"
     tag = (f"creates `{plan.tag}`, which **publishes to PyPI**" if plan.tag
            else f"none: `v{plan.version}` already names an earlier commit of this version")
     lines = [f"## Sync main to v{plan.version}", "",
@@ -172,9 +172,8 @@ def push(plan: Plan) -> None:
     """`main` and the tag together or not at all, and never by force."""
     # The token travels in the environment: an argument shows in the process list.
     basic = base64.b64encode(f"x-access-token:{os.environ['APP_TOKEN']}".encode()).decode()
-    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
     env = {**os.environ, "GIT_CONFIG_COUNT": "1",
-           "GIT_CONFIG_KEY_0": f"http.{server}/.extraheader",
+           "GIT_CONFIG_KEY_0": f"http.{SERVER}/.extraheader",
            "GIT_CONFIG_VALUE_0": f"AUTHORIZATION: basic {basic}"}
     refs = [f"{plan.commit}:refs/heads/main"]
     if plan.tag:
