@@ -162,11 +162,37 @@ def test_an_ordinary_sync_carries_no_gate_warning(repo: Repo) -> None:
 
 
 @pytest.mark.parametrize("path", [
-    "ops/sync_main.py", "requirements/build.txt", "hatch.toml"])
+    "ops/sync_main.py", "requirements/build.txt", "hatch.toml", ".gitignore", ".hgignore"])
 def test_the_page_warns_about_code_that_guards_a_sync_or_release(repo: Repo, path: str) -> None:
     repo.commit("1.1.0", "chore: helper", extra=path)
     repo.publish_dev()
     assert f"\n{path}\n" in repo.page()
+
+
+@pytest.mark.parametrize("folder", ["", "src/mcpwatchman/", "```" + " " * 220 + "/"])
+def test_the_page_warns_when_a_checkout_could_differ_from_the_commit(
+        repo: Repo, folder: str) -> None:
+    repo.commit("1.1.0", "chore: line endings", extra=f"{folder}.gitattributes")
+    repo.publish_dev()
+    page = repo.page()
+    assert "\n.gitattributes (can rewrite files as they are checked out)\n" in page
+    assert sum(line.startswith("```") for line in page.splitlines()) == 4
+
+
+def test_no_number_of_changed_files_hides_how_the_package_is_built(repo: Repo) -> None:
+    for n in range(501):
+        path = repo.tree / f".github/{n}"
+        path.parent.mkdir(exist_ok=True)
+        path.touch()
+    (repo.tree / ".gitattributes").touch()
+    with (repo.tree / "pyproject.toml").open("a") as handle:
+        handle.write("[build-system]\nrequires = []\n")
+    repo.git("add", "-A")
+    repo.git("commit", "-qm", "chore: many files")
+    repo.publish_dev()
+    page = repo.page()
+    assert "more NOT LISTED" in page
+    assert "\npyproject.toml (how the wheel is built)\n.gitattributes (can rewrite" in page
 
 
 @pytest.mark.parametrize("table", ["build-system]\nrequires = []",
@@ -179,15 +205,18 @@ def test_the_page_warns_when_the_wheel_is_built_differently(repo: Repo, table: s
     assert "\npyproject.toml (how the wheel is built)\n" in repo.page()
 
 
-def test_the_page_warns_when_a_build_setting_only_changes_type(repo: Repo) -> None:
-    """hatchling refuses the integer, and only the release builds the sdist."""
-    for value in ("true", "1"):
+@pytest.mark.parametrize(("before", "after"), [
+    ("true", "1"), ('"datetime.date(2026, 12, 24)"', "2026-12-24")])
+def test_the_page_warns_when_a_build_setting_only_changes_type(
+        repo: Repo, before: str, after: str) -> None:
+    """Each pair is equal to a comparison that loses TOML's types."""
+    for value in (before, after):
         repo.commit("1.1.0", "chore: packaging")
         with (repo.tree / "pyproject.toml").open("a") as handle:
             handle.write(f"[tool.hatch.build]\nreproducible = {value}\n")
         repo.git("commit", "-qam", "chore: packaging")
         repo.publish_dev()
-        if value == "true":
+        if value == before:
             tip = repo.git("rev-parse", "dev")
             assert repo.run("push", tip, "--tag", "v1.1.0")[0] == 0
     assert "\npyproject.toml (how the wheel is built)\n" in repo.page()

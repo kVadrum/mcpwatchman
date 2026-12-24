@@ -163,7 +163,8 @@ def test_a_manifest_git_cannot_read_fails_the_build(checkout: Checkout, tmp_path
     broken = tmp_path / "bin" / "git"
     broken.parent.mkdir()
     # The script runs `git -C STORE cat-file`: the subcommand, never a path's words.
-    broken.write_text('#!/bin/sh\n[ "$3" = cat-file ] && exit 128\n'
+    # It reads its input before failing, or the script can meet a broken pipe first.
+    broken.write_text('#!/bin/sh\n[ "$3" = cat-file ] && { cat >/dev/null; exit 128; }\n'
                       f'exec {shlex.quote(GIT)} "$@"\n')
     broken.chmod(0o755)
     rc, out = checkout.build(PATH=f"{broken.parent}:{os.environ['PATH']}")
