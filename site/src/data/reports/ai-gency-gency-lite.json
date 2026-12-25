@@ -2,9 +2,9 @@
  "name": "ai.gency/gency-lite",
  "version": "1.0.0",
  "slug": "ai-gency-gency-lite",
- "scanned_at": "2026-12-23T21:50:09+00:00",
+ "scanned_at": "2026-12-25T03:09:42+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/studiolab-dev/gency-lite",
  "package": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "be6b9fe6d4c4303833d2da0b51cfbd3947bc6652657f74ce020762caa093aa63",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

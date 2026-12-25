@@ -2,9 +2,9 @@
  "name": "io.github.sadri-dridi/json-bytes",
  "version": "1.0.0",
  "slug": "io-github-sadri-dridi-json-bytes",
- "scanned_at": "2026-12-23T21:54:04+00:00",
+ "scanned_at": "2026-12-25T03:13:52+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/sadri-dridi/named-mcp-utilities",
  "package": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 91 day(s) before 2026-12-23",
+     "detail": "last commit 93 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "6aa569833012309bf107252b776d37bfab874251880e47d7970341be1d8e9647",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

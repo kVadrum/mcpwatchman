@@ -2,9 +2,9 @@
  "name": "io.github.letoribo/mcp-graphql-enhanced",
  "version": "5.5.1",
  "slug": "io-github-letoribo-mcp-graphql-enhanced",
- "scanned_at": "2026-12-23T20:55:22+00:00",
+ "scanned_at": "2026-12-25T02:29:41+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/letoribo/mcp-graphql-enhanced",
  "package": "npm:@letoribo/mcp-graphql-enhanced@5.5.1",
@@ -249,7 +249,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-23",
+     "detail": "last commit 4 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -273,7 +273,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 4 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -397,7 +397,7 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-23T20:55:31+00:00",
+  "fetched_at": "2026-12-25T02:29:48+00:00",
   "system": "npm",
   "package": "@letoribo/mcp-graphql-enhanced",
   "version": "5.5.1",
@@ -410,6 +410,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "08fe8080303b27175f1e13f0f48b528558325c3b41ef05ef3ac54a20c8d2e388",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

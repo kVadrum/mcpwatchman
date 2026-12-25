@@ -2,9 +2,9 @@
  "name": "ai.lumify/sports-intelligence",
  "version": "1.0.2",
  "slug": "ai-lumify-sports-intelligence",
- "scanned_at": "2026-12-23T21:23:37+00:00",
+ "scanned_at": "2026-12-25T02:47:19+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/lumifyai/settlesports",
  "package": "",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "173288e4087ed0c0343c9ceae6ceb854986f0f9b",
+ "repository_commit": "0e330dd7a88d7d912faf540e00440fb3ed33575a",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 60,
@@ -118,7 +118,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 41,
+   "score": 49,
    "reason": "",
    "assessed_weight": "0.7",
    "fault": null,
@@ -129,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 54 day(s) before 2026-12-23",
+     "detail": "last commit 1 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 71.9 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 73.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -273,6 +273,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c5654549116e31552a4a86c4eba4f1c0b5d697dbc011550694f8cf9cfb9b3d89",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

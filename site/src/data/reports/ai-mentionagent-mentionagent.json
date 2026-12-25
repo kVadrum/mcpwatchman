@@ -2,9 +2,9 @@
  "name": "ai.mentionagent/mentionagent",
  "version": "1.1.0",
  "slug": "ai-mentionagent-mentionagent",
- "scanned_at": "2026-12-23T21:50:40+00:00",
+ "scanned_at": "2026-12-25T03:10:22+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/BuildsbyMatt/mentionagent-claude-skill",
  "package": "",
@@ -93,9 +93,9 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 64,
+   "score": 54,
    "reason": "",
-   "assessed_weight": "0.9",
+   "assessed_weight": "0.7",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -104,7 +104,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 11 day(s) before 2026-12-23",
+     "detail": "last commit 13 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -116,7 +116,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 70.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 72.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -128,7 +128,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 29 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "a release exists but fewer than two fall inside `03` \u00a75's 12-month window, so no median gap can be taken \u2014 and \u00a75's remaining bands are all defined on that median. A limit of the methodology, not of this repository.",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "703ef4e7fcc8105d65d303cf6cfa3bb6f302dbe0ca1fab1dc4938571f51ba504",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

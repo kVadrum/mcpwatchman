@@ -2,9 +2,9 @@
  "name": "io.github.lexbritten/probe",
  "version": "0.1.0",
  "slug": "io-github-lexbritten-probe",
- "scanned_at": "2026-12-23T21:52:02+00:00",
+ "scanned_at": "2026-12-25T03:11:33+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/lexbritten/probe-mcp",
  "package": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 113 day(s) before 2026-12-23",
+     "detail": "last commit 115 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5b37195608ba051265e2af8c372b8b97be13a2a726f2c3f2e777f5e065bfdf9c",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

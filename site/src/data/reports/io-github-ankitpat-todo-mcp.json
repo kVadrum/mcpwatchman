@@ -2,9 +2,9 @@
  "name": "io.github.AnkitPat/todo-mcp",
  "version": "1.0.0",
  "slug": "io-github-ankitpat-todo-mcp",
- "scanned_at": "2026-12-23T21:51:49+00:00",
+ "scanned_at": "2026-12-25T03:11:20+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/AnkitPat/todo-mcp",
  "package": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "0c8974882364740a9b9dbf63b8bfcb1e136369bcf9cb9647b75b3173dda12df5",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

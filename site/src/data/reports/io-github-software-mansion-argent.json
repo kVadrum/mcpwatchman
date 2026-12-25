@@ -1,13 +1,13 @@
 {
  "name": "io.github.software-mansion/argent",
- "version": "0.39.0",
+ "version": "0.40.0",
  "slug": "io-github-software-mansion-argent",
- "scanned_at": "2026-12-23T21:05:36+00:00",
+ "scanned_at": "2026-12-25T02:28:34+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/software-mansion/argent",
- "package": "npm:@swmansion/argent@0.39.0",
+ "package": "npm:@swmansion/argent@0.40.0",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
@@ -116,7 +116,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 118 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at dist/cli-cmds.mjs:11440; Secret Keyword at dist/cli-cmds.mjs:11441; Secret Keyword at dist/cli-cmds.mjs:11969; Secret Keyword at dist/cli-cmds.mjs:12898; Secret Keyword at dist/cli-cmds.mjs:12906; Secret Keyword at dist/cli-cmds.mjs:13639; Secret Keyword at dist/cli-cmds.mjs:13677; Secret Keyword at dist/cli-cmds.mjs:34937; Hex High Entropy String at dist/cli-cmds.mjs:38561; Hex High Entropy String at dist/cli-cmds.mjs:50503; \u2026and 108 more matches",
+     "detail": "detect-secrets matched 118 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at dist/cli-cmds.mjs:11440; Secret Keyword at dist/cli-cmds.mjs:11441; Secret Keyword at dist/cli-cmds.mjs:11969; Secret Keyword at dist/cli-cmds.mjs:12899; Secret Keyword at dist/cli-cmds.mjs:12907; Secret Keyword at dist/cli-cmds.mjs:13643; Secret Keyword at dist/cli-cmds.mjs:13681; Secret Keyword at dist/cli-cmds.mjs:34943; Hex High Entropy String at dist/cli-cmds.mjs:38638; Hex High Entropy String at dist/cli-cmds.mjs:50746; \u2026and 108 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -153,7 +153,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 0 day(s) before 2026-12-23",
+     "detail": "last commit 2 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -177,7 +177,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 0 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -301,10 +301,10 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-23T21:06:20+00:00",
+  "fetched_at": "2026-12-25T02:29:10+00:00",
   "system": "npm",
   "package": "@swmansion/argent",
-  "version": "0.39.0",
+  "version": "0.40.0",
   "nodes": 0,
   "direct": 0,
   "skipped_nodes": 0,
@@ -313,7 +313,7 @@
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "a9c76e980497392be7605c352a1f615053e7725de8ea4296b5327b9ac97b6350",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "registry_entry_hash": "827c909aa223566c385d3f991422a8c05129ff0bda19cc1e8a345c014ddd122d",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

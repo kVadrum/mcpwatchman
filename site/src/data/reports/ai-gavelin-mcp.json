@@ -2,9 +2,9 @@
  "name": "ai.gavelin/mcp",
  "version": "1.0.0",
  "slug": "ai-gavelin-mcp",
- "scanned_at": "2026-12-23T21:21:34+00:00",
+ "scanned_at": "2026-12-25T02:45:15+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/gavelin-ai/mcp",
  "package": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 87 day(s) before 2026-12-23",
+     "detail": "last commit 89 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 71.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 73.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -850,6 +850,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c7e7aa3460c81c27996a9fcd79c0a229706a0b2c9a847b20064020b18ccc2dc1",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

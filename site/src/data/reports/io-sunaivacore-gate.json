@@ -2,9 +2,9 @@
  "name": "io.sunaivacore/gate",
  "version": "2.0.4",
  "slug": "io-sunaivacore-gate",
- "scanned_at": "2026-12-23T21:55:39+00:00",
+ "scanned_at": "2026-12-25T03:15:22+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "",
  "package": "npm:@sunaiva/gate@2.0.4",
@@ -253,7 +253,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-23T21:55:40+00:00",
+  "fetched_at": "2026-12-25T03:15:24+00:00",
   "system": "npm",
   "package": "@sunaiva/gate",
   "version": "2.0.4",
@@ -279,6 +279,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "7d8499ffa9688582356caf039f630cb4ded2803cb7d549f52e5e5d4e855d5363",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

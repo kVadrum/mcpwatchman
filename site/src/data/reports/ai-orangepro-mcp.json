@@ -2,9 +2,9 @@
  "name": "ai.orangepro/mcp",
  "version": "0.2.65",
  "slug": "ai-orangepro-mcp",
- "scanned_at": "2026-12-23T21:08:37+00:00",
+ "scanned_at": "2026-12-25T02:35:22+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/OrangeproAI/orangepro-mcp",
  "package": "npm:@orangepro/mcp-server@0.2.65",
@@ -104,7 +104,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 12 day(s) before 2026-12-23",
+     "detail": "last commit 1 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -128,7 +128,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 12 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 14 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -252,7 +252,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-23T21:08:42+00:00",
+  "fetched_at": "2026-12-25T02:35:26+00:00",
   "system": "npm",
   "package": "@orangepro/mcp-server",
   "version": "0.2.65",
@@ -265,6 +265,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "b9d8af63ba522e1b10b654bad820613b2d3bee8a0aafc77e51e9417364616c84",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

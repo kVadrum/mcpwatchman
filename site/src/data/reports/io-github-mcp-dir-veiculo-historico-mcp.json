@@ -2,9 +2,9 @@
  "name": "io.github.mcp-dir/veiculo_historico-mcp",
  "version": "0.1.0",
  "slug": "io-github-mcp-dir-veiculo-historico-mcp",
- "scanned_at": "2026-12-23T21:52:48+00:00",
+ "scanned_at": "2026-12-25T03:12:24+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/mcp-dir/veiculo_historico-mcp",
  "package": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 130 day(s) before 2026-12-23",
+     "detail": "last commit 132 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "adfbb4469d7c6be7297d6e76b58b07161145c414f84a17bff9b16e8e281fc572",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

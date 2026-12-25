@@ -2,9 +2,9 @@
  "name": "ai.featureboard/featureboard",
  "version": "0.7.0",
  "slug": "ai-featureboard-featureboard",
- "scanned_at": "2026-12-23T21:50:04+00:00",
+ "scanned_at": "2026-12-25T03:09:36+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "",
  "repository_url": "https://github.com/valentil/featureboard-mcp",
  "package": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "219752f1b2198040a97e10db16e45f6d1b9e96e3785e14115bc6df181398a35b",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

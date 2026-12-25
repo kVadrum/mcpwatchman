@@ -2,9 +2,9 @@
  "name": "io.github.vsh5dvsch7-png/yueying",
  "version": "0.2.1",
  "slug": "io-github-vsh5dvsch7-png-yueying",
- "scanned_at": "2026-12-23T21:47:55+00:00",
+ "scanned_at": "2026-12-25T03:07:33+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/vsh5dvsch7-png/yueying",
  "package": "pypi:yueying@0.2.1",
@@ -152,19 +152,18 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 65,
+   "score": 75,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.9",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
-    "project",
-    "publisher"
+    "project"
    ],
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 101 day(s) before 2026-12-23",
+     "detail": "last commit 103 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -176,7 +175,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "this repository has no issues `03` \u00a75's window covers. An unanswered issue scores 0 under \u00a75, but a repository with no issues filed has not failed to answer one.",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 0.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -188,7 +187,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 101 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 103 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -314,7 +313,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-23T21:47:59+00:00",
+  "fetched_at": "2026-12-25T03:07:37+00:00",
   "system": "PyPI",
   "package": "yueying",
   "version": "0.2.1",
@@ -340,6 +339,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "0375a352e4c7cd11a69ef2a0ae2c178440c352368211e29f5c96361a9c44b46f",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

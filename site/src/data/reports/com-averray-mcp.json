@@ -2,9 +2,9 @@
  "name": "com.averray/mcp",
  "version": "1.1.0",
  "slug": "com-averray-mcp",
- "scanned_at": "2026-12-23T21:27:36+00:00",
+ "scanned_at": "2026-12-25T02:50:48+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/averray-agent/agent",
  "package": "",
@@ -23,7 +23,7 @@
   "code_safety": {
    "axis": "code_safety",
    "score": 68,
-   "reason": "3 requests made by browser or mobile code are listed but not deducted; 62 findings in test code are listed but not deducted; 46 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 2 files could not be parsed and were not scanned",
+   "reason": "3 requests made by browser or mobile code are listed but not deducted; 62 findings in test code are listed but not deducted; 46 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 1 file could not be parsed and was not scanned",
    "assessed_weight": "0.99",
    "fault": null,
    "evidence_omitted": 58,
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-23",
+     "detail": "last commit 3 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 14 issue(s) in the last 6 months: 93.9 day(s) to first maintainer comment",
+     "detail": "median over 14 issue(s) in the last 6 months: 95.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -1456,6 +1456,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d93c99216ced7738499d71e9680416c1ff008fcd439dc9d4d04caa77aa90e5f2",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

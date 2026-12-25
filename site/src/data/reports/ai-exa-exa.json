@@ -2,9 +2,9 @@
  "name": "ai.exa/exa",
  "version": "3.7.0",
  "slug": "ai-exa-exa",
- "scanned_at": "2026-12-23T20:55:32+00:00",
+ "scanned_at": "2026-12-25T02:29:49+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/exa-labs/exa-mcp-server",
  "package": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-12-23",
+     "detail": "last commit 6 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 45 issue(s) in the last 6 months: 68.3 day(s) to first maintainer comment",
+     "detail": "median over 44 issue(s) in the last 6 months: 67.2 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -850,6 +850,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "506d6c8b87586236b06b7418ac14470d8e36b21061933ba842e32a799c7d0f5c",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }

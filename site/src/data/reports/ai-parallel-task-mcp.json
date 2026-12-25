@@ -2,9 +2,9 @@
  "name": "ai.parallel/task-mcp",
  "version": "1.0.0",
  "slug": "ai-parallel-task-mcp",
- "scanned_at": "2026-12-23T21:26:12+00:00",
+ "scanned_at": "2026-12-25T02:49:33+00:00",
  "methodology_version": "0.2.0",
- "scanner_version": "0.48.13",
+ "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/parallel-web/task-mcp",
  "package": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 103 day(s) before 2026-12-23",
+     "detail": "last commit 105 day(s) before 2026-12-25",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -118,7 +118,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 70.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 72.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "0af4824974f055eb62a738542688345e48d0122533de3ef0c7cc9c70edbc0e74",
- "checked_at": "2026-12-23T20:35:41+00:00",
+ "checked_at": "2026-12-25T02:08:46+00:00",
  "findings_tracked_since": "2026-10-10"
 }
