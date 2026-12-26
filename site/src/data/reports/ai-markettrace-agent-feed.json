@@ -2,7 +2,7 @@
  "name": "ai.markettrace/agent-feed",
  "version": "1.21.0",
  "slug": "ai-markettrace-agent-feed",
- "scanned_at": "2026-12-25T02:28:29+00:00",
+ "scanned_at": "2026-12-26T02:24:51+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-25",
+     "detail": "last commit 2 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +142,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 72.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 73.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -274,6 +274,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5648f26e008df8e62c41e45178894be862b3530f9f4d1bc71ec42a4dfb7cf527",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

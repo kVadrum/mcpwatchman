@@ -2,7 +2,7 @@
  "name": "com.footballagentindex/site",
  "version": "1.0.1",
  "slug": "com-footballagentindex-site",
- "scanned_at": "2026-12-25T03:10:59+00:00",
+ "scanned_at": "2026-12-26T03:01:39+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "912a1ff683ceca5386e4e9e7f6692761608526b094f8a1a483f2e6ebc0e2be73",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

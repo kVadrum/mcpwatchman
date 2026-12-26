@@ -2,7 +2,7 @@
  "name": "ai.fodda/mcp-server",
  "version": "1.46.164",
  "slug": "ai-fodda-mcp-server",
- "scanned_at": "2026-12-25T02:35:56+00:00",
+ "scanned_at": "2026-12-26T02:30:18+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -539,7 +539,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-12-25",
+     "detail": "last commit 5 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -551,7 +551,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 73.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 74.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -563,7 +563,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 79 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 80 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -842,6 +842,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "e17d889ce65557be120a4d94d1282fb9a66428aed36b89b9df8c431684cd9c13",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

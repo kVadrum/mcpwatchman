@@ -2,7 +2,7 @@
  "name": "io.github.JasonColapietro/suede-skills-mcp",
  "version": "0.19.4",
  "slug": "io-github-jasoncolapietro-suede-skills-mcp",
- "scanned_at": "2026-12-25T02:55:02+00:00",
+ "scanned_at": "2026-12-26T02:47:24+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -143,7 +143,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 0 day(s) before 2026-12-25",
+     "detail": "last commit 1 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -155,7 +155,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 12.4 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 12.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -167,7 +167,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 41 days (by releases), last release 62 day(s) ago",
+     "detail": "median release gap 41 days (by releases), last release 63 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -293,7 +293,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-25T02:55:10+00:00",
+  "fetched_at": "2026-12-26T02:47:30+00:00",
   "system": "npm",
   "package": "suede-skills-mcp",
   "version": "0.19.4",
@@ -306,6 +306,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "9ec2fdff87a843a04cf4a47907230e8509515a528058467fd8407e810ad0fa42",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

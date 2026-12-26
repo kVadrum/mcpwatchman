@@ -2,7 +2,7 @@
  "name": "io.github.Servosity/wordpress-mcp",
  "version": "0.1.14",
  "slug": "io-github-servosity-wordpress-mcp",
- "scanned_at": "2026-12-25T02:34:10+00:00",
+ "scanned_at": "2026-12-26T02:29:03+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -333,7 +333,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-25",
+     "detail": "last commit 2 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -345,7 +345,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 39 issue(s) in the last 6 months: 44.1 day(s) to first maintainer comment",
+     "detail": "median over 39 issue(s) in the last 6 months: 45.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -357,7 +357,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -479,6 +479,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "3523531653530937aced6b057bfd23c5e1f04f384515167e67505b34a24911c5",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

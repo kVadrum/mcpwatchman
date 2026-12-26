@@ -2,7 +2,7 @@
  "name": "io.github.usekaneo/kaneo",
  "version": "0.1.14",
  "slug": "io-github-usekaneo-kaneo",
- "scanned_at": "2026-12-25T03:07:00+00:00",
+ "scanned_at": "2026-12-26T02:58:28+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,10 +14,10 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "f1dd9c3cd555bf8bee4e9ad8fe33f6b9738b6505",
+ "repository_commit": "7c41e01328d1ac787819c7d1623a0da6f7c70033",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4934,
+ "files_scanned": 4998,
  "files_pruned": 16,
  "axes": {
   "code_safety": {
@@ -707,7 +707,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-25",
+     "detail": "last commit 2 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -719,7 +719,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 30 issue(s) in the last 6 months: 8.2 day(s) to first maintainer comment",
+     "detail": "median over 30 issue(s) in the last 6 months: 9.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -731,7 +731,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 12 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 13 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -855,7 +855,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-25T03:07:25+00:00",
+  "fetched_at": "2026-12-26T02:58:50+00:00",
   "system": "npm",
   "package": "@kaneo/mcp",
   "version": "0.1.14",
@@ -868,6 +868,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "90e0574f81c2bc051af08a877e829b77a48c930e2c0cedf5d6c12758d5e8cf15",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

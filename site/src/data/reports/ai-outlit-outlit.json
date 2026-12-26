@@ -2,7 +2,7 @@
  "name": "ai.outlit/outlit",
  "version": "1.1.0",
  "slug": "ai-outlit-outlit",
- "scanned_at": "2026-12-25T02:48:53+00:00",
+ "scanned_at": "2026-12-26T02:41:36+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -191,7 +191,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 77,
+   "score": 67,
    "reason": "",
    "assessed_weight": "0.75",
    "fault": null,
@@ -202,7 +202,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 8 day(s) before 2026-12-25",
+     "detail": "last commit 9 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -214,7 +214,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 59.7 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 60.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -226,7 +226,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 35 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 36 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -951,6 +951,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5a0f2b9da3b2b73d44f922ed73e1ef079927db2636e3c44310e5d08bb790d018",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }
