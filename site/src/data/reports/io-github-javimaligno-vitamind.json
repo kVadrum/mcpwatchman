@@ -2,7 +2,7 @@
  "name": "io.github.JaviMaligno/vitamind",
  "version": "1.0.0",
  "slug": "io-github-javimaligno-vitamind",
- "scanned_at": "2026-12-25T02:55:10+00:00",
+ "scanned_at": "2026-12-26T02:47:30+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "8e6a77920f192563c2aa6d8b92e55810c452e71b",
+ "repository_commit": "0b0d22ea9626c8a5ebf125bc2a49803ca07a78b6",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 406,
+ "files_scanned": 408,
  "files_pruned": 5,
  "axes": {
   "code_safety": {
@@ -83,7 +83,7 @@
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "lib/mcp-tools.ts",
-     "line": 688,
+     "line": 679,
      "excerpt": "    // with Open-Meteo's own UV as the fallback (lib/cloud-transmission.ts).\n    upstreamUrl = url.toString();\n    const main = fetch(upstreamUrl, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });\n    const radUrl = radiationUrl(url);\n    const radiation = fetch(radUrl, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
@@ -95,7 +95,7 @@
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "lib/mcp-tools.ts",
-     "line": 690,
+     "line": 681,
      "excerpt": "    const main = fetch(upstreamUrl, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });\n    const radUrl = radiationUrl(url);\n    const radiation = fetch(radUrl, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) })\n      .then((r) => {\n        if (r.ok) return r.json();",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
@@ -670,7 +670,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 56 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at docs/analytics-results/2026-09-28-mcp-deployment.json:3; Hex High Entropy String at lib/content-revision.ts:269; Hex High Entropy String at lib/content-revision.ts:271; Hex High Entropy String at lib/content-revision.ts:272; Hex High Entropy String at lib/content-revision.ts:273; Hex High Entropy String at lib/content-revision.ts:274; Hex High Entropy String at lib/content-revision.ts:275; Hex High Entropy String at lib/content-revision.ts:314; Hex High Entropy String at lib/content-revision.ts:315; Hex High Entropy String at lib/content-revision.ts:316; \u2026and 46 more matches",
+     "detail": "detect-secrets matched 56 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at docs/analytics-results/2026-09-28-mcp-deployment.json:3; Hex High Entropy String at lib/content-revision.ts:275; Hex High Entropy String at lib/content-revision.ts:277; Hex High Entropy String at lib/content-revision.ts:278; Hex High Entropy String at lib/content-revision.ts:279; Hex High Entropy String at lib/content-revision.ts:280; Hex High Entropy String at lib/content-revision.ts:281; Hex High Entropy String at lib/content-revision.ts:324; Hex High Entropy String at lib/content-revision.ts:325; Hex High Entropy String at lib/content-revision.ts:326; \u2026and 46 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 21 day(s) before 2026-12-25",
+     "detail": "last commit 22 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -770,7 +770,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 18,
+   "score": 29,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -859,90 +859,6 @@
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
      "severity": "high",
      "first_seen": "2026-12-02",
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-7qx7-33qx-rqx2",
-     "detail": "direct, CVSS 6.9, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-7qx7-33qx-rqx2",
-     "finding": "next:GHSA-7qx7-33qx-rqx2",
-     "severity": "medium",
-     "first_seen": "2026-11-20",
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-mfr8-8qww-v76h",
-     "detail": "direct, CVSS 6.3, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-mfr8-8qww-v76h",
-     "finding": "next:GHSA-mfr8-8qww-v76h",
-     "severity": "medium",
-     "first_seen": "2026-11-17",
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-pc58-hwjq-p385",
-     "detail": "direct, CVSS 6.3, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-pc58-hwjq-p385",
-     "finding": "next:GHSA-pc58-hwjq-p385",
-     "severity": "medium",
-     "first_seen": "2026-11-20",
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-rhh4-g77r-r9qj",
-     "detail": "direct, CVSS 6.3, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rhh4-g77r-r9qj",
-     "finding": "next:GHSA-rhh4-g77r-r9qj",
-     "severity": "medium",
-     "first_seen": "2026-11-20",
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-vc7v-qv4w-wrv8",
-     "detail": "direct, CVSS 6.3, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-vc7v-qv4w-wrv8",
-     "finding": "next:GHSA-vc7v-qv4w-wrv8",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-vvgp-ww4w-46vf",
-     "detail": "direct, CVSS 6.3, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-vvgp-ww4w-46vf",
-     "finding": "next:GHSA-vvgp-ww4w-46vf",
-     "severity": "medium",
-     "first_seen": "2026-11-20",
-     "deducts": true
-    },
-    {
-     "label": "next 16.4.1 \u2014 GHSA-f3mh-rxg3-f5g2",
-     "detail": "direct, CVSS 6.0, fixed in 16.4.5",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-f3mh-rxg3-f5g2",
-     "finding": "next:GHSA-f3mh-rxg3-f5g2",
-     "severity": "medium",
-     "first_seen": "2026-11-20",
      "deducts": true
     },
     {
@@ -1069,6 +985,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "218d16893de2bbc76073102d52c6551a09423e517e35582e8451068bb311ace5",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

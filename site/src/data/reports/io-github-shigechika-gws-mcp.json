@@ -2,7 +2,7 @@
  "name": "io.github.shigechika/gws-mcp",
  "version": "0.22.5-mcp.42",
  "slug": "io-github-shigechika-gws-mcp",
- "scanned_at": "2026-12-25T02:37:18+00:00",
+ "scanned_at": "2026-12-26T02:31:30+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 25 day(s) before 2026-12-25",
+     "detail": "last commit 26 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 25 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 26 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -459,6 +459,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d79c6e7af705f3bb6d5bdaf5b2a9b23ad4304e965c5f5aea3dbedd41dddaec31",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

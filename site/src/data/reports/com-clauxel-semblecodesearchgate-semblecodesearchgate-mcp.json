@@ -16,7 +16,7 @@
  "ref_matched_version": false,
  "repository_commit": "4d4571c7e0ebb567d2e02cb8ce95fae04c2f6c80",
  "registry_state": "delisted",
- "registry_note": "The registry no longer lists this server (last checked 2026-12-25). This page is kept because its URL is public; the scores below are from the last scan taken while the server was listed, on 2026-12-23, and have not been recomputed, because there is no current entry to scan.",
+ "registry_note": "The registry no longer lists this server (last checked 2026-12-26). This page is kept because its URL is public; the scores below are from the last scan taken while the server was listed, on 2026-12-23, and have not been recomputed, because there is no current entry to scan.",
  "files_scanned": 0,
  "files_pruned": 0,
  "axes": {
@@ -250,6 +250,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "901bb0a4655e5ec551c25260f913428ba45c8cd5d8b1524b70aa1625fcf59e4f",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

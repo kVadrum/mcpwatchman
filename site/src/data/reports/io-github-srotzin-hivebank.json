@@ -2,7 +2,7 @@
  "name": "io.github.srotzin/hivebank",
  "version": "1.0.0",
  "slug": "io-github-srotzin-hivebank",
- "scanned_at": "2026-12-25T03:06:33+00:00",
+ "scanned_at": "2026-12-26T02:58:08+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -178,7 +178,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 236 day(s) before 2026-12-25",
+     "detail": "last commit 237 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -899,6 +899,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "cc8492e4733dc711744317fc1d1fce9d1f8651356c119df4ce44897abc7edaba",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

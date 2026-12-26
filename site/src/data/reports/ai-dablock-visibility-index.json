@@ -2,7 +2,7 @@
  "name": "ai.dablock/visibility-index",
  "version": "1.0.2",
  "slug": "ai-dablock-visibility-index",
- "scanned_at": "2026-12-25T02:42:13+00:00",
+ "scanned_at": "2026-12-26T02:35:55+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -131,7 +131,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-25",
+     "detail": "last commit 6 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -277,6 +277,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "1fbe4adef757de2bbb20c4eca121664c3e143102b862d6eb45df7a9c81bd1dcd",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

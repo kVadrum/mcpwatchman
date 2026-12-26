@@ -2,7 +2,7 @@
  "name": "ai.duami/intent-exchange",
  "version": "0.3.0",
  "slug": "ai-duami-intent-exchange",
- "scanned_at": "2026-12-25T02:42:50+00:00",
+ "scanned_at": "2026-12-26T02:36:26+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "",
@@ -251,6 +251,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c82d85bb2a35338168e1c19321ea1752bb01fd9c50cb692454d47cc663578775",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "ai.gondola/gondola",
  "version": "0.1.7",
  "slug": "ai-gondola-gondola",
- "scanned_at": "2026-12-25T02:38:15+00:00",
+ "scanned_at": "2026-12-26T02:32:13+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 31 day(s) before 2026-12-25",
+     "detail": "last commit 32 day(s) before 2026-12-26",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 5 issue(s) in the last 6 months: 73.9 day(s) to first maintainer comment",
+     "detail": "median over 5 issue(s) in the last 6 months: 74.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 57 days (by releases), last release 100 day(s) ago",
+     "detail": "median release gap 57 days (by releases), last release 101 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -852,6 +852,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "0b04d22aba29478c9088552fcbd589cbc4d93a3f080f102642bd0ffb7d58ec3f",
- "checked_at": "2026-12-25T02:08:46+00:00",
+ "checked_at": "2026-12-26T02:03:23+00:00",
  "findings_tracked_since": "2026-10-10"
 }
