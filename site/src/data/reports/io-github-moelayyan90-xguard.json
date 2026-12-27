@@ -1,8 +1,8 @@
 {
  "name": "io.github.moelayyan90/xguard",
- "version": "6.2.0",
+ "version": "7.0.0",
  "slug": "io-github-moelayyan90-xguard",
- "scanned_at": "2026-12-26T02:32:00+00:00",
+ "scanned_at": "2026-12-27T02:30:26+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,19 +14,19 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "7f7316ea3dcbf7f9d0e595c23de76c5fc6f12c1e",
+ "repository_commit": "080d57d8a701648f2e86c3829dac9a8496e57824",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 313,
+ "files_scanned": 314,
  "files_pruned": 17,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 61,
+   "score": 60,
    "reason": "1 finding from checks whose precision is not yet measured is listed but not deducted; 52 findings in test code are listed but not deducted; 17 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 1 file could not be parsed and was not scanned",
    "assessed_weight": "0.99",
    "fault": null,
-   "evidence_omitted": 61,
+   "evidence_omitted": 63,
    "unmeasured_faults": [
     "publisher"
    ],
@@ -562,6 +562,30 @@
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "scripts/trust-form-release.mjs",
+     "line": 36,
+     "excerpt": "  const url = 'https://api.cloudflare.com/client/v4/accounts/' + env.CLOUDFLARE_ACCOUNT_ID +\n    '/workers/scripts/xguard-mainnet/versions';\n  const r = await fetch(url, {redirect:'error', signal:AbortSignal.timeout(15000),\n    headers:{authorization:'Bearer ' + env.CLOUDFLARE_API_TOKEN}});\n  assert.ok(r.ok, 'Cannot confirm reviewed settings version');",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "scripts/upload-trust-preview.mjs",
+     "line": 79,
+     "excerpt": "      let visible = true;\n      for (const path of ['/', '/checkout', '/claim', '/trust-index.json']) {\n        const r = await fetch(origin + path, {\n          headers: { 'cache-control': 'no-cache', 'x-xguard-traffic-class': 'synthetic' },\n          redirect: 'error',",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "scripts/verify-index-receipts.mjs",
      "line": 17,
      "excerpt": "async function read(path) {\n  for (let retry = 0; retry < 3; retry++) {\n    const r = await fetch(base + path, {\n      headers: { 'x-xguard-traffic-class': 'synthetic', 'cache-control': 'no-cache' },\n      redirect: 'error',",
@@ -601,30 +625,6 @@
      "path": "scripts/verify-production-identity.mjs",
      "line": 116,
      "excerpt": "\nconst syntheticHeaders = { \"x-xguard-traffic-class\": \"synthetic\", \"user-agent\": \"xguard-production-verifier/5.2.0\" };\nconst home = await fetch(freshDiscoveryUrl(`${SITE}/`), { headers: syntheticHeaders, signal: AbortSignal.timeout(12_000) });\nconst homeText = await home.text();\nif (!home.ok || !homeText.includes(\"Turn any API into a paid API for AI agents\") || !homeText.includes(\"MONETIZE MY API\") || home.headers.get(\"x-xguard-version\") !== VERSION) fail(\"Homepage has stale identity\");",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "scripts/verify-production-identity.mjs",
-     "line": 119,
-     "excerpt": "const homeText = await home.text();\nif (!home.ok || !homeText.includes(\"Turn any API into a paid API for AI agents\") || !homeText.includes(\"MONETIZE MY API\") || home.headers.get(\"x-xguard-version\") !== VERSION) fail(\"Homepage has stale identity\");\nconst tryPage = await fetch(freshDiscoveryUrl(`${SITE}/try`), { headers: syntheticHeaders, signal: AbortSignal.timeout(12_000) });\nconst tryText = await tryPage.text();\nif (!tryPage.ok || !tryText.includes(\"Run free extraction\") || !tryText.includes(\"/v1/execute\")) fail(\"Live try page is missing the one-call payment path\");",
-     "url": "",
-     "finding": "mcp-js-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "scripts/verify-production-identity.mjs",
-     "line": 123,
-     "excerpt": "if (!tryPage.ok || !tryText.includes(\"Run free extraction\") || !tryText.includes(\"/v1/execute\")) fail(\"Live try page is missing the one-call payment path\");\n\nconst developers = await fetch(freshDiscoveryUrl(`${SITE}/developers`), { headers: syntheticHeaders, signal: AbortSignal.timeout(12_000) });\nconst developersText = await developers.text();\nif (!developers.ok || !developersText.includes(\"/v1/providers/operations\") || !developersText.includes(\"stable idempotency key\")) fail(\"Developer quickstart is missing or incomplete\");",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-26",
+     "detail": "last commit 0 day(s) before 2026-12-27",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 4 days (by releases), last release 97 day(s) ago",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -848,7 +848,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "898cddb1150cd42638d024681470170f1719f058e07e33aca3e45e8e0a492488",
- "checked_at": "2026-12-26T02:03:23+00:00",
+ "registry_entry_hash": "d93a8a14d91d6200b32dbb6b567056d0d372a0ad68b0c7e77a3a4b34b251533c",
+ "checked_at": "2026-12-27T02:09:59+00:00",
  "findings_tracked_since": "2026-10-10"
 }
