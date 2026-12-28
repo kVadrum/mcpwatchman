@@ -2,7 +2,7 @@
  "name": "io.github.skyhook-io/radar",
  "version": "1.25.0",
  "slug": "io-github-skyhook-io-radar",
- "scanned_at": "2026-12-27T02:30:39+00:00",
+ "scanned_at": "2026-12-28T02:29:16+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-27",
+     "detail": "last commit 2 day(s) before 2026-12-28",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -720,7 +720,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 14.7 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 15.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -732,7 +732,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 3 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -929,6 +929,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "9f40856cf0b2b5af80c7ef7707280f0f70154660afabd2c2b7dced359105043e",
- "checked_at": "2026-12-27T02:09:59+00:00",
+ "checked_at": "2026-12-28T02:08:05+00:00",
  "findings_tracked_since": "2026-10-10"
 }
