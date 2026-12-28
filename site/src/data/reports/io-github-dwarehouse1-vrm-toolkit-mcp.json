@@ -2,10 +2,10 @@
  "name": "io.github.dwarehouse1/vrm-toolkit-mcp",
  "version": "0.1.1",
  "slug": "io-github-dwarehouse1-vrm-toolkit-mcp",
- "scanned_at": "2026-12-27T03:00:56+00:00",
+ "scanned_at": "2026-12-28T02:57:03+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
- "ruleset_version": "0.1.5",
+ "ruleset_version": "",
  "repository_url": "https://github.com/dwarehouse1/vrm-toolkit-mcp",
  "package": "npm:vrm-toolkit-mcp@0.1.1",
  "source_state": "fetched",
@@ -14,18 +14,18 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "819630fddf540ff657ff3b206ecd50ea1a3b13f7",
+ "repository_commit": null,
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 12,
+ "files_scanned": 0,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 100,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release",
-   "assessed_weight": "1",
-   "fault": null,
+   "score": null,
+   "reason": "the published package carries its code only as build output (10 files under dist/ or build/), which this scanner does not read as the server's own source \u2014 a bundle can inline its dependencies' code; the declared repository could not be read to score instead",
+   "assessed_weight": "0",
+   "fault": "project",
    "evidence_omitted": 0,
    "unmeasured_faults": [],
    "evidence": []
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 144 day(s) before 2026-12-27",
+     "detail": "last commit 145 day(s) before 2026-12-28",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -255,7 +255,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-27T03:01:06+00:00",
+  "fetched_at": "2026-12-28T02:57:07+00:00",
   "system": "npm",
   "package": "vrm-toolkit-mcp",
   "version": "0.1.1",
@@ -413,6 +413,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "d482a62258ac359dc7c22554a423973fff23f892a9b601d2765897b1111de02b",
- "checked_at": "2026-12-27T02:09:59+00:00",
+ "checked_at": "2026-12-28T02:08:05+00:00",
  "findings_tracked_since": "2026-10-10"
 }
