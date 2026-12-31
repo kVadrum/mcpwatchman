@@ -260,7 +260,8 @@ def test_one_unconfirmed_repository_costs_its_own_page_its_refresh_not_the_run(
     assert rows[0] == after[0] and rows[2] == after[2]
     kept = rows[1]
     assert kept == {**before[1], "registry_state": "stale",
-                    "registry_note": kept["registry_note"]}, "only the label changes"
+                    "registry_note": kept["registry_note"],
+                    "status_changed_at": after[1]["scanned_at"]}, "only the label changes"
     note = kept["registry_note"]
     assert "could not be confirmed as publicly readable" in note, note
     assert "2026-10-19" in note, "the page says how old its numbers are"
@@ -325,6 +326,7 @@ def test_a_withheld_page_keeps_the_stamp_of_tonights_attempt() -> None:
     assert not orphans
     assert out[0]["registry_state"] == "stale"
     assert out[0]["checked_at"] == tonight
+    assert out[0]["status_changed_at"] == tonight, "the page says something new"
     # A run that does not stamp (`main` before the field): nothing is minted.
     unstamped = {k: v for k, v in row.items() if k != "checked_at"}
     plain = {k: v for k, v in previous.items() if k != "checked_at"}

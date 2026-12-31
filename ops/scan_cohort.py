@@ -63,6 +63,7 @@ from mcpwatchman.cohort import (
     publication_errors,
     published_limit,
     save,
+    stamp_status_change,
     systemic_staleness,
     unpublishable_gaps,
 )
@@ -616,7 +617,6 @@ def main() -> int:
 
     limit = _deadline_seconds()
     deadline = None if limit is None else started + limit
-    run_stamp = datetime.fromtimestamp(started, UTC).isoformat(timespec="seconds")
     not_reached: list[str] = []
     behind = 0  # of those, how many show a scan of an entry that has moved
     queue = _due_order(
@@ -634,7 +634,7 @@ def main() -> int:
             behind += moved
             reports[entry.name] = pass_by(
                 page, version=str(entry.version), moved=moved,
-                status=entry.status, observed_on=today, at=run_stamp,
+                status=entry.status, observed_on=today,
             )
             not_reached.append(entry.name)
             continue
@@ -708,6 +708,7 @@ def main() -> int:
     # Every row this run looked at carries the run's start, so the night is
     # judged on those rows (`cohort.checked_this_run`); a row it did not reach
     # keeps the stamp of the run that last did.
+    run_stamp = datetime.fromtimestamp(started, UTC).isoformat(timespec="seconds")
     passed_through = set(not_reached)
     for name in list(reports):
         if name not in passed_through:
@@ -769,7 +770,11 @@ def main() -> int:
     # Stamped last, against the report each page REPLACES — the only place a
     # static site can learn which findings are new (`mcpwatchman.feed`).
     ordered = [
-        stamp_first_seen(previous.get(pin.name), reports[pin.name], today)
+        stamp_status_change(
+            previous.get(pin.name),
+            stamp_first_seen(previous.get(pin.name), reports[pin.name], today),
+            run_stamp,
+        )
         for pin in grown.servers
     ]
     if growth:

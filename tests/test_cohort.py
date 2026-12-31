@@ -234,7 +234,7 @@ def test_a_page_passed_by_never_calls_its_scan_current(status: str, moved: bool)
     page = {"name": "x", "version": "1", "scanned_at": "2026-09-10T00:00:00+00:00",
             "registry_state": "deprecated", "registry_note": "The scan below is current."}
     note = pass_by(page, version="2", moved=moved, status=status,
-                   observed_on="2026-12-31", at="2026-12-31T03:00:00+00:00")["registry_note"]
+                   observed_on="2026-12-31")["registry_note"]
     assert "current" not in note
     assert "2026-09-10" in note and "2026-12-31" in note
 
@@ -244,26 +244,32 @@ def test_registry_text_in_a_note_passes_the_same_redaction_as_a_report(raw: str)
     """One lone surrogate fails the whole site build and a CGNAT literal the
     data commit, so either would cost the night over one publisher's string."""
     page = {"name": "x", "version": "1", "scanned_at": "2026-09-10T00:00:00+00:00"}
-    moved = pass_by(page, version=raw, moved=True, status=raw, observed_on="2026-12-31", at="t")
+    moved = pass_by(page, version=raw, moved=True, status=raw, observed_on="2026-12-31")
     marked = mark_status(page, status=raw, observed_on="2026-12-31")
     for text in (moved["registry_note"], marked["registry_note"], marked["registry_state"]):
         assert raw not in text
         text.encode()
 
 
-def test_a_relabelled_page_records_when_and_an_unchanged_one_does_not() -> None:
+def test_a_page_is_stamped_when_its_registry_line_changes_and_only_then() -> None:
+    from mcpwatchman.cohort import stamp_status_change
+
     page = {"name": "x", "version": "1", "scanned_at": "2026-09-10T00:00:00+00:00",
             "registry_state": "listed", "registry_note": ""}
-    kw = {"version": "2", "status": "active", "observed_on": "2026-12-31"}
-    assert pass_by(page, moved=False, at="t1", **kw) == page
-    changed = pass_by(page, moved=True, at="t1", **kw)
-    assert changed["status_changed_at"] == "t1"
-    assert pass_by(changed, moved=True, at="t2", **kw)["status_changed_at"] == "t1"
-    assert pass_by(changed, moved=False, at="t3", **kw)["status_changed_at"] == "t3"
-    assert changed["scanned_at"] == page["scanned_at"]
-    kept = carry_forward(changed, checked_on="2027-01-01", observation="o", state="stale",
-                         checked_at="t4")
-    assert "status_changed_at" not in kept, "a kept page is dated by its attempt"
+    moved = pass_by(page, version="2", moved=True, status="active", observed_on="2026-12-31")
+    changed = stamp_status_change(page, moved, "t1")
+    assert changed == {**moved, "status_changed_at": "t1"}
+    assert "status_changed_at" not in stamp_status_change(page, dict(page), "t1")
+    # A retry the same day says the same thing, whatever `checked_at` does.
+    kept = carry_forward(changed, checked_on="2027-01-01", observation="o", checked_at="t2")
+    kept = stamp_status_change(changed, kept, "t2")
+    assert kept["status_changed_at"] == "t2"
+    again = carry_forward(kept, checked_on="2027-01-01", observation="o", checked_at="t3")
+    assert stamp_status_change(kept, again, "t3")["status_changed_at"] == "t2"
+    # A new scan dates itself, and a page nobody had has nothing to compare.
+    rescan = {**page, "scanned_at": "2027-01-02T00:00:00+00:00"}
+    assert stamp_status_change(kept, rescan, "t4") == rescan
+    assert stamp_status_change(None, moved, "t4") == moved
 
 
 def test_a_carried_forward_report_keeps_its_scan_date_and_says_it_did() -> None:

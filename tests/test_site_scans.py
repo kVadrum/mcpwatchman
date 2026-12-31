@@ -1293,10 +1293,14 @@ def test_a_description_and_the_structured_data_carry_coverage_with_each_score(re
             part = f" ({percent}% measured)" if percent < 100 else ""
             assert f"{label} {axis['score']}{part}" in description, report["name"]
             off = _off_release(report)
-            assert (" from the default branch, not a tagged release" in description) is (
-                off == "all"), report["name"]
-            assert (", Code Safety from the repository's default branch" in description) is (
-                off == "code"), report["name"]
+            # Exact, after the registry's own text: a version string can say
+            # anything, so a phrase found somewhere in here proves nothing.
+            said = {"": "", "all": " from the default branch, not a tagged release",
+                    "code": ", Code Safety from the repository's default branch,"
+                            " not a tagged release"}[off]
+            assert description.endswith(
+                f"{report['version']}, scanned {report['scanned_at'][:10]}{said}, "
+                "with the evidence behind each deduction."), report["name"]
             assert measured[label]["value"] == axis["score"]
             assert measured[label]["description"].startswith(f"{percent}% of this axis")
             checked += 1
@@ -1332,15 +1336,19 @@ def test_a_page_is_dated_by_its_last_change_and_its_scores_by_their_scan(reports
     note is re-dated: under `scanned_at` alone neither would be recrawled."""
     sitemap = (DIST / "sitemap.xml").read_text()
     for r in reports:
-        want = max(filter(None, (r["scanned_at"], r.get("checked_at"), r.get("status_changed_at"))))
+        want = max(filter(None, (r["scanned_at"], r.get("status_changed_at"))))
         entry = f"/servers/{r['slug']}/</loc>\n    <lastmod>{want}</lastmod>"
         assert entry in sitemap, r["name"]
         html = (DIST / "servers" / r["slug"] / "index.html").read_text()
         graph = json.loads(_LD.findall(html)[0])["@graph"]
         page = next(n for n in graph if n["@type"] == "WebPage")
         assert page["dateModified"] == want, r["name"]
-    source = (SITE / "src" / "lib" / "reports.ts").read_text()
-    assert "r.status_changed_at" in source, "no committed page has the field yet"
+    # Held in the source too: until a run stamps a page, both dates are one.
+    src = SITE / "src"
+    assert "[r.scanned_at, r.status_changed_at]" in (src / "lib" / "reports.ts").read_text()
+    assert "lastmod: pageModified(report)" in (src / "pages" / "sitemap.xml.ts").read_text()
+    page_source = (src / "pages" / "servers" / "[slug].astro").read_text()
+    assert "modified={pageModified(report)}" in page_source
 
 
 @needs_dist
@@ -1363,8 +1371,12 @@ def test_the_opening_line_claims_nothing_was_found_only_where_we_looked(reports)
         ), report["name"]
         off = _off_release(report)
         assert ("not a tagged release" in opening[1]) is bool(off), report["name"]
+        borrowed = axes["code_safety"]["score"] is not None and (
+            "scored on the declared repository" in axes["code_safety"]["reason"])
         assert ("with Code Safety read from its repository" in opening[1]) is (
-            off == "code"), report["name"]
+            borrowed), report["name"]
+        if borrowed:
+            assert "published source" not in opening[1], report["name"]
         if axes["code_safety"]["score"] is None:
             assert "published source" not in opening[1], report["name"]
         scored = {k: a for k, a in axes.items() if a["score"] is not None}

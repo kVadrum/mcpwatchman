@@ -451,7 +451,6 @@ OUR_STATES = CARRIED_STATES | {CHANGED_STATE, "listed"}
 
 def pass_by(
     page: dict, *, version: str, moved: bool, status: str, observed_on: str,
-    at: str,
 ) -> dict:
     """The page to publish for a server this run listed but did not scan.
 
@@ -459,16 +458,26 @@ def pass_by(
     re-derived, from tonight's entry. So a page is never left stating an entry
     that moved, and a label clears itself when the entry reverts.
 
-    `moved` is whether tonight's entry differs from the one the scan read. `at`
-    is this run's stamp, kept as `status_changed_at` when the status line is not
-    the one published before: neither `scanned_at` nor `checked_at` moves, so
-    nothing else would tell a crawler the page did.
+    `moved` is whether tonight's entry differs from the one the scan read.
     """
-    said = _registry_line(page, version=version, moved=moved, status=status,
-                          observed_on=observed_on)
-    if all(page.get(key) == value for key, value in said.items()):
-        return page
-    return {**page, **said, "status_changed_at": at}
+    return {**page, **_registry_line(page, version=version, moved=moved,
+                                     status=status, observed_on=observed_on)}
+
+
+def stamp_status_change(before: dict | None, row: dict, at: str) -> dict:
+    """`row` with `status_changed_at` = `at` when it keeps `before`'s scan and
+    says something new about the registry.
+
+    `scanned_at` cannot date that change and `checked_at` moves on a retry that
+    changed nothing, so this is what dates the PAGE (the site's `pageModified`).
+    Compared here, on the row about to be written, so no path that keeps a page
+    has to remember to stamp it. A row kept unchanged carries its old stamp.
+    """
+    if before is None or row.get("scanned_at") != before.get("scanned_at"):
+        return row
+    if all(row.get(k) == before.get(k) for k in ("registry_state", "registry_note")):
+        return row
+    return {**row, "status_changed_at": at}
 
 
 def _registry_line(
@@ -537,8 +546,6 @@ def carry_forward(
     if state not in CARRIED_STATES:
         raise ValueError(f"not a carried state: {state!r}")
     carried = dict(previous)
-    # An earlier night's relabelling is over: `checked_at` dates this one.
-    carried.pop("status_changed_at", None)
     if checked_at:
         carried["checked_at"] = checked_at
     # ⚠ THIS WAS HARDCODED `"delisted"` AND PUBLISHED A CONTRADICTION. The

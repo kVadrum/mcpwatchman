@@ -314,6 +314,7 @@ def test_a_scan_that_raises_costs_that_page_its_refresh_not_the_run(
     assert rows["ai.a/one"]["scanned_at"] == "2026-09-20T00:00:00+00:00", "the rest rescanned"
     assert rows["ai.b/two"]["scanned_at"] == "2026-09-19T00:00:00+00:00"
     assert rows["ai.b/two"]["registry_state"] == "stale"
+    assert rows["ai.b/two"]["status_changed_at"] == rows["ai.b/two"]["checked_at"]
     assert state["calls"].count("ai.b/two") == 2, "retried once, like any our-side gap"
     captured = capsys.readouterr()
     assert "ValueError" in captured.err and "Traceback" in captured.err, "a defect to fix"

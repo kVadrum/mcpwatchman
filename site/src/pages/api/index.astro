@@ -143,7 +143,7 @@ const historyShape = `{
     <dl class="defs">
       <div><dt>name, slug, version</dt><dd>The registry name and version scanned, and the URL-safe slug.</dd></div>
       <div><dt>scanned_at</dt><dd>When the scan ran, ISO 8601 with offset.</dd></div>
-      <div><dt>status_changed_at</dt><dd>When a run that did not reach this server last rewrote its <code>registry_state</code> or <code>registry_note</code>. Absent otherwise, including on a record a run tried and kept, which <code>checked_at</code> dates. The scores are always dated by <code>scanned_at</code>.</dd></div>
+      <div><dt>status_changed_at</dt><dd>When a run last rewrote <code>registry_state</code> or <code>registry_note</code> while keeping the older scan. Absent on a record no run has rewritten since its scan, or since this field was introduced. The scores are always dated by <code>scanned_at</code>.</dd></div>
       <div><dt>checked_at</dt><dd>When a scan run last looked at this server, ISO 8601 with offset: earlier than <code>scanned_at</code> when that run scanned it, later when that run kept the older scan. Absent until a run has stamped the record.</dd></div>
       <div><dt>registry_entry_hash</dt><dd>SHA-256, in hex, of the registry entry this scan read (its <code>server</code> object as canonical JSON). It changes when the publisher edits the entry, even at the same version. Absent on a record scanned before the field existed.</dd></div>
       <div><dt>methodology_version, ruleset_version, scanner_version</dt><dd>What produced the scores. <code>ruleset_version</code> is empty when no rule ran.</dd></div>

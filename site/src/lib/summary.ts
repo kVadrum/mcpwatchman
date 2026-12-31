@@ -47,12 +47,16 @@ const onBranch = (report: Report) => report.ref_matched_version === false;
 
 /**
  * The package shipped no code to score, so Code Safety alone was read from the
- * repository, and there too no tag matched. `ref_matched_version` describes the
- * package; the axis's own reason is the only record of this.
+ * repository. `ref_matched_version` describes the package; the axis's own
+ * reason is the only record of this.
  */
-const codeOnBranch = (report: Report) =>
-  !onBranch(report) &&
+const codeFromRepo = (report: Report) =>
   axisOf(report, "code_safety").score !== null &&
+  axisOf(report, "code_safety").reason.includes("scored on the declared repository");
+
+/** …and no tag matched there either, so it was the default branch. */
+const codeOnBranch = (report: Report) =>
+  codeFromRepo(report) &&
   axisOf(report, "code_safety").reason.includes("default branch was read");
 
 /** Whether every score describes the version the registry lists. */
@@ -79,10 +83,10 @@ export function opening(report: Report): string {
   if (scored.length === 0) return "";
   const date = report.scanned_at.slice(0, 10);
   const scores = (key: string) => axisOf(report, key).score !== null;
-  // Read, but holding no code we could score: "source" would overstate it.
+  // Read, but not for its code: "source" would overstate it.
   const what = onBranch(report)
     ? "the default branch of this server's repository, not a tagged release,"
-    : `this server's published ${scores("code_safety") ? "source" : "files"}`;
+    : `this server's published ${scores("code_safety") && !codeFromRepo(report) ? "source" : "files"}`;
   // Maintenance is measured from the repository's history, which an unreadable
   // package leaves reachable.
   const instead = scores("maintenance") ? "and the repository's public activity" : "alone";
@@ -91,7 +95,9 @@ export function opening(report: Report): string {
       ? `mcpwatchman read ${what} on ${date}` +
         (codeOnBranch(report)
           ? ", with Code Safety read from its repository's default branch, not a tagged release,"
-          : "")
+          : codeFromRepo(report)
+            ? ", with Code Safety read from its repository,"
+            : "")
       : `mcpwatchman could not read this server's source on ${date}, so it used the registry entry ${instead}`;
   const lowest = scored.reduce((a, b) => (b.score < a.score ? b : a));
   const lows = scored.filter((a) => a.score === lowest.score);
