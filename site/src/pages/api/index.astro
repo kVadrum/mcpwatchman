@@ -149,7 +149,7 @@ const historyShape = `{
       <div><dt>repository_url, repository_commit, package</dt><dd>What was read. The commit names the exact tree; <code>null</code> when no repository was read.</dd></div>
       <div><dt>source_state, source_subject, source_reason</dt><dd>Whether source could be read, and if not, whether the repository or the package was the problem, in a sentence.</dd></div>
       <div><dt>ref_matched_version</dt><dd><code>true</code>, <code>false</code> (the default branch was read instead of the release) or <code>null</code> (nothing established it). <code>null</code> is not <code>false</code>.</dd></div>
-      <div><dt>registry_state, registry_note</dt><dd><code>"listed"</code> with an empty note, or another value that explains itself in the note: <code>"deprecated"</code>, <code>"delisted"</code>, <code>"stale"</code>.</dd></div>
+      <div><dt>registry_state, registry_note</dt><dd><code>"listed"</code> with an empty note, or another value that explains itself in the note: <code>"deprecated"</code>, <code>"delisted"</code>, <code>"stale"</code>, <code>"changed"</code>.</dd></div>
       <div><dt>axes.&lt;key&gt;.score</dt><dd>0–100, or <code>null</code> when not assessed.</dd></div>
       <div><dt>axes.&lt;key&gt;.assessed_weight</dt><dd>The measured share of the axis, a decimal string.</dd></div>
       <div><dt>axes.&lt;key&gt;.fault</dt><dd>Whose gap an unassessed axis is; <code>null</code> on a scored axis.</dd></div>

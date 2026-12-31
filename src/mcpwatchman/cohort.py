@@ -411,11 +411,11 @@ def mark_status(report: dict, *, status: str, observed_on: str) -> dict:
     # `active` and `deprecated`), which is exactly when to install it — the
     # durable fix is to stop sharing one field between the two vocabularies,
     # and that is a published-schema decision rather than a guard.
-    if status in CARRIED_STATES:
+    if status in OUR_STATES:
         raise CohortError(
             f"the registry reported status {status!r}, which collides with a "
-            "state of ours that publication treats as already-vetted — "
-            "relaying it would disable the gap check for this server"
+            "state of ours — relaying it would publish our meaning of the word "
+            "as the registry's, and a carried one would disable the gap check"
         )
     marked = dict(report)
     marked["registry_state"] = status
@@ -432,6 +432,55 @@ def mark_status(report: dict, *, status: str, observed_on: str) -> dict:
 # registry no longer carries the server, `stale` when it does and this run
 # could not measure it. `unpublishable_gaps` does not re-litigate either.
 CARRIED_STATES = frozenset({"delisted", "stale"})
+
+# The registry entry moved after the scan on the page, and no run has read the
+# new one yet. NOT a carried state: its gaps are judged like any page's.
+CHANGED_STATE = "changed"
+
+# Words of ours in a field that also relays the registry's.
+OUR_STATES = CARRIED_STATES | {CHANGED_STATE}
+
+
+def pass_by(
+    page: dict, *, version: str, moved: bool, status: str, observed_on: str
+) -> dict:
+    """The page to publish for a server this run listed but did not scan.
+
+    The scan is untouched; only what the page says about the REGISTRY is
+    re-derived, from tonight's entry. So a page is never left stating an entry
+    that moved, and a label clears itself when the entry reverts.
+
+    `moved` is whether tonight's entry differs from the one the scan read.
+    """
+    if not moved:
+        if status == "active":
+            return {**page, "registry_state": "listed", "registry_note": ""}
+        if page.get("registry_state") == status:
+            return page
+        return mark_status(page, status=status, observed_on=observed_on)
+    scanned = str(page.get("version", ""))
+    what = (
+        f"now lists version {version}"
+        if version != scanned
+        else f"has changed its entry for version {version}"
+    )
+    scanned_on = str(page.get("scanned_at", ""))[:10]
+    return {
+        **page,
+        "registry_state": CHANGED_STATE,
+        "registry_note": (
+            f"The registry {what} (observed {observed_on}), and mcpwatchman has "
+            f"not scanned that yet. The scores below are from the scan of version "
+            f"{scanned} on {scanned_on}. Changed entries are scanned ahead of "
+            "unchanged ones."
+            + (
+                f" The registry lists this server with status {status}: the "
+                "publisher's own label, scored by no axis."
+                if status != "active"
+                else ""
+            )
+        ),
+    }
 
 
 def carry_forward(
@@ -630,6 +679,8 @@ def published_limit(changes: dict, today: date) -> int | None:
 
 __all__ = [
     "CARRIED_STATES",
+    "CHANGED_STATE",
+    "OUR_STATES",
     "STALE_FLOOR",
     "STALE_MAX_SHARE_PERCENT",
     "FILE_NOTE",
@@ -637,6 +688,7 @@ __all__ = [
     "carry_forward",
     "checked_this_run",
     "mark_status",
+    "pass_by",
     "publication_errors",
     "unpublishable_gaps",
     "Cohort",

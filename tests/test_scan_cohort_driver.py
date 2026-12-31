@@ -426,7 +426,7 @@ def _three_pins_one_moved(state: dict, tmp_path: Path) -> None:
                 "ruleset_version": ruleset_version(rules_root()),
                 "findings_tracked_since": "2026-09-10"}
     previous = [
-        {**_report(n), **contract, "version": "1", "registry_state": "listed",
+        {**_report(n), **contract, "version": "1", "registry_state": "listed", "registry_note": "",
          "registry_entry_hash": _unedited(n).content_hash, "scanned_at": at}
         for n, at in (("ai.a/one", "2026-09-10T00:00:00+00:00"),
                       ("ai.b/two", "2026-09-19T00:00:00+00:00"),
@@ -451,15 +451,15 @@ def test_a_moved_registry_entry_is_scanned_first_then_the_oldest_page(
     assert state["calls"] == ["ai.c/three", "ai.a/one", "ai.b/two"]
 
 
-def test_past_the_deadline_a_publishable_page_waits_and_a_moved_one_does_not(
+def test_past_the_deadline_pages_wait_and_a_moved_one_says_so(
     driver, monkeypatch, capsys, tmp_path: Path
 ) -> None:
     """A page the night did not reach keeps its page as published — own date,
     no `stale` label — carries no stamp of this run, and is not among the rows
-    the night is judged on. But the deadline passes by only a page that is
-    publishable as it stands: `ai.c/three`'s registry version moved, so its
-    page would state the old one unlabelled, and it is scanned past the
-    deadline, as is a growth candidate with no page to fall back on."""
+    the night is judged on. `ai.c/three`'s registry version moved, so it waits
+    too — a mass change must not run the unit into its timeout — but its page
+    says which version was scanned and which is listed. A growth candidate has
+    no page to fall back on, so it is scanned past the deadline."""
     import ops.scan_cohort as sc
 
     from mcpwatchman.cohort import checked_this_run
@@ -477,54 +477,52 @@ def test_past_the_deadline_a_publishable_page_waits_and_a_moved_one_does_not(
     code, written = run("--adopt-file", str(_adopt(tmp_path, "ai.d/four")))
 
     assert code == 0, "a night that stops at its deadline publishes what it reached"
-    assert state["calls"] == ["ai.d/four", "ai.c/three"]
+    assert state["calls"] == ["ai.d/four"]
     rows = {r["name"]: r for r in json.loads(written)}
     for name in ("ai.a/one", "ai.b/two"):
         assert rows[name] == before[name], f"{name} must pass through exactly as published"
     judged = {r["name"] for r in checked_this_run(rows.values())}
-    assert judged == {"ai.c/three", "ai.d/four"}
+    assert judged == {"ai.d/four"}
+    moved = rows["ai.c/three"]
+    assert moved["registry_state"] == "changed"
+    assert "now lists version 2" in moved["registry_note"]
+    assert "scan of version 1 on 2026-09-19" in moved["registry_note"]
+    status_line = {"registry_state", "registry_note"}
+    assert {k: v for k, v in moved.items() if k not in status_line} == {
+        k: v for k, v in before["ai.c/three"].items() if k not in status_line
+    }, "the scan itself is untouched"
     out = capsys.readouterr().out
-    assert "deadline: 2 pins not reached" in out
-    assert "2 not reached" in out
+    assert "deadline: 3 pins not reached" in out
+    assert "1 labelled as behind" in out
+    assert "3 not reached" in out
 
 
 @pytest.mark.parametrize(
-    ("page_change", "registry_status"),
+    "page_change",
     [
-        ({"methodology_version": "0.1.0"}, "active"),  # another scoring contract
-        ({"axes": {"code_safety": {"score": None, "fault": "environment",
-                                   "reason": "our tool did not run"}}}, "active"),  # refused
-        ({"registry_state": "deprecated", "registry_note": "deprecated"}, "active"),
-        ({"registry_state": "stale", "registry_note": "our last scan failed"}, "active"),
-        ({"registry_state": "delisted", "registry_note": "no longer listed"}, "active"),
-        # Unmoved, yet its note says "the scan below is current" — a claim a
-        # page passed by for nights would go on making.
-        ({"registry_state": "deprecated", "registry_note": "deprecated"}, "deprecated"),
-        # Same version, the entry edited (its packages, repository or remotes).
-        ({"edited": True}, "active"),
+        {"methodology_version": "0.1.0"},  # another scoring contract
+        {"axes": {"code_safety": {"score": None, "fault": "environment",
+                                  "reason": "our tool did not run"}}},  # refused
+        # The same gap, exempt only while the server was gone: it is back.
+        {"registry_state": "delisted", "registry_note": "no longer listed",
+         "axes": {"code_safety": {"score": None, "fault": "environment",
+                                  "reason": "our tool did not run"}}},
+        {"registry_state": "stale", "registry_note": "our last scan failed"},
         # A page from before the hash existed: nothing shows it unmoved.
-        ({"registry_entry_hash": None}, "active"),
+        {"registry_entry_hash": None},
     ],
-    ids=["off-contract", "unpublishable", "status-moved", "stale", "relisted",
-         "still-deprecated", "edited-same-version", "no-hash"],
+    ids=["off-contract", "unpublishable", "relisted-unpublishable", "stale", "no-hash"],
 )
-def test_the_deadline_passes_by_only_a_plain_listed_page(
-    driver, monkeypatch, tmp_path: Path, page_change: dict, registry_status: str
+def test_the_deadline_never_passes_by_a_page_no_label_can_fix(
+    driver, monkeypatch, tmp_path: Path, page_change: dict
 ) -> None:
     """Passed through, each of these would be refused by a publication gate
     (every night, since a refused night commits nothing and the next one starts
-    from the same pages), would hide a failure we owe a retry, or would state
-    something the registry no longer says or the page no longer is."""
+    from the same pages) or would hide a failure we owe a retry."""
     import ops.scan_cohort as sc
 
     run, state = driver
     _three_pins_one_moved(state, tmp_path)
-    page_change = dict(page_change)
-    edited = page_change.pop("edited", False)
-    state["entries"]["ai.a/one"] = (
-        RegistryEntry(name="ai.a/one", version="1", is_latest=True, content_hash="h:edited")
-        if edited else _unedited("ai.a/one", status=registry_status)
-    )
     pages = json.loads((tmp_path / "scans.json").read_text())
     pages[0] = {**pages[0], **page_change}  # ai.a/one
     (tmp_path / "scans.json").write_text(json.dumps(pages))
@@ -535,6 +533,78 @@ def test_the_deadline_passes_by_only_a_plain_listed_page(
     assert code == 0
     assert "ai.a/one" in state["calls"]
     assert "ai.b/two" not in state["calls"]
+
+
+_CHANGED = {"registry_state": "changed", "registry_note": "now lists version 2"}
+_DEPRECATED = {"registry_state": "deprecated", "registry_note": "status deprecated"}
+_DELISTED = {"registry_state": "delisted", "registry_note": "no longer listed"}
+
+
+@pytest.mark.parametrize(
+    ("page_change", "status", "edited", "expected", "says"),
+    [
+        (_CHANGED, "active", False, "listed", ""),  # the entry reverted
+        (_DELISTED, "active", False, "listed", ""),  # relisted unchanged
+        (_DEPRECATED, "active", False, "listed", ""),  # no longer deprecated
+        (_DEPRECATED, "deprecated", False, "deprecated", "status deprecated"),
+        ({}, "deprecated", False, "deprecated", "status deprecated"),
+        ({}, "active", True, "changed", "has changed its entry for version 1"),
+        (_DELISTED, "active", True, "changed", "has changed its entry"),
+        # Both facts: the publisher's label must survive ours.
+        (_DEPRECATED, "deprecated", True, "changed", "status deprecated"),
+    ],
+    ids=["reverted", "relisted", "undeprecated", "still-deprecated", "newly-deprecated",
+         "edited-same-version", "relisted-edited", "deprecated-edited"],
+)
+def test_a_page_passed_by_states_what_the_registry_says_tonight(
+    driver, monkeypatch, tmp_path: Path, page_change: dict, status: str,
+    edited: bool, expected: str, says: str,
+) -> None:
+    """The status line is derived from tonight's entry, never inherited: a page
+    waiting several nights would otherwise go on saying what stopped being true.
+    A stale third page keeps the night above its minimum reach."""
+    import ops.scan_cohort as sc
+
+    run, state = driver
+    _three_pins_one_moved(state, tmp_path)
+    state["entries"]["ai.a/one"] = (
+        RegistryEntry(name="ai.a/one", version="1", is_latest=True, status=status,
+                      content_hash="h:edited")
+        if edited else _unedited("ai.a/one", status=status)
+    )
+    pages = json.loads((tmp_path / "scans.json").read_text())
+    pages[0] = {**pages[0], **page_change}  # ai.a/one
+    pages[2]["registry_state"] = "stale"
+    (tmp_path / "scans.json").write_text(json.dumps(pages))
+    monkeypatch.setenv(sc.DEADLINE_ENV, "-1")
+
+    code, written = run()
+
+    assert code == 0
+    assert state["calls"] == ["ai.c/three"]
+    row = {r["name"]: r for r in json.loads(written)}["ai.a/one"]
+    assert row["registry_state"] == expected
+    assert says in row["registry_note"]
+    assert bool(row["registry_note"]) is (expected != "listed")
+    assert row["scanned_at"] == pages[0]["scanned_at"]
+
+
+def test_a_status_we_cannot_relay_is_never_passed_by(driver, monkeypatch, tmp_path: Path) -> None:
+    """`changed` and the carried states are our words; `mark_status` refuses
+    them from the registry, and only the scan path absorbs that per server."""
+    import ops.scan_cohort as sc
+
+    run, state = driver
+    _three_pins_one_moved(state, tmp_path)
+    state["entries"]["ai.a/one"] = _unedited("ai.a/one", status="changed")
+    monkeypatch.setenv(sc.DEADLINE_ENV, "-1")
+
+    code, written = run()
+
+    assert code == 0
+    assert state["calls"] == ["ai.a/one"]
+    row = {r["name"]: r for r in json.loads(written)}["ai.a/one"]
+    assert row["registry_state"] == "stale"
 
 
 def test_a_night_that_reaches_almost_none_of_its_pins_is_refused(
@@ -597,6 +667,9 @@ def test_a_scan_records_the_entry_it_read_and_a_page_passed_by_keeps_its_own(
 
     run, state = driver
     _three_pins_one_moved(state, tmp_path)
+    pages = json.loads((tmp_path / "scans.json").read_text())
+    pages[2]["registry_state"] = "stale"  # ai.c/three: scanned whatever the hour
+    (tmp_path / "scans.json").write_text(json.dumps(pages))
     monkeypatch.setenv(sc.DEADLINE_ENV, "-1")
 
     code, written = run()

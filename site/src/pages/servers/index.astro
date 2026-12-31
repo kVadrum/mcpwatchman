@@ -59,8 +59,8 @@ const lastScanned = reports.length
   ? reports.map((r) => r.scanned_at).reduce((a, b) => (a > b ? a : b)).slice(0, 10)
   : "";
 // Every non-`listed` state, not just one of them: a server can be delisted,
-// deprecated by its publisher, or carrying a scan this run could not refresh.
-// All three put a note on the page, so all three belong in the tally.
+// deprecated by its publisher, carrying a scan this run could not refresh, or
+// behind a registry entry that changed since. Each puts a note on the page.
 const flagged = reports.filter((r) => r.registry_state !== "listed").length;
 // Derived so the sentence retires itself. The alphabetical-head selection is
 // why every published name currently begins `ai.`; the first growth step makes
@@ -99,7 +99,7 @@ const W = 96;
       This set is pinned and only ever grows, so a page published here keeps its
       URL. It is <b>not</b> a random sample: the servers published first were
       drawn from the registry's alphabetical head{allAiPrefixed && <>, which is why every name here begins <code>ai.</code></>}, and everything added
-      since is drawn from the whole registry.{flagged > 0 && ` ${flagged === 1 ? "One of these pages carries" : `${flagged} of these pages carry`} a registry note — no longer listed, deprecated by the publisher, or a scan we could not refresh — and each says which.`}
+      since is drawn from the whole registry.{flagged > 0 && ` ${flagged === 1 ? "One of these pages carries" : `${flagged} of these pages carry`} a registry note — no longer listed, deprecated by the publisher, a scan we could not refresh, or a registry entry that changed after the scan — and each says which.`}
     </p>
     <p>
       There is no single number for a server here. The weighted composite is
