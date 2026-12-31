@@ -308,8 +308,9 @@ export const guidePath = (finding: string | undefined): string | undefined =>
   finding ? PATH_OF.get(finding) : undefined;
 
 type Evidence = { finding?: string; deducts?: boolean };
-const codeOf = (r: (typeof scans)[number]) =>
-  (r.axes as unknown as Record<string, { score: number | null; evidence: Evidence[] }>).code_safety;
+const axisOf = (r: (typeof scans)[number], key: string) =>
+  (r.axes as unknown as Record<string, { score: number | null; evidence: Evidence[] }>)[key];
+const codeOf = (r: (typeof scans)[number]) => axisOf(r, "code_safety");
 
 /** The servers whose own code was read: the only ones a count can be out of. */
 export const READ = scans.filter((r) => codeOf(r).score !== null);
@@ -333,7 +334,7 @@ export function vulnerablePackages(limit: number) {
   const seen = new Map<string, { servers: Set<string>; advisories: Set<string> }>();
   let measured = 0;
   for (const r of scans) {
-    const deps = (r.axes as unknown as Record<string, { score: number | null; evidence: Evidence[] }>).dependency_health;
+    const deps = axisOf(r, "dependency_health");
     if (deps.score === null) continue;
     measured += 1;
     for (const e of deps.evidence) {

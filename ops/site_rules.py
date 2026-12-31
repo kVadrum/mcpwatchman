@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from mcpwatchman.workers.scanner import ci_workflows, install_scripts
+from mcpwatchman.workers.scanner.semgrep_check import load_severity_mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "src" / "lib" / "rules.json"
@@ -25,7 +26,7 @@ LANGUAGES = {"python": "Python", "javascript": "JavaScript, TypeScript", "go": "
 def collect(root: Path = ROOT) -> list[dict[str, object]]:
     """Every Code Safety rule, by id."""
     rules = root / "rules"
-    mapping = yaml.safe_load((rules / "_meta" / "severity-mapping.yaml").read_text())["rules"]
+    mapping = load_severity_mapping(rules)
     out: list[dict[str, object]] = []
     for folder, language in LANGUAGES.items():
         for path in sorted((rules / folder).glob("*.yaml")):
@@ -64,5 +65,6 @@ def render(rows: list[dict[str, object]]) -> str:
 
 
 if __name__ == "__main__":
-    OUT.write_text(render(collect()))
-    print(f"{OUT.relative_to(ROOT)}: {len(collect())} rules")
+    rows = collect()
+    OUT.write_text(render(rows))
+    print(f"{OUT.relative_to(ROOT)}: {len(rows)} rules")

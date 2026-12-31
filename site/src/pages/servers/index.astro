@@ -55,9 +55,8 @@ const maintenanceScored = coverage.find((a) => a.key === "maintenance")?.scored 
 // The MOST RECENT scan, not the first row's. Once a pinned server leaves the
 // registry its page keeps the last scan taken while it was listed, so the set
 // stops sharing one date — and "scanned on X" would then be false for it.
-const lastScanned = reports.length
-  ? reports.map((r) => r.scanned_at).reduce((a, b) => (a > b ? a : b)).slice(0, 10)
-  : "";
+const newestScan = reports.map((r) => r.scanned_at).sort().at(-1);
+const lastScanned = newestScan?.slice(0, 10) ?? "";
 // Every non-`listed` state, not just one of them: a server can be delisted,
 // deprecated by its publisher, carrying a scan this run could not refresh, or
 // behind a registry entry that changed since. Each puts a note on the page.
@@ -85,7 +84,7 @@ const W = 96;
   description="Per-axis security and quality scores for servers in the official Model Context Protocol registry, with the evidence behind every deduction."
   canonical="https://mcpwatchman.com/servers/"
   trail={[{ name: "Servers", path: "/servers/" }]}
-  modified={reports.map((r) => r.scanned_at).sort().at(-1)}
+  modified={newestScan}
   json="/api/index.json"
 >
   <VoidHatch />

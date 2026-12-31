@@ -15,12 +15,11 @@ import Wordmark from "./Wordmark.astro";
 // prop: "page" only on the index the link points at, "true" (inside that
 // section) on a server's report — "page" there would announce the wrong page.
 const path = Astro.url.pathname.replace(/\/+$/, "");
-const serversCurrent =
-  path === "/servers" ? "page" : path.startsWith("/servers/") ? "true" : undefined;
-const methodologyCurrent =
-  path === "/methodology" ? "page" : path.startsWith("/methodology/") ? "true" : undefined;
-const findingsCurrent =
-  path === "/findings" ? "page" : path.startsWith("/findings/") ? "true" : undefined;
+const current = (section: string) =>
+  path === section ? "page" : path.startsWith(`${section}/`) ? "true" : undefined;
+const serversCurrent = current("/servers");
+const methodologyCurrent = current("/methodology");
+const findingsCurrent = current("/findings");
 ---
 
 <header class="site-header">

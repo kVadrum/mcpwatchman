@@ -7,6 +7,8 @@
  * a score never appears without its coverage when part of the axis went
  * unmeasured, and no sentence rolls the axes up into one number or a verdict.
  */
+import { measuredPercent } from "./badge";
+import { AXES as METHODOLOGY_AXES, percent } from "./methodology";
 import scans from "./reports";
 
 type Report = (typeof scans)[number];
@@ -17,19 +19,16 @@ type AxisRecord = {
   evidence: { finding?: string; severity?: string; deducts?: boolean }[];
 };
 
-export const AXES: (Axis & { weight: number })[] = [
-  { key: "code_safety", label: "Code Safety", weight: 30 },
-  { key: "auth_posture", label: "Auth Posture", weight: 20 },
-  { key: "dependency_health", label: "Dependency Health", weight: 20 },
-  { key: "maintenance", label: "Maintenance", weight: 15 },
-  { key: "transparency", label: "Transparency", weight: 15 },
-];
+export const AXES: (Axis & { weight: number })[] = METHODOLOGY_AXES.map((a) => ({
+  key: a.key,
+  label: a.label,
+  weight: Number(percent(a.weight)),
+}));
 
 const axisOf = (report: Report, key: string) =>
   (report.axes as unknown as Record<string, AxisRecord>)[key];
 
-/** Whole percent of an axis that was measured, rounded DOWN: a coverage claim. */
-export const measuredPercent = (assessedWeight: string) => Math.floor(Number(assessedWeight) * 100);
+export { measuredPercent };
 
 export function scoredAxes(report: Report) {
   return AXES.flatMap((axis) => {
@@ -64,10 +63,10 @@ export function opening(report: Report): string {
   const lowest = scored.reduce((a, b) => (b.score < a.score ? b : a));
   const tied = scored.filter((a) => a.score === lowest.score).length;
   const low =
-    tied === scored.length && scored.length > 1
-      ? `Each scored ${lowest.score} of 100.`
-      : scored.length === 1
-        ? `${lowest.label} scored ${lowest.score} of 100${partly(lowest.measured)}.`
+    scored.length === 1
+      ? `${lowest.label} scored ${lowest.score} of 100${partly(lowest.measured)}.`
+      : tied === scored.length
+        ? `Each scored ${lowest.score} of 100.`
         : `The lowest is ${lowest.label}, ${lowest.score} of 100${partly(lowest.measured)}.`;
 
   const deducting = AXES.flatMap((a) => axisOf(report, a.key).evidence).filter(
@@ -76,7 +75,7 @@ export function opening(report: Report): string {
   const critical = deducting.filter((e) => e.severity === "critical").length;
   // "Nothing found" is only sayable about an axis that was looked at.
   const unread = AXES.filter((a) => axisOf(report, a.key).score === null).map((a) => a.label);
-  const looked = !["Code Safety", "Dependency Health"].some((label) => unread.includes(label));
+  const looked = ["code_safety", "dependency_health"].every((key) => axisOf(report, key).score !== null);
   const missing = unread.length > 0 ? ` Not assessed: ${unread.join(", ")}.` : "";
   const count =
     deducting.length === 0
