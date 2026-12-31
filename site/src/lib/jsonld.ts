@@ -5,9 +5,11 @@
  * engine one number for a server, and the composite is withheld.
  */
 import scans from "./reports";
-import { metaDescription, scoredAxes } from "./summary";
+import { metaDescription, readTheRelease, scoredAxes } from "./summary";
 
 export const SITE = "https://mcpwatchman.com";
+/** Not one licence: quoted excerpts stay their authors', and the deps.dev block is CC BY. */
+export const DATA_LICENSE = "https://github.com/kVadrum/mcpwatchman/blob/main/LICENSE";
 export type Crumb = { name: string; path: string };
 
 export const PUBLISHER = {
@@ -68,7 +70,7 @@ export function scanNode(report: (typeof scans)[number]) {
     url,
     dateModified: report.scanned_at,
     isAccessibleForFree: true,
-    license: "https://spdx.org/licenses/MIT.html",
+    license: DATA_LICENSE,
     creator: PUBLISHER,
     measurementTechnique: `Static analysis, methodology ${report.methodology_version} (${SITE}/methodology/)`,
     variableMeasured: scoredAxes(report).map((a) => ({
@@ -82,7 +84,9 @@ export function scanNode(report: (typeof scans)[number]) {
     about: {
       "@type": "SoftwareSourceCode",
       name: report.name,
-      version: report.version,
+      // The default branch stood in for a release no tag matched: naming the
+      // version would pin these scores to code nobody read.
+      ...(readTheRelease(report) ? { version: report.version } : {}),
       ...(report.repository_url ? { codeRepository: report.repository_url } : {}),
     },
     distribution: {

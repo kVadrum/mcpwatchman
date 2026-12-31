@@ -64,7 +64,7 @@ const servers = (n: number) => `${n} ${n === 1 ? "server" : "servers"}`;
     <h2 id="common-heading">How often we find it</h2>
     <p>
       {matched === 0
-        ? `No match in the ${READ.length} published servers whose own code we could read.`
+        ? `No match among the findings published for the ${READ.length} servers whose own code we could read.`
         : `At least ${servers(matched)} of the ${READ.length} whose own code we could read ${matched === 1 ? "has" : "have"} a match.`}
       {matched > 0 && deducts && ` In ${deducted === matched ? (matched === 1 ? "it" : "all of them") : deducted}, a match takes points off; test code and checks still under review never do.`}
       {matched > 0 && !deducts && " These checks are listed for review and take no points off."}

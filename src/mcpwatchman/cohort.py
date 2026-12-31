@@ -450,7 +450,8 @@ OUR_STATES = CARRIED_STATES | {CHANGED_STATE, "listed"}
 
 
 def pass_by(
-    page: dict, *, version: str, moved: bool, status: str, observed_on: str
+    page: dict, *, version: str, moved: bool, status: str, observed_on: str,
+    at: str,
 ) -> dict:
     """The page to publish for a server this run listed but did not scan.
 
@@ -458,14 +459,28 @@ def pass_by(
     re-derived, from tonight's entry. So a page is never left stating an entry
     that moved, and a label clears itself when the entry reverts.
 
-    `moved` is whether tonight's entry differs from the one the scan read.
+    `moved` is whether tonight's entry differs from the one the scan read. `at`
+    is this run's stamp, kept as `status_changed_at` when the status line is not
+    the one published before: neither `scanned_at` nor `checked_at` moves, so
+    nothing else would tell a crawler the page did.
     """
+    said = _registry_line(page, version=version, moved=moved, status=status,
+                          observed_on=observed_on)
+    if all(page.get(key) == value for key, value in said.items()):
+        return page
+    return {**page, **said, "status_changed_at": at}
+
+
+def _registry_line(
+    page: dict, *, version: str, moved: bool, status: str, observed_on: str
+) -> dict:
+    """`registry_state` and `registry_note` for a page this run did not scan."""
     scanned_on = str(page.get("scanned_at", ""))[:10]
     if not moved:
         if status == "active":
-            return {**page, "registry_state": "listed", "registry_note": ""}
+            return {"registry_state": "listed", "registry_note": ""}
         return mark_status(
-            page, status=status, observed_on=observed_on,
+            {}, status=status, observed_on=observed_on,
             scan=f"The scores below are from the scan on {scanned_on}.",
         )
     # Registry text, published: the page's own version already went through this.
@@ -477,7 +492,6 @@ def pass_by(
         else f"has changed its entry for version {version}"
     )
     return {
-        **page,
         "registry_state": CHANGED_STATE,
         "registry_note": (
             f"The registry {what} (observed {observed_on}), and mcpwatchman has "
@@ -523,6 +537,8 @@ def carry_forward(
     if state not in CARRIED_STATES:
         raise ValueError(f"not a carried state: {state!r}")
     carried = dict(previous)
+    # An earlier night's relabelling is over: `checked_at` dates this one.
+    carried.pop("status_changed_at", None)
     if checked_at:
         carried["checked_at"] = checked_at
     # ⚠ THIS WAS HARDCODED `"delisted"` AND PUBLISHED A CONTRADICTION. The

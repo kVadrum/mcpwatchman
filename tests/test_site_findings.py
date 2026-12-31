@@ -66,11 +66,16 @@ def test_every_rule_is_explained_once_and_every_finding_links_there() -> None:
     explained = _guide_ids()
     assert set(explained) == {r["id"] for r in site_rules.collect()}
     linked = 0
+    current = _current_ruleset()
     for report in store.read_reports(DATA):
         found = {e["finding"] for e in report["axes"]["code_safety"]["evidence"] if e["path"]}
         if not found:
             continue
         html = (DIST / "servers" / report["slug"] / "index.html").read_text()
+        # A page kept from an older ruleset may cite a rule since retired: it
+        # renders without a link, and only today's rules owe one.
+        if report["ruleset_version"] != current:
+            found &= set(explained)
         for rule in found:
             assert f'href="/findings/{explained[rule]}/#{rule}"' in html, (report["name"], rule)
             linked += 1
@@ -85,7 +90,8 @@ def test_the_counts_are_the_datas_and_say_what_a_match_is() -> None:
     explained = _guide_ids()
     for r in reports:
         for e in r["axes"]["code_safety"]["evidence"]:
-            by_guide[explained[e["finding"]]].add(r["slug"])
+            if e["finding"] in explained:  # or a kept page's retired rule
+                by_guide[explained[e["finding"]]].add(r["slug"])
     for slug, servers in by_guide.items():
         text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (
             DIST / "findings" / slug / "index.html").read_text()))
@@ -93,7 +99,8 @@ def test_the_counts_are_the_datas_and_say_what_a_match_is() -> None:
             claim = rf"At least {len(servers)} servers? of the {len(reports)} whose"
             assert re.search(claim, text), slug
         else:
-            assert f"No match in the {len(reports)} published servers" in text, slug
+            none = f"No match among the findings published for the {len(reports)} servers"
+            assert none in text, slug
         assert "not a confirmed vulnerability" in text, slug
 
 

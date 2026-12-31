@@ -1212,6 +1212,32 @@ def test_the_feed_is_discoverable_where_people_and_agents_look() -> None:
 _LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
 
+def _off_release(report: dict) -> str:
+    """Which part of a scan read the default branch rather than the release."""
+    if report.get("ref_matched_version") is False:
+        return "all"
+    code = report["axes"]["code_safety"]
+    if code["score"] is not None and "default branch was read" in code["reason"]:
+        return "code"
+    return ""
+
+
+def _types(node: object) -> set[str]:
+    """Every `@type` in a JSON-LD document, nested ones included."""
+    if isinstance(node, list):
+        return set().union(*map(_types, node))
+    if not isinstance(node, dict):
+        return set()
+    own = node.get("@type", [])
+    return set([own] if isinstance(own, str) else own).union(*map(_types, node.values()))
+
+
+def test_a_nested_rating_type_is_seen_and_a_name_is_not_one() -> None:
+    assert _types({"@graph": [{"@type": "Dataset", "review": {"@type": ["Review"]}}]}) == {
+        "Dataset", "Review"}
+    assert _types({"@type": "Dataset", "name": "credit-Rating"}) == {"Dataset"}
+
+
 def _html_pages() -> list[Path]:
     pages = sorted(DIST.rglob("*.html"))
     assert len(pages) > 100, "no built pages — the gate would pass vacuously"
@@ -1239,8 +1265,9 @@ def test_structured_data_parses_and_never_rates_a_server() -> None:
         blocks = _LD.findall(page.read_text())
         assert blocks, f"{page.relative_to(DIST)} has no structured data"
         for block in blocks:
-            json.loads(block)
-            assert "Rating" not in block and '"Review"' not in block, page
+            # The types, not the text: a server may be named anything.
+            rated = {t for t in _types(json.loads(block)) if "Rating" in t or "Review" in t}
+            assert not rated, (page, rated)
 
 
 @needs_dist
@@ -1251,6 +1278,10 @@ def test_a_description_and_the_structured_data_carry_coverage_with_each_score(re
         html = (DIST / "servers" / report["slug"] / "index.html").read_text()
         description = unescape(re.search(r'<meta name="description" content="([^"]*)"', html)[1])
         graph = json.loads(_LD.findall(html)[0])["@graph"]
+        scan = next(n for n in graph if n["@type"] == "Dataset")
+        assert ("version" in scan["about"]) is (not _off_release(report))
+        assert scan["license"].endswith("/LICENSE"), "excerpts and deps.dev data are not MIT"
+        assert scan["dateModified"] == report["scanned_at"], "the scores' own date"
         measured = {p["name"]: p for n in graph if n["@type"] == "Dataset"
                     for p in n["variableMeasured"]}
         for key, axis in report["axes"].items():
@@ -1261,6 +1292,11 @@ def test_a_description_and_the_structured_data_carry_coverage_with_each_score(re
             percent = int(Decimal(axis["assessed_weight"]) * 100)
             part = f" ({percent}% measured)" if percent < 100 else ""
             assert f"{label} {axis['score']}{part}" in description, report["name"]
+            off = _off_release(report)
+            assert (" from the default branch, not a tagged release" in description) is (
+                off == "all"), report["name"]
+            assert (", Code Safety from the repository's default branch" in description) is (
+                off == "code"), report["name"]
             assert measured[label]["value"] == axis["score"]
             assert measured[label]["description"].startswith(f"{percent}% of this axis")
             checked += 1
@@ -1285,14 +1321,32 @@ def test_an_unknown_address_gets_a_page_that_is_not_indexed() -> None:
     html = (DIST / "404.html").read_text()
     assert '<meta name="robots" content="noindex">' in html
     assert 'rel="canonical"' not in html
-    assert "404" not in (DIST / "sitemap.xml").read_text()
+    # The whole path: a server may have 404 in its name.
+    assert not re.search(r"<loc>https://mcpwatchman\.com/404(\.html|/)?</loc>",
+                         (DIST / "sitemap.xml").read_text())
+
+
+@needs_dist
+def test_a_page_is_dated_by_its_last_change_and_its_scores_by_their_scan(reports) -> None:
+    """A deadline night relabels a page without rescanning it, and a kept page's
+    note is re-dated: under `scanned_at` alone neither would be recrawled."""
+    sitemap = (DIST / "sitemap.xml").read_text()
+    for r in reports:
+        want = max(filter(None, (r["scanned_at"], r.get("checked_at"), r.get("status_changed_at"))))
+        entry = f"/servers/{r['slug']}/</loc>\n    <lastmod>{want}</lastmod>"
+        assert entry in sitemap, r["name"]
+        html = (DIST / "servers" / r["slug"] / "index.html").read_text()
+        graph = json.loads(_LD.findall(html)[0])["@graph"]
+        page = next(n for n in graph if n["@type"] == "WebPage")
+        assert page["dateModified"] == want, r["name"]
+    source = (SITE / "src" / "lib" / "reports.ts").read_text()
+    assert "r.status_changed_at" in source, "no committed page has the field yet"
 
 
 @needs_dist
 def test_the_opening_line_claims_nothing_was_found_only_where_we_looked(reports) -> None:
     """"No finding took points off" about an axis nobody could read is the
     unearned zero this site exists to refuse."""
-    said = 0
     for report in reports:
         html = (DIST / "servers" / report["slug"] / "index.html").read_text()
         opening = re.search(r'class="report-opening"[^>]*>(.*?)</p>', html, re.S)
@@ -1307,6 +1361,10 @@ def test_the_opening_line_claims_nothing_was_found_only_where_we_looked(reports)
         assert ("registry entry alone" in opening[1]) is (
             report["source_state"] != "fetched" and axes["maintenance"]["score"] is None
         ), report["name"]
+        off = _off_release(report)
+        assert ("not a tagged release" in opening[1]) is bool(off), report["name"]
+        assert ("with Code Safety read from its repository" in opening[1]) is (
+            off == "code"), report["name"]
         if axes["code_safety"]["score"] is None:
             assert "published source" not in opening[1], report["name"]
         scored = {k: a for k, a in axes.items() if a["score"] is not None}
@@ -1320,7 +1378,9 @@ def test_the_opening_line_claims_nothing_was_found_only_where_we_looked(reports)
             if measured < 100:
                 assert f"{measured}% measured" in opening[1], report["name"]
         if "No code finding or known vulnerability" in opening[1]:
-            said += 1
             assert axes["code_safety"]["score"] is not None, report["name"]
             assert axes["dependency_health"]["score"] is not None, report["name"]
-    assert said, "no page says it — the check would pass vacuously"
+    # Held to the source, not to a page: one server said it on 2026-12-31, and a
+    # night must not fail because that server's scan changed.
+    assert "No code finding or known vulnerability" in (
+        SITE / "src" / "lib" / "summary.ts").read_text()

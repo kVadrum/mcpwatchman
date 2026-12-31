@@ -487,7 +487,8 @@ def test_past_the_deadline_pages_wait_and_a_moved_one_says_so(
     assert moved["registry_state"] == "changed"
     assert "now lists version 2" in moved["registry_note"]
     assert "scan of version 1 on 2026-09-19" in moved["registry_note"]
-    status_line = {"registry_state", "registry_note"}
+    status_line = {"registry_state", "registry_note", "status_changed_at"}
+    assert moved["status_changed_at"] == rows["ai.d/four"]["checked_at"]
     assert {k: v for k, v in moved.items() if k not in status_line} == {
         k: v for k, v in before["ai.c/three"].items() if k not in status_line
     }, "the scan itself is untouched"

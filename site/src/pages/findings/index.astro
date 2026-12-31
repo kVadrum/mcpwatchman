@@ -40,7 +40,7 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
           <div class="prevalence__head">
             <a href={`/findings/${g.slug}/`}>{g.name}</a>
             <span class="prevalence__count">
-              {g.matched === 0 ? "no match" : `${g.matched} of ${READ.length} servers`}
+              {g.matched === 0 ? "none published" : `${g.matched} of ${READ.length} servers`}
               {g.matched > g.deducted && `, ${g.matched - g.deducted} listed only`}
             </span>
           </div>
@@ -58,8 +58,8 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
     <h2 id="packages-heading">Vulnerable packages most servers share</h2>
     <p>
       Of the {packages.measured} servers whose dependencies we could measure,
-      these packages with known vulnerabilities are pinned by the most. Updating
-      them is usually the quickest way to raise a Dependency Health score. Both
+      these packages have known vulnerabilities that take points off, and are
+      pinned by the most. Updating them is usually the quickest way to raise a Dependency Health score. Both
       counts are floors: {packages.truncated} of those servers have more
       findings than their page lists.
     </p>
@@ -69,7 +69,7 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
           <tr>
             <th scope="col">Package</th>
             <th scope="col" class="num">Servers</th>
-            <th scope="col" class="num">Known vulnerabilities</th>
+            <th scope="col" class="num">Vulnerabilities</th>
           </tr>
         </thead>
         <tbody>

@@ -1,7 +1,7 @@
 ---
 import Report from "../../layouts/Report.astro";
 import VoidHatch from "../../components/VoidHatch.astro";
-import scans from "../../lib/reports";
+import scans, { pageModified } from "../../lib/reports";
 
 const AXES = [
   { key: "code_safety", label: "Code" },
@@ -84,7 +84,7 @@ const W = 96;
   description="Per-axis security and quality scores for servers in the official Model Context Protocol registry, with the evidence behind every deduction."
   canonical="https://mcpwatchman.com/servers/"
   trail={[{ name: "Servers", path: "/servers/" }]}
-  modified={newestScan}
+  modified={reports.map(pageModified).sort().at(-1)}
   json="/api/index.json"
 >
   <VoidHatch />

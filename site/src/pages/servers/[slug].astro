@@ -4,7 +4,7 @@ import AxisMeter from "../../components/AxisMeter.astro";
 import VoidHatch from "../../components/VoidHatch.astro";
 import ScoreTrace from "../../components/ScoreTrace.astro";
 import { seriesFor, sameMeasurement } from "../../lib/history";
-import scans from "../../lib/reports";
+import scans, { pageModified } from "../../lib/reports";
 import { findingAnchor } from "../../lib/findings";
 import { guidePath } from "../../lib/guides";
 import { AXES, metaDescription, opening } from "../../lib/summary";
@@ -84,7 +84,7 @@ const sourceNote =
     { name: "Servers", path: "/servers/" },
     { name: report.name, path: `/servers/${report.slug}/` },
   ]}
-  modified={report.scanned_at}
+  modified={pageModified(report)}
   nodes={[scanNode(report)]}
   json={`/api/servers/${report.slug}.json`}
 >

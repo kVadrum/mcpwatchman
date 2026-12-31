@@ -17,6 +17,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import FontPreloads from "../components/FontPreloads.astro";
 import SiteFooterNav from "../components/SiteFooterNav.astro";
 import scans from "../lib/reports";
+import { DATA_LICENSE } from "../lib/jsonld";
 
 // Build-time, not hardcoded: a footer year that has to be remembered is a footer
 // year that goes wrong. The site rebuilds on every deploy.
@@ -48,7 +49,7 @@ const dataset = {
   description: `Per-axis security and quality scores for ${scans.length} servers in the official Model Context Protocol registry, each with the coverage it was measured on and the evidence behind every deduction. The weighted composite is withheld until calibration.`,
   url: "https://mcpwatchman.com/servers/",
   dateModified: lastScanned,
-  license: "https://spdx.org/licenses/MIT.html",
+  license: DATA_LICENSE,
   isAccessibleForFree: true,
   creator: { "@type": "Organization", name: "KeMeK Network", url: "https://github.com/kVadrum" },
   distribution: {

@@ -92,7 +92,7 @@ const WRITTEN: Omit<Guide, "rules" | "samples">[] = [
       "Archives carry paths too. An archive member named ../../.bashrc writes outside the destination when it is extracted without a check.",
     ],
     fixNote:
-      "Resolve the full path first, symbolic links included, then check that the result is still inside the base folder.",
+      "Resolve the full path first, symbolic links included, then check that the result is still inside the base folder. This assumes nobody untrusted can change that folder while the server runs: a link swapped in between the check and the read gets past it.",
     limits:
       "The path rules match a file opened at a path assembled in the same call. They do not see a check made earlier, or a path joined on an earlier line. A server that confines its paths correctly can still match, so these are graded at low confidence. The archive rule is graded higher.",
   },
@@ -227,7 +227,7 @@ export function prevalence(guide: Guide): { matched: number; deducted: number } 
   };
 }
 
-/** Packages whose known vulnerabilities reach the most servers' pinned versions. */
+/** Packages whose deducting vulnerabilities reach the most servers' pinned versions. */
 export function vulnerablePackages(limit: number) {
   const seen = new Map<string, { servers: Set<string>; advisories: Set<string> }>();
   let measured = 0;

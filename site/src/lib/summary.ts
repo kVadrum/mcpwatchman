@@ -16,6 +16,7 @@ type Axis = { key: string; label: string };
 type AxisRecord = {
   score: number | null;
   assessed_weight: string;
+  reason: string;
   evidence: { finding?: string; severity?: string; deducts?: boolean }[];
 };
 
@@ -41,14 +42,35 @@ export function scoredAxes(report: Report) {
 
 const partly = (measured: number) => (measured < 100 ? ` (${measured}% measured)` : "");
 
+/** No tag matched the listed version, so the scan read the default branch. */
+const onBranch = (report: Report) => report.ref_matched_version === false;
+
+/**
+ * The package shipped no code to score, so Code Safety alone was read from the
+ * repository, and there too no tag matched. `ref_matched_version` describes the
+ * package; the axis's own reason is the only record of this.
+ */
+const codeOnBranch = (report: Report) =>
+  !onBranch(report) &&
+  axisOf(report, "code_safety").score !== null &&
+  axisOf(report, "code_safety").reason.includes("default branch was read");
+
+/** Whether every score describes the version the registry lists. */
+export const readTheRelease = (report: Report) => !onBranch(report) && !codeOnBranch(report);
+
 /** For `<meta name="description">`: the scores themselves, not a promise of them. */
 export function metaDescription(report: Report): string {
   const scored = scoredAxes(report);
   if (scored.length === 0) {
     return `mcpwatchman could not assess ${report.name}. This page states what was not evaluated and why.`;
   }
+  const branch = onBranch(report)
+    ? " from the default branch, not a tagged release"
+    : codeOnBranch(report)
+      ? ", Code Safety from the repository's default branch, not a tagged release"
+      : "";
   const scores = scored.map((a) => `${a.label} ${a.score}${partly(a.measured)}`).join(", ");
-  return `Scores out of 100: ${scores}. ${report.name} ${report.version}, scanned ${report.scanned_at.slice(0, 10)}, with the evidence behind each deduction.`;
+  return `Scores out of 100: ${scores}. ${report.name} ${report.version}, scanned ${report.scanned_at.slice(0, 10)}${branch}, with the evidence behind each deduction.`;
 }
 
 /** The page's opening line. Empty when nothing was scored: the page then says why at length. */
@@ -57,14 +79,20 @@ export function opening(report: Report): string {
   if (scored.length === 0) return "";
   const date = report.scanned_at.slice(0, 10);
   const scores = (key: string) => axisOf(report, key).score !== null;
+  // Read, but holding no code we could score: "source" would overstate it.
+  const what = onBranch(report)
+    ? "the default branch of this server's repository, not a tagged release,"
+    : `this server's published ${scores("code_safety") ? "source" : "files"}`;
+  // Maintenance is measured from the repository's history, which an unreadable
+  // package leaves reachable.
+  const instead = scores("maintenance") ? "and the repository's public activity" : "alone";
   const read =
     report.source_state === "fetched"
-      ? // Read, but holding no code we could score: "source" would overstate it.
-        `mcpwatchman read this server's published ${scores("code_safety") ? "source" : "files"} on ${date}`
-      : `mcpwatchman could not read this server's source on ${date}, so it used the registry entry ` +
-        // Maintenance is measured from the repository's history, which an
-        // unreadable package leaves reachable.
-        (scores("maintenance") ? "and the repository's public activity" : "alone");
+      ? `mcpwatchman read ${what} on ${date}` +
+        (codeOnBranch(report)
+          ? ", with Code Safety read from its repository's default branch, not a tagged release,"
+          : "")
+      : `mcpwatchman could not read this server's source on ${date}, so it used the registry entry ${instead}`;
   const lowest = scored.reduce((a, b) => (b.score < a.score ? b : a));
   const lows = scored.filter((a) => a.score === lowest.score);
   const gaps = lows.filter((a) => a.measured < 100).map((a) => `${a.label} ${a.measured}% measured`);

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import scans from "../lib/reports";
+import scans, { pageModified } from "../lib/reports";
 import { DOC_PAGES } from "../lib/pages";
 
 /**
@@ -13,18 +13,18 @@ import { DOC_PAGES } from "../lib/pages";
  */
 const BASE = "https://mcpwatchman.com";
 
-// `lastmod` only where the date is known: a server page changes when its server
-// is scanned, a list of them when any is. No `priority` or `changefreq`: search
+// `lastmod` only where the date is known: a server page changes when a run
+// scans or relabels it, a list of them when any does. No `priority` or `changefreq`: search
 // engines ignore both, and the ones typed here were wrong (a nightly page was
 // "weekly").
-const newest = scans.map((r) => r.scanned_at).sort().at(-1);
+const newest = scans.map(pageModified).sort().at(-1);
 const urls: { loc: string; lastmod?: string }[] = [
   { loc: `${BASE}/`, lastmod: newest },
   { loc: `${BASE}/servers/`, lastmod: newest },
   ...DOC_PAGES.map((page) => ({ loc: `${BASE}${page.path}` })),
   ...scans.map((report) => ({
     loc: `${BASE}/servers/${report.slug}/`,
-    lastmod: report.scanned_at,
+    lastmod: pageModified(report),
   })),
 ];
 
