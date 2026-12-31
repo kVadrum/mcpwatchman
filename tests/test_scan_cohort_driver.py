@@ -589,14 +589,27 @@ def test_a_page_passed_by_states_what_the_registry_says_tonight(
     assert row["scanned_at"] == pages[0]["scanned_at"]
 
 
-def test_a_status_we_cannot_relay_is_never_passed_by(driver, monkeypatch, tmp_path: Path) -> None:
-    """`changed` and the carried states are our words; `mark_status` refuses
+def test_an_entry_read_as_it_stands_has_not_moved_though_its_page_is_redacted() -> None:
+    """The page's version is a redacted copy, so comparing it with the raw one
+    would call a freshly scanned entry changed for ever."""
+    import ops.scan_cohort as sc
+
+    entry = RegistryEntry(name="x", version=".".join(["100", "64", "1", "2"]), is_latest=True, content_hash="h")
+    assert not sc._moved(entry, {"version": "100.64.x.x", "registry_entry_hash": "h"})
+    assert sc._moved(entry, {"version": "100.64.x.x", "registry_entry_hash": "older"})
+
+
+@pytest.mark.parametrize("word", ["changed", "listed"])
+def test_a_status_we_cannot_relay_is_never_passed_by(
+    driver, monkeypatch, tmp_path: Path, word: str
+) -> None:
+    """`listed`, `changed` and the carried states are our words; `mark_status` refuses
     them from the registry, and only the scan path absorbs that per server."""
     import ops.scan_cohort as sc
 
     run, state = driver
     _three_pins_one_moved(state, tmp_path)
-    state["entries"]["ai.a/one"] = _unedited("ai.a/one", status="changed")
+    state["entries"]["ai.a/one"] = _unedited("ai.a/one", status=word)
     monkeypatch.setenv(sc.DEADLINE_ENV, "-1")
 
     code, written = run()

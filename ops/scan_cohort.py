@@ -347,11 +347,12 @@ def _deadline_seconds() -> float | None:
 
 
 def _moved(entry: RegistryEntry, page: dict) -> bool:
-    """Whether the registry entry differs from the one the page's scan read."""
-    return (
-        str(page.get("version", "")) != str(entry.version)
-        or page.get("registry_entry_hash") != entry.content_hash
-    )
+    """Whether the registry entry differs from the one the page's scan read.
+
+    By the hash alone: it covers the version, and the page's version is a
+    redacted copy that need not equal the entry's.
+    """
+    return page.get("registry_entry_hash") != entry.content_hash
 
 
 def _due_order(

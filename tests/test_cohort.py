@@ -21,7 +21,7 @@ import pytest
 
 from mcpwatchman import store
 from mcpwatchman.cohort import (
-    CARRIED_STATES,
+    OUR_STATES,
     Cohort,
     CohortError,
     PinnedServer,
@@ -29,6 +29,7 @@ from mcpwatchman.cohort import (
     load,
     mark_status,
     parse,
+    pass_by,
     publication_errors,
     save,
     unpublishable_gaps,
@@ -199,7 +200,7 @@ def test_a_deprecated_server_is_scanned_and_labelled_not_carried_forward() -> No
     }), "a relayed status turned off the publication gate"
 
 
-@pytest.mark.parametrize("collision", sorted(CARRIED_STATES))
+@pytest.mark.parametrize("collision", sorted(OUR_STATES))
 def test_a_registry_status_may_not_impersonate_one_of_ours(collision: str) -> None:
     """`registry_state` holds two vocabularies and only one of them is ours.
 
@@ -218,6 +219,36 @@ def test_a_registry_status_may_not_impersonate_one_of_ours(collision: str) -> No
     """
     with pytest.raises(CohortError, match="collides"):
         mark_status({"name": "x"}, status=collision, observed_on="2026-09-18")
+
+
+def test_the_states_we_write_are_all_reserved() -> None:
+    """`listed` was missed when the set was named: a registry status of that
+    word would have published an explained page under the state that promises
+    readers an empty note."""
+    assert {"listed", "changed", "delisted", "stale"} == OUR_STATES
+
+
+@pytest.mark.parametrize(("status", "moved"), [("deprecated", False), ("active", True),
+                                                ("deprecated", True)])
+def test_a_page_passed_by_never_calls_its_scan_current(status: str, moved: bool) -> None:
+    page = {"name": "x", "version": "1", "scanned_at": "2026-09-10T00:00:00+00:00",
+            "registry_state": "deprecated", "registry_note": "The scan below is current."}
+    note = pass_by(page, version="2", moved=moved, status=status,
+                   observed_on="2026-12-31")["registry_note"]
+    assert "current" not in note
+    assert "2026-09-10" in note and "2026-12-31" in note
+
+
+@pytest.mark.parametrize("raw", [".".join(["100", "64", "1", "2"]), "1.0\ud800"])
+def test_registry_text_in_a_note_passes_the_same_redaction_as_a_report(raw: str) -> None:
+    """One lone surrogate fails the whole site build and a CGNAT literal the
+    data commit, so either would cost the night over one publisher's string."""
+    page = {"name": "x", "version": "1", "scanned_at": "2026-09-10T00:00:00+00:00"}
+    moved = pass_by(page, version=raw, moved=True, status=raw, observed_on="2026-12-31")
+    marked = mark_status(page, status=raw, observed_on="2026-12-31")
+    for text in (moved["registry_note"], marked["registry_note"], marked["registry_state"]):
+        assert raw not in text
+        text.encode()
 
 
 def test_a_carried_forward_report_keeps_its_scan_date_and_says_it_did() -> None:

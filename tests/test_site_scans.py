@@ -1303,6 +1303,22 @@ def test_the_opening_line_claims_nothing_was_found_only_where_we_looked(reports)
         for key, axis in axes.items():
             if axis["score"] is None:
                 assert key.replace("_", " ").title() in opening[1].split("Not assessed:")[1]
+        # Maintenance is read from the repository, never the registry entry.
+        assert ("registry entry alone" in opening[1]) is (
+            report["source_state"] != "fetched" and axes["maintenance"]["score"] is None
+        ), report["name"]
+        if axes["code_safety"]["score"] is None:
+            assert "published source" not in opening[1], report["name"]
+        scored = {k: a for k, a in axes.items() if a["score"] is not None}
+        low = min(a["score"] for a in scored.values())
+        for key, axis in scored.items():
+            if axis["score"] != low:
+                continue
+            measured = int(Decimal(axis["assessed_weight"]) * 100)
+            label = key.replace("_", " ").title()
+            assert label in opening[1] or "Each scored" in opening[1], report["name"]
+            if measured < 100:
+                assert f"{measured}% measured" in opening[1], report["name"]
         if "No code finding or known vulnerability" in opening[1]:
             said += 1
             assert axes["code_safety"]["score"] is not None, report["name"]

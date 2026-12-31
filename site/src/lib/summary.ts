@@ -56,18 +56,27 @@ export function opening(report: Report): string {
   const scored = scoredAxes(report);
   if (scored.length === 0) return "";
   const date = report.scanned_at.slice(0, 10);
+  const scores = (key: string) => axisOf(report, key).score !== null;
   const read =
     report.source_state === "fetched"
-      ? `mcpwatchman read this server's published source on ${date}`
-      : `mcpwatchman could not read this server's source on ${date}, so it used the registry entry alone`;
+      ? // Read, but holding no code we could score: "source" would overstate it.
+        `mcpwatchman read this server's published ${scores("code_safety") ? "source" : "files"} on ${date}`
+      : `mcpwatchman could not read this server's source on ${date}, so it used the registry entry ` +
+        // Maintenance is measured from the repository's history, which an
+        // unreadable package leaves reachable.
+        (scores("maintenance") ? "and the repository's public activity" : "alone");
   const lowest = scored.reduce((a, b) => (b.score < a.score ? b : a));
-  const tied = scored.filter((a) => a.score === lowest.score).length;
+  const lows = scored.filter((a) => a.score === lowest.score);
+  const gaps = lows.filter((a) => a.measured < 100).map((a) => `${a.label} ${a.measured}% measured`);
+  const coverage = gaps.length > 0 ? ` (${gaps.join(", ")})` : "";
   const low =
     scored.length === 1
       ? `${lowest.label} scored ${lowest.score} of 100${partly(lowest.measured)}.`
-      : tied === scored.length
-        ? `Each scored ${lowest.score} of 100.`
-        : `The lowest is ${lowest.label}, ${lowest.score} of 100${partly(lowest.measured)}.`;
+      : lows.length === scored.length
+        ? `Each scored ${lowest.score} of 100${coverage}.`
+        : lows.length > 1
+          ? `The lowest are ${lows.map((a) => a.label).join(" and ")}, each ${lowest.score} of 100${coverage}.`
+          : `The lowest is ${lowest.label}, ${lowest.score} of 100${partly(lowest.measured)}.`;
 
   const deducting = AXES.flatMap((a) => axisOf(report, a.key).evidence).filter(
     (e) => e.finding && e.deducts !== false,
@@ -75,7 +84,7 @@ export function opening(report: Report): string {
   const critical = deducting.filter((e) => e.severity === "critical").length;
   // "Nothing found" is only sayable about an axis that was looked at.
   const unread = AXES.filter((a) => axisOf(report, a.key).score === null).map((a) => a.label);
-  const looked = ["code_safety", "dependency_health"].every((key) => axisOf(report, key).score !== null);
+  const looked = ["code_safety", "dependency_health"].every(scores);
   const missing = unread.length > 0 ? ` Not assessed: ${unread.join(", ")}.` : "";
   const count =
     deducting.length === 0

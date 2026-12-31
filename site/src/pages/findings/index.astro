@@ -31,7 +31,7 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
       A match is a pattern in the source, not a confirmed vulnerability. Red is
       the share of servers where a match takes points off, grey where it is only
       listed for review. The checks are not equally strict: the SSRF one matches
-      any request whose address is not fixed text, so it leads by breadth as
+      most requests whose address is not fixed text, so it leads by breadth as
       much as by risk.
     </p>
     <ul class="prevalence">
@@ -59,7 +59,9 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
     <p>
       Of the {packages.measured} servers whose dependencies we could measure,
       these packages with known vulnerabilities are pinned by the most. Updating
-      them is usually the quickest way to raise a Dependency Health score.
+      them is usually the quickest way to raise a Dependency Health score. Both
+      counts are floors: {packages.truncated} of those servers have more
+      findings than their page lists.
     </p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="packages-heading">
       <table class="ledger">
@@ -83,7 +85,8 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
     </div>
     <p>
       Advisories come from <a href="https://osv.dev/" rel="noopener">OSV</a>, and each
-      server's page names the version that fixes its own.
+      server's page names the version that fixes a vulnerability where one is
+      published.
     </p>
   </section>
 
@@ -92,8 +95,8 @@ const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
     <p>
       Counts come from the latest scan of each published server, the newest on{" "}
       {newest}, and change as servers are rescanned. A server page lists an
-      axis's most severe findings, so a count can miss a minor match on the few
-      servers with a very long list. The published servers are{" "}
+      axis's most severe findings, so a count by kind can miss a minor match on
+      the few servers with a very long list. The published servers are{" "}
       <a href="/servers/">not a random sample</a> of the registry, so these are
       not registry-wide rates.
     </p>

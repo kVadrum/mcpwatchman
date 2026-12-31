@@ -41,7 +41,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from mcpwatchman.workers.scanner.reachability import Fault
-from mcpwatchman.workers.scanner.runner import slugify
+from mcpwatchman.workers.scanner.runner import _redacted, slugify
 
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -379,8 +379,14 @@ def publication_errors(cohort: Cohort, reports: Iterable[dict]) -> list[str]:
     return problems
 
 
-def mark_status(report: dict, *, status: str, observed_on: str) -> dict:
-    """Label a freshly-scanned report whose registry entry is not `active`.
+def mark_status(
+    report: dict, *, status: str, observed_on: str,
+    scan: str = "The scan below is current.",
+) -> dict:
+    """Label a report whose registry entry is not `active`.
+
+    `scan` is what the note says about the scan under it: the default holds for
+    a page scanned in this run, and `pass_by` says when an older one was taken.
 
     **A deprecated server is SCANNED, not carried forward.** Its entry is still
     in the manifest, so its declared source resolves and the numbers can be
@@ -418,11 +424,12 @@ def mark_status(report: dict, *, status: str, observed_on: str) -> dict:
             "as the registry's, and a carried one would disable the gap check"
         )
     marked = dict(report)
+    status = _redacted(status)
     marked["registry_state"] = status
     marked["registry_note"] = (
         f"The registry lists this server with status {status} (observed "
         f"{observed_on}). That is the publisher's own label, not a finding of "
-        "ours, and no axis scores it. The scan below is current."
+        f"ours, and no axis scores it. {scan}"
     )
     return marked
 
@@ -437,8 +444,9 @@ CARRIED_STATES = frozenset({"delisted", "stale"})
 # new one yet. NOT a carried state: its gaps are judged like any page's.
 CHANGED_STATE = "changed"
 
-# Words of ours in a field that also relays the registry's.
-OUR_STATES = CARRIED_STATES | {CHANGED_STATE}
+# Words of ours in a field that also relays the registry's. `listed` is one:
+# it promises a reader an active entry and an empty note.
+OUR_STATES = CARRIED_STATES | {CHANGED_STATE, "listed"}
 
 
 def pass_by(
@@ -452,19 +460,22 @@ def pass_by(
 
     `moved` is whether tonight's entry differs from the one the scan read.
     """
+    scanned_on = str(page.get("scanned_at", ""))[:10]
     if not moved:
         if status == "active":
             return {**page, "registry_state": "listed", "registry_note": ""}
-        if page.get("registry_state") == status:
-            return page
-        return mark_status(page, status=status, observed_on=observed_on)
+        return mark_status(
+            page, status=status, observed_on=observed_on,
+            scan=f"The scores below are from the scan on {scanned_on}.",
+        )
+    # Registry text, published: the page's own version already went through this.
+    version, status = _redacted([version, status])
     scanned = str(page.get("version", ""))
     what = (
         f"now lists version {version}"
         if version != scanned
         else f"has changed its entry for version {version}"
     )
-    scanned_on = str(page.get("scanned_at", ""))[:10]
     return {
         **page,
         "registry_state": CHANGED_STATE,

@@ -98,6 +98,17 @@ def test_the_counts_are_the_datas_and_say_what_a_match_is() -> None:
 
 
 @needs_dist
+def test_the_package_table_says_how_many_of_its_lists_are_cut_short() -> None:
+    deps = [r["axes"]["dependency_health"] for r in store.read_reports(DATA)]
+    measured = [d for d in deps if d["score"] is not None]
+    cut = sum(d["evidence_omitted"] > 0 for d in measured)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (
+        DIST / "findings" / "index.html").read_text()))
+    assert f"Of the {len(measured)} servers whose dependencies" in text
+    assert f"counts are floors: {cut} of those servers have more findings" in text
+
+
+@needs_dist
 def test_the_guides_never_name_a_server_as_an_example() -> None:
     """Counts only. A list of servers by weakness would be a target list built
     from checks whose precision nobody has measured."""

@@ -53,9 +53,9 @@ const servers = (n: number) => `${n} ${n === 1 ? "server" : "servers"}`;
       <div class="sample">
         <h3>{s.language}</h3>
         <p>Flagged</p>
-        <pre class="flagged" tabindex="0"><code>{s.flagged}</code></pre>
-        <p>Safer</p>
-        <pre tabindex="0"><code>{s.fixed}</code></pre>
+        <pre class="flagged"><code>{s.flagged}</code></pre>
+        <p>{s.stillMatched ? "Safer, though the check still matches it" : "Safer"}</p>
+        <pre><code>{s.fixed}</code></pre>
       </div>
     ))}
   </section>
