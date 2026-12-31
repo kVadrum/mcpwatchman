@@ -20,6 +20,7 @@ import shutil
 import subprocess
 from datetime import UTC, datetime
 from decimal import Decimal
+from html import unescape
 from pathlib import Path
 
 import pytest
@@ -1204,3 +1205,106 @@ def test_the_feed_is_discoverable_where_people_and_agents_look() -> None:
         html = (DIST / page).read_text()
         assert 'type="application/atom+xml"' in html, page
         assert 'href="/feed/high-severity.xml"' in html, page
+
+
+# ── what a search result, a shared link and an agent are told ──────────────
+
+_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+
+
+def _html_pages() -> list[Path]:
+    pages = sorted(DIST.rglob("*.html"))
+    assert len(pages) > 100, "no built pages — the gate would pass vacuously"
+    return pages
+
+
+@needs_dist
+def test_every_page_carries_a_share_image_that_exists() -> None:
+    """Every page asked for a large share image and none named one."""
+    missing = []
+    for page in _html_pages():
+        image = re.search(r'property="og:image" content="https://mcpwatchman\.com/([^"]+)"',
+                          page.read_text())
+        if not image or not (DIST / image[1]).is_file():
+            missing.append(page.relative_to(DIST).as_posix())
+    assert not missing, missing[:5]
+
+
+@needs_dist
+def test_structured_data_parses_and_never_rates_a_server() -> None:
+    """A rating type would give a search engine the one number we withhold."""
+    for page in _html_pages():
+        if page.name == "404.html":
+            continue
+        blocks = _LD.findall(page.read_text())
+        assert blocks, f"{page.relative_to(DIST)} has no structured data"
+        for block in blocks:
+            json.loads(block)
+            assert "Rating" not in block and '"Review"' not in block, page
+
+
+@needs_dist
+def test_a_description_and_the_structured_data_carry_coverage_with_each_score(reports) -> None:
+    """The two places a score leaves the page without its meter beside it."""
+    checked = 0
+    for report in reports:
+        html = (DIST / "servers" / report["slug"] / "index.html").read_text()
+        description = unescape(re.search(r'<meta name="description" content="([^"]*)"', html)[1])
+        graph = json.loads(_LD.findall(html)[0])["@graph"]
+        measured = {p["name"]: p for n in graph if n["@type"] == "Dataset"
+                    for p in n["variableMeasured"]}
+        for key, axis in report["axes"].items():
+            label = key.replace("_", " ").title()
+            if axis["score"] is None:
+                assert label not in measured, f"{report['name']}: {label} was not assessed"
+                continue
+            percent = int(Decimal(axis["assessed_weight"]) * 100)
+            part = f" ({percent}% measured)" if percent < 100 else ""
+            assert f"{label} {axis['score']}{part}" in description, report["name"]
+            assert measured[label]["value"] == axis["score"]
+            assert measured[label]["description"].startswith(f"{percent}% of this axis")
+            checked += 1
+    assert checked > 100
+
+
+def test_structured_data_cannot_close_its_own_script_block() -> None:
+    """Server names and URLs come from the registry, and `</script>` in one
+    would end the block and open the page. One component writes every block
+    holding data, and it escapes `<`."""
+    src = SITE / "src"
+    assert r'replace(/</g, "\\u003c")' in (src / "components" / "JsonLd.astro").read_text()
+    raw = [p.name for p in src.rglob("*.astro")
+           if p.name != "JsonLd.astro"
+           and re.search(r"ld\+json[^>]*set:html", p.read_text())]
+    assert not raw, f"writes structured data around JsonLd.astro: {raw}"
+
+
+@needs_dist
+def test_an_unknown_address_gets_a_page_that_is_not_indexed() -> None:
+    assert '"not_found_handling": "404-page"' in (SITE / "wrangler.jsonc").read_text()
+    html = (DIST / "404.html").read_text()
+    assert '<meta name="robots" content="noindex">' in html
+    assert 'rel="canonical"' not in html
+    assert "404" not in (DIST / "sitemap.xml").read_text()
+
+
+@needs_dist
+def test_the_opening_line_claims_nothing_was_found_only_where_we_looked(reports) -> None:
+    """"No finding took points off" about an axis nobody could read is the
+    unearned zero this site exists to refuse."""
+    said = 0
+    for report in reports:
+        html = (DIST / "servers" / report["slug"] / "index.html").read_text()
+        opening = re.search(r'class="report-opening"[^>]*>(.*?)</p>', html, re.S)
+        axes = report["axes"]
+        assert bool(opening) is any(a["score"] is not None for a in axes.values())
+        if not opening:
+            continue
+        for key, axis in axes.items():
+            if axis["score"] is None:
+                assert key.replace("_", " ").title() in opening[1].split("Not assessed:")[1]
+        if "No code finding or known vulnerability" in opening[1]:
+            said += 1
+            assert axes["code_safety"]["score"] is not None, report["name"]
+            assert axes["dependency_health"]["score"] is not None, report["name"]
+    assert said, "no page says it — the check would pass vacuously"

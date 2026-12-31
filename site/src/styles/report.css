@@ -98,6 +98,28 @@ main {
   margin-bottom: 2rem;
 }
 
+.crumb {
+  font-family: var(--font-struct);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+.crumb a {
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+.crumb a:hover {
+  color: var(--ink);
+}
+
+/* The scan in words, before the instruments: the one line to read if a
+   reader reads one. */
+.report-opening {
+  max-width: var(--measure);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  margin: 0.9rem 0 1.1rem;
+}
+
 .report-head h1 {
   font-family: var(--font-data);
   font-size: clamp(1.25rem, 3.2vw, 1.9rem);

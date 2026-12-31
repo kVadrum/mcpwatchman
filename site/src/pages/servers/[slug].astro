@@ -6,14 +6,8 @@ import ScoreTrace from "../../components/ScoreTrace.astro";
 import { seriesFor, sameMeasurement } from "../../lib/history";
 import scans from "../../lib/reports";
 import { findingAnchor } from "../../lib/findings";
-
-const AXES = [
-  { key: "code_safety", label: "Code Safety", weight: 30 },
-  { key: "auth_posture", label: "Auth Posture", weight: 20 },
-  { key: "dependency_health", label: "Dependency Health", weight: 20 },
-  { key: "maintenance", label: "Maintenance", weight: 15 },
-  { key: "transparency", label: "Transparency", weight: 15 },
-];
+import { AXES, metaDescription, opening } from "../../lib/summary";
+import { scanNode } from "../../lib/jsonld";
 
 export function getStaticPaths() {
   return scans.map((report) => ({
@@ -82,19 +76,24 @@ const sourceNote =
 ---
 
 <Report
-  title={`${report.name} — mcpwatchman`}
-  description={
-    scored.length === 0
-      ? `mcpwatchman could not assess ${report.name}. This page states what was not evaluated and why.`
-      : `Per-axis security and quality audit of ${report.name}, with the file and line behind every deduction.`
-  }
+  title={`${report.name} MCP server security audit — mcpwatchman`}
+  description={metaDescription(report)}
   canonical={`https://mcpwatchman.com/servers/${report.slug}/`}
+  trail={[
+    { name: "Servers", path: "/servers/" },
+    { name: report.name, path: `/servers/${report.slug}/` },
+  ]}
+  modified={report.scanned_at}
+  nodes={[scanNode(report)]}
+  json={`/api/servers/${report.slug}.json`}
 >
   <VoidHatch />
 
   <div class="report-head">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/servers/">Servers</a></nav>
     <h1>{report.name}</h1>
     <p class="report-version">version {report.version}</p>
+    {opening(report) && <p class="report-opening">{opening(report)}</p>}
     <ul class="report-facts">
       <li>scanned <b>{scannedDate}</b></li>
       {report.repository_url && (

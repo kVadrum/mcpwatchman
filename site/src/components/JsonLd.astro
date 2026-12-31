@@ -1,0 +1,12 @@
+---
+/**
+ * The one way structured data reaches a page. A JSON-LD block is data, so
+ * `script-src 'self'` does not stop it, but it is still parsed as HTML: server
+ * names, versions and URLs come from the registry, and a `</script>` in one
+ * would end the block and open the page. So `<` never appears in it.
+ */
+const { data } = Astro.props;
+const json = JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

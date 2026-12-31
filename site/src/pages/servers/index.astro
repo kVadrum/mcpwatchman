@@ -84,6 +84,9 @@ const W = 96;
   title="Scanned servers — mcpwatchman"
   description="Per-axis security and quality scores for servers in the official Model Context Protocol registry, with the evidence behind every deduction."
   canonical="https://mcpwatchman.com/servers/"
+  trail={[{ name: "Servers", path: "/servers/" }]}
+  modified={reports.map((r) => r.scanned_at).sort().at(-1)}
+  json="/api/index.json"
 >
   <VoidHatch />
 

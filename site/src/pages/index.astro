@@ -11,6 +11,8 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 // Canonical token home — see the file header for why it is not per-page.
 import "../styles/tokens.css";
 import VoidHatch from "../components/VoidHatch.astro";
+import JsonLd from "../components/JsonLd.astro";
+import ShareMeta from "../components/ShareMeta.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import FontPreloads from "../components/FontPreloads.astro";
 import SiteFooterNav from "../components/SiteFooterNav.astro";
@@ -134,11 +136,11 @@ const minus = (n: number) => `−${n.toFixed(1)}`;
     <script is:inline src="/theme.js"></script>
     <link rel="canonical" href="https://mcpwatchman.com/" />
     <link rel="alternate" type="application/atom+xml" title="mcpwatchman — new high-severity findings" href="/feed/high-severity.xml" />
-    <meta property="og:title" content="mcpwatchman" />
-    <meta property="og:description" content="Independent security audit for Model Context Protocol servers. Every point subtracted for a reason you can read." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mcpwatchman.com" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <ShareMeta
+      title="mcpwatchman"
+      description="Independent security audit for Model Context Protocol servers. Every point subtracted for a reason you can read."
+      url="https://mcpwatchman.com/"
+    />
 
     {/* Structured data. An inline <script type="application/ld+json"> is a DATA
       BLOCK, not executable script, so `script-src 'self'` does not block it —
@@ -179,7 +181,7 @@ const minus = (n: number) => `−${n.toFixed(1)}`;
         }
       }
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(dataset)} />
+    <JsonLd data={dataset} />
   </head>
   <body>
     <VoidHatch />

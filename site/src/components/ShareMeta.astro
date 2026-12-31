@@ -1,0 +1,15 @@
+---
+/** What a link to a page looks like when shared: one card image, every page. */
+const { title, description, url } = Astro.props;
+---
+
+<meta property="og:site_name" content="mcpwatchman" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+{url && <meta property="og:url" content={url} />}
+<meta property="og:image" content="https://mcpwatchman.com/share-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="mcpwatchman: an independent security audit of MCP servers. Every point subtracted for a reason you can read." />
+<meta name="twitter:card" content="summary_large_image" />

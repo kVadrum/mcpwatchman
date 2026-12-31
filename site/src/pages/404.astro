@@ -1,0 +1,26 @@
+---
+import Doc from "../layouts/Doc.astro";
+import scans from "../lib/reports";
+---
+
+<Doc
+  title="Page not found — mcpwatchman"
+  description="No page exists at this address on mcpwatchman."
+  heading="No page at this address"
+>
+  <Fragment slot="lede">
+    <p>
+      If you followed a link to a server, we may not have published that server
+      yet. That says nothing about the server: {scans.length} of the registry's
+      servers have a page so far, and a page that exists is never removed.
+    </p>
+  </Fragment>
+  <section class="doc-section" aria-labelledby="next-heading">
+    <h2 id="next-heading">Where to look</h2>
+    <ul>
+      <li><a href="/servers/">Search the published servers</a> by name</li>
+      <li><a href="/methodology/">Read how a server is scored</a></li>
+      <li><a href="/api/">Find an API endpoint</a></li>
+    </ul>
+  </section>
+</Doc>

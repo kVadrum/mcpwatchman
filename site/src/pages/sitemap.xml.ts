@@ -13,18 +13,18 @@ import { DOC_PAGES } from "../lib/pages";
  */
 const BASE = "https://mcpwatchman.com";
 
-const urls = [
-  { loc: `${BASE}/`, priority: "1.0", changefreq: "weekly" },
-  { loc: `${BASE}/servers/`, priority: "0.9", changefreq: "daily" },
-  ...DOC_PAGES.map((page) => ({
-    loc: `${BASE}${page.path}`,
-    priority: "0.6",
-    changefreq: "monthly",
-  })),
+// `lastmod` only where the date is known: a server page changes when its server
+// is scanned, a list of them when any is. No `priority` or `changefreq`: search
+// engines ignore both, and the ones typed here were wrong (a nightly page was
+// "weekly").
+const newest = scans.map((r) => r.scanned_at).sort().at(-1);
+const urls: { loc: string; lastmod?: string }[] = [
+  { loc: `${BASE}/`, lastmod: newest },
+  { loc: `${BASE}/servers/`, lastmod: newest },
+  ...DOC_PAGES.map((page) => ({ loc: `${BASE}${page.path}` })),
   ...scans.map((report) => ({
     loc: `${BASE}/servers/${report.slug}/`,
-    priority: "0.7",
-    changefreq: "weekly",
+    lastmod: report.scanned_at,
   })),
 ];
 
@@ -33,10 +33,7 @@ export const GET: APIRoute = () =>
     `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
-  .map(
-    (u) =>
-      `  <url>\n    <loc>${u.loc}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`,
-  )
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}\n  </url>`)
   .join("\n")}
 </urlset>
 `,

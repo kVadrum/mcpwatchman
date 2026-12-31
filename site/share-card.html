@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Source of public/share-card.png. Render at 1200x630 after a change:
+     google-chrome - -headless - -window-size=1200,630 - -screenshot=public/share-card.png share-card.html
+     (join each "- -"; an HTML comment may not hold a double hyphen). -->
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: Struct; font-weight: 600; src: url(node_modules/@fontsource/ibm-plex-sans-condensed/files/ibm-plex-sans-condensed-latin-600-normal.woff2); }
+  @font-face { font-family: Body; src: url(node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; background: #10151b; color: #e7ecf3; padding: 72px 80px; position: relative; overflow: hidden; }
+  .name { display: flex; align-items: center; gap: 20px; font: 600 40px Struct; }
+  h1 { font: 600 88px/1.04 Struct; letter-spacing: -0.01em; margin-top: 74px; }
+  p { font: 32px/1.4 Body; color: #a9b4c2; margin-top: 28px; }
+  .meter { position: absolute; left: 0; right: 0; bottom: 0; }
+</style>
+<div class="name">
+  <svg width="52" height="52" viewBox="0 0 24 24"><defs><clipPath id="v"><rect x="13.5" y="2.5" width="8" height="19" /></clipPath></defs>
+    <rect x="2.5" y="2.5" width="11" height="19" fill="#e9a63f" />
+    <path clip-path="url(#v)" d="M10 26 L27 9 M10 21 L27 4 M10 31 L27 14 M10 16 L27 -1" stroke="#e9a63f" stroke-width="1.6" fill="none" />
+    <rect x="1.5" y="1.5" width="21" height="21" rx="2.5" fill="none" stroke="#e9a63f" stroke-width="1.8" /></svg>
+  mcpwatchman
+</div>
+<h1>Every point is subtracted<br />for a reason you can read.</h1>
+<p>An independent security audit of MCP servers</p>
+<!-- The site's own meter: what was scored, what was lost, what was never measured. -->
+<svg class="meter" width="1200" height="44" viewBox="0 0 1200 44"><defs><pattern id="h" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#74818f" stroke-width="4" /></pattern></defs>
+  <rect width="780" height="44" fill="#e9a63f" /><rect x="780" width="180" height="44" fill="#d2654b" /><rect x="960" width="240" height="44" fill="url(#h)" /></svg>

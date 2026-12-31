@@ -18,6 +18,8 @@
   "name": "mcpwatchman",
   "compatibility_date": "2026-09-14",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Unknown paths answer 404 with `404.html`, not with an empty body.
+    "not_found_handling": "404-page"
   }
 }

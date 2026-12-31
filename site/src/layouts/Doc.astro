@@ -15,14 +15,19 @@ import "../styles/docs.css";
 interface Props {
   title: string;
   description: string;
-  canonical: string;
+  canonical?: string;
   heading: string;
   crumb?: { href: string; label: string };
+  nodes?: object[];
 }
-const { title, description, canonical, heading, crumb } = Astro.props;
+const { title, description, canonical, heading, crumb, nodes } = Astro.props;
+const trail = [
+  ...(crumb ? [{ name: crumb.label, path: crumb.href }] : []),
+  ...(canonical ? [{ name: heading, path: new URL(canonical).pathname }] : []),
+];
 ---
 
-<Report title={title} description={description} canonical={canonical}>
+<Report title={title} description={description} canonical={canonical} trail={trail} nodes={nodes}>
   <header class="doc-head">
     {crumb && (
       <nav class="doc-crumb" aria-label="Breadcrumb">

@@ -10,13 +10,24 @@ import "../styles/report.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import FontPreloads from "../components/FontPreloads.astro";
 import SiteFooterNav from "../components/SiteFooterNav.astro";
+import JsonLd from "../components/JsonLd.astro";
+import ShareMeta from "../components/ShareMeta.astro";
+import { pageGraph, type Crumb } from "../lib/jsonld";
 
 interface Props {
   title: string;
   description: string;
-  canonical: string;
+  /** Absent only on a page that is not a place (the 404), which is also not indexed. */
+  canonical?: string;
+  /** The page's place in the site below the home page, itself last. */
+  trail?: Crumb[];
+  modified?: string;
+  /** Schema.org nodes beyond the page itself. */
+  nodes?: object[];
+  /** The same content as JSON, for a reader that would rather not parse HTML. */
+  json?: string;
 }
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, trail = [], modified, nodes, json } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -36,13 +47,13 @@ const year = new Date().getFullYear();
       theme, which is the flash it exists to prevent — and the usual inline
       snippet is blocked by our own `script-src 'self'`. */}
     <script is:inline src="/theme.js"></script>
-    <link rel="canonical" href={canonical} />
+    {canonical
+      ? <link rel="canonical" href={canonical} />
+      : <meta name="robots" content="noindex" />}
+    {json && <link rel="alternate" type="application/json" href={json} />}
     <link rel="alternate" type="application/atom+xml" title="mcpwatchman — new high-severity findings" href="/feed/high-severity.xml" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <ShareMeta title={title} description={description} url={canonical} />
+    {canonical && <JsonLd data={pageGraph({ url: canonical, title, description, trail, modified, nodes })} />}
   </head>
 
   <body>
