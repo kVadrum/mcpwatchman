@@ -404,7 +404,7 @@ main {
 /* `minmax(0, 1fr)`, not the implicit `auto` track: an auto track is as wide
    as its widest item's min-content, so ONE long evidence line widened every
    finding in the list past a phone's width (22 pages, up to 371px over at
-   375px, measured 2026-10-21). The `pre` scrolls on its own; nothing else
+   375px, measured 2026-10-21). The `pre` wraps; nothing else
    may push the column. */
 .findings {
   list-style: none;
@@ -435,6 +435,9 @@ main {
   max-width: 72ch;
   overflow-wrap: anywhere;
 }
+.finding-rule a {
+  color: var(--paper-ink);
+}
 .finding pre {
   margin: 0.15rem 0 0;
   padding: 0.6rem 0.8rem;
@@ -444,7 +447,10 @@ main {
   font-family: var(--font-data);
   font-size: 0.78rem;
   line-height: 1.5;
-  overflow-x: auto;
+  /* Wrapped, not scrolled: a region that scrolls needs a tab stop, and a page
+     can hold a hundred of these. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .nothing {

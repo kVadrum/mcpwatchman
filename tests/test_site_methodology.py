@@ -53,6 +53,17 @@ DOC_PAGES = [
     "/methodology/maintenance/",
     "/methodology/dependency-health/",
     "/methodology/transparency/",
+    "/findings/",
+    "/findings/command-injection/",
+    "/findings/code-execution/",
+    "/findings/ssrf/",
+    "/findings/path-traversal/",
+    "/findings/sql-injection/",
+    "/findings/unsafe-deserialization/",
+    "/findings/prototype-pollution/",
+    "/findings/secret-exposure/",
+    "/findings/tool-poisoning/",
+    "/findings/supply-chain/",
     "/disclosure/",
     "/about/",
     "/api/",
@@ -192,7 +203,7 @@ def test_no_built_reference_page_is_left_out_of_the_index() -> None:
     `pages.ts` would be built, reachable and absent from both indexes."""
     built = {
         "/" + p.parent.relative_to(DIST).as_posix() + "/"
-        for section in ("methodology", "disclosure", "about", "api", "cli")
+        for section in ("methodology", "findings", "disclosure", "about", "api", "cli")
         for p in (DIST / section).rglob("index.html")
         if not p.relative_to(DIST).as_posix().startswith("api/servers")
     }

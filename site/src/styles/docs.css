@@ -345,3 +345,89 @@
   margin: 0;
   color: var(--paper-dim);
 }
+
+/* ── weakness guides (/findings/) ───────────────────────────────────────── */
+
+/* The flagged line and its fix, as a pair. The edge carries the site's two
+   meanings: what costs points, and what does not. */
+.sample {
+  margin: 0 0 1.75rem;
+}
+.sample p {
+  margin: 0 0 0.35rem;
+  color: var(--paper-dim);
+  font-size: 0.9rem;
+}
+.sample pre {
+  border-left: 4px solid var(--rule);
+  margin-bottom: 0.9rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sample .flagged {
+  border-left-color: var(--deduct);
+}
+
+.rule-list {
+  margin: 0;
+}
+.rule-list > div {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--paper-rule);
+  scroll-margin-top: 1rem;
+}
+.rule-list > div:target {
+  box-shadow: -4px 0 0 var(--signal);
+  padding-left: 0.75rem;
+}
+.rule-list dt {
+  font-family: var(--font-data);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.rule-list dd {
+  margin: 0.3rem 0 0;
+  max-width: 72ch;
+}
+.rule-list .rule-grade {
+  color: var(--paper-dim);
+  font-size: 0.9rem;
+}
+
+/* One row per weakness: the share of read servers it was matched in. */
+.doc-section .prevalence {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 48rem;
+}
+.doc-section .prevalence li {
+  margin: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+}
+.prevalence__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 1.5rem;
+}
+.prevalence__count {
+  font-family: var(--font-struct);
+  color: var(--ink-dim);
+}
+.prevalence svg {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 0.5rem;
+}
+.prevalence .track {
+  fill: var(--rule);
+}
+.prevalence .deducted {
+  fill: var(--deduct);
+}
+.prevalence .listed {
+  fill: var(--ink-faint);
+}

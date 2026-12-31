@@ -6,6 +6,7 @@ import ScoreTrace from "../../components/ScoreTrace.astro";
 import { seriesFor, sameMeasurement } from "../../lib/history";
 import scans from "../../lib/reports";
 import { findingAnchor } from "../../lib/findings";
+import { guidePath } from "../../lib/guides";
 import { AXES, metaDescription, opening } from "../../lib/summary";
 import { scanNode } from "../../lib/jsonld";
 
@@ -232,7 +233,8 @@ const sourceNote =
       <p>
         Every deduction below names the artefact that produced it. Nothing on
         this page was executed: the source was read, never run, and no running
-        server was contacted.
+        server was contacted. Each rule name links to what the rule looks for and
+        how to fix it.
       </p>
 
       {withEvidence.length === 0 ? (
@@ -263,7 +265,13 @@ const sourceNote =
                   ) : (
                     <span class="finding-where">{item.label}</span>
                   )}
-                  {item.path && <span class="finding-rule">{item.label}</span>}
+                  {item.path && (
+                    <span class="finding-rule">
+                      {guidePath(item.finding)
+                        ? <a href={guidePath(item.finding)}>{item.label}</a>
+                        : item.label}
+                    </span>
+                  )}
                   {item.detail && <p class="finding-why">{item.detail}</p>}
                   {item.excerpt && <pre><code>{item.excerpt}</code></pre>}
                   {item.url && (

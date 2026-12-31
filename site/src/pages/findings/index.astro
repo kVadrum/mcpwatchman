@@ -1,0 +1,101 @@
+---
+import Doc from "../../layouts/Doc.astro";
+import { GUIDES, READ, prevalence, vulnerablePackages } from "../../lib/guides";
+import scans from "../../lib/reports";
+
+const W = 600;
+const rows = GUIDES.map((g) => ({ ...g, ...prevalence(g) })).sort((a, b) => b.matched - a.matched);
+const top = rows[0];
+const packages = vulnerablePackages(10);
+const newest = scans.map((r) => r.scanned_at).sort().at(-1)!.slice(0, 10);
+---
+
+<Doc
+  title="Security weaknesses in MCP servers, counted and explained — mcpwatchman"
+  description={`What a static scan finds in ${READ.length} MCP servers: command injection, SSRF, path traversal, tool poisoning and more, with how often each appears and how to fix it.`}
+  canonical="https://mcpwatchman.com/findings/"
+  heading="Security weaknesses in MCP servers"
+>
+  <Fragment slot="lede">
+    <p>
+      We read the source of {READ.length} servers from the official MCP registry
+      and looked for {GUIDES.length} kinds of weakness. The most common match is{" "}
+      {top.name}, in {top.matched} of them. Each guide says what the weakness is,
+      shows the code that causes it and shows the fix.
+    </p>
+  </Fragment>
+
+  <section class="doc-section" aria-labelledby="kinds-heading">
+    <h2 id="kinds-heading">By kind</h2>
+    <p>
+      A match is a pattern in the source, not a confirmed vulnerability. Red is
+      the share of servers where a match takes points off, grey where it is only
+      listed for review. The checks are not equally strict: the SSRF one matches
+      any request whose address is not fixed text, so it leads by breadth as
+      much as by risk.
+    </p>
+    <ul class="prevalence">
+      {rows.map((g) => (
+        <li>
+          <div class="prevalence__head">
+            <a href={`/findings/${g.slug}/`}>{g.name}</a>
+            <span class="prevalence__count">
+              {g.matched === 0 ? "no match" : `${g.matched} of ${READ.length} servers`}
+              {g.matched > g.deducted && `, ${g.matched - g.deducted} listed only`}
+            </span>
+          </div>
+          <svg viewBox={`0 0 ${W} 6`} preserveAspectRatio="none" aria-hidden="true">
+            <rect class="track" width={W} height="6" />
+            <rect class="listed" width={(W * g.matched) / READ.length} height="6" />
+            <rect class="deducted" width={(W * g.deducted) / READ.length} height="6" />
+          </svg>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="paper doc-paper" aria-labelledby="packages-heading">
+    <h2 id="packages-heading">Vulnerable packages most servers share</h2>
+    <p>
+      Of the {packages.measured} servers whose dependencies we could measure,
+      these packages with known vulnerabilities are pinned by the most. Updating
+      them is usually the quickest way to raise a Dependency Health score.
+    </p>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="packages-heading">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th scope="col">Package</th>
+            <th scope="col" class="num">Servers</th>
+            <th scope="col" class="num">Known vulnerabilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          {packages.rows.map((p) => (
+            <tr>
+              <th scope="row"><code>{p.name}</code></th>
+              <td class="num">{p.servers}</td>
+              <td class="num">{p.advisories}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Advisories come from <a href="https://osv.dev/" rel="noopener">OSV</a>, and each
+      server's page names the version that fixes its own.
+    </p>
+  </section>
+
+  <section class="doc-section" aria-labelledby="count-heading">
+    <h2 id="count-heading">How these are counted</h2>
+    <p>
+      Counts come from the latest scan of each published server, the newest on{" "}
+      {newest}, and change as servers are rescanned. A server page lists an
+      axis's most severe findings, so a count can miss a minor match on the few
+      servers with a very long list. The published servers are{" "}
+      <a href="/servers/">not a random sample</a> of the registry, so these are
+      not registry-wide rates.
+    </p>
+  </section>
+</Doc>

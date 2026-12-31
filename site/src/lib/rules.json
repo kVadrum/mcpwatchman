@@ -1,0 +1,402 @@
+[
+ {
+  "id": "mcp-ci-pull-request-target-checkout",
+  "language": "GitHub Actions",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "supply-chain",
+  "cwe": "CWE-829",
+  "matches": "A pull_request_target workflow checks out the pull request's own code. pull_request_target runs with this repository's secrets, so checking out and running a contributor's head gives code from any fork those secrets."
+ },
+ {
+  "id": "mcp-ci-workflow-script-injection",
+  "language": "GitHub Actions",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "supply-chain",
+  "cwe": "CWE-94",
+  "matches": "A workflow script interpolates text an outsider can write (a title, body, comment or branch name). GitHub substitutes ${{ }} into the script before the shell runs it, so a crafted issue, pull request or branch name becomes code running in this project's CI — which commonly holds the token that publishes the package."
+ },
+ {
+  "id": "mcp-go-gob-decode-untrusted",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "unsafe-deserialization",
+  "cwe": "CWE-502",
+  "matches": "encoding/gob decodes into a value from a caller-supplied stream. gob is not hardened against hostile input and will happily allocate on a declared length it never checks."
+ },
+ {
+  "id": "mcp-go-path-join-unvalidated",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "path-traversal",
+  "cwe": "CWE-22",
+  "matches": "A filesystem path is assembled from a non-literal and opened without confinement. filepath.Join cleans `..` but does not confine: a component of \"../../etc/passwd\" still resolves outside the base."
+ },
+ {
+  "id": "mcp-go-shell-exec-formatted-binary",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "value-to-shell",
+  "cwe": "CWE-78",
+  "matches": "The program name passed to exec.Command is built by string formatting. A caller-controlled binary name is arbitrary execution of anything on PATH."
+ },
+ {
+  "id": "mcp-go-shell-exec-interpreter",
+  "language": "Go",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "value-to-shell",
+  "cwe": "CWE-78",
+  "matches": "A shell interpreter is invoked with a constructed command string. Go's exec.Command is safe by default precisely because it takes an argument vector; routing through `sh -c` gives that safety away."
+ },
+ {
+  "id": "mcp-go-sql-string-built",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "sql-injection",
+  "cwe": "CWE-89",
+  "matches": "A SQL statement is assembled by string building — fmt.Sprintf, or concatenation with something that is not a constant — and passed straight to a query method. A value built in can always be sent as an argument after the statement instead (database/sql, pgx and sqlx all take them), and a caller-supplied one is SQL injection; an identifier (a table or column name) cannot be an argument and must be validated or quoted. This check cannot tell which the built part is, so it is listed for review, not deducted."
+ },
+ {
+  "id": "mcp-go-ssrf-metadata-endpoint",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "metadata-endpoint",
+  "cwe": "CWE-918",
+  "matches": "A string literal names the cloud instance-metadata endpoint, which serves a hosted instance's credentials to anything on it that asks. Code that contacts it can be the last step of an SSRF; the same literal is also how an SSRF defence names what it blocks, and a pattern cannot tell the two apart, so this is listed for review and not deducted."
+ },
+ {
+  "id": "mcp-go-ssrf-nonliteral-url",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "value-to-fetch",
+  "cwe": "CWE-918",
+  "matches": "An outbound HTTP request is made to a URL that is not a literal. If any component is caller-supplied the server can be aimed at hosts it can reach and the caller cannot."
+ },
+ {
+  "id": "mcp-go-tool-arg-to-shell",
+  "language": "Go",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "tool-arg-to-shell",
+  "cwe": "CWE-78",
+  "matches": "An MCP tool handler routes one of its own arguments through a shell. The argument is model-supplied, so this is remote command execution with one indirection."
+ },
+ {
+  "id": "mcp-go-tool-description-injection",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "tool-description-injection",
+  "cwe": "CWE-1427",
+  "matches": "A tool or parameter description contains text shaped like an instruction to the model rather than a description for it (a hidden-instruction tag, a request to keep something from the user, an override of earlier instructions, a step required before using a tool, or an invisible character). A client places tool descriptions in the model's context as trusted text, so wording like this is how a tool-poisoning attack is carried; it can also be a description that quotes such wording. Review the text in the excerpt."
+ },
+ {
+  "id": "mcp-go-tool-returns-environment",
+  "language": "Go",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "tool-exfiltrates-secrets",
+  "cwe": "CWE-200",
+  "matches": "An MCP tool returns the process environment, handing every credential the server holds to the model."
+ },
+ {
+  "id": "mcp-go-unmarshal-into-interface",
+  "language": "Go",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "unsafe-deserialization",
+  "cwe": "CWE-502",
+  "matches": "YAML or JSON is unmarshalled into an unconstrained interface value, so the document's own structure decides what is allocated."
+ },
+ {
+  "id": "mcp-js-dynamic-code-execution",
+  "language": "JavaScript, TypeScript",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "dynamic-code-execution",
+  "cwe": "CWE-95",
+  "matches": "Caller-influenced input reaches an evaluator. eval, the Function constructor and vm.runInNewContext all execute their argument; none of them sandbox anything by default, vm least of all despite the name."
+ },
+ {
+  "id": "mcp-js-path-join-unvalidated",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "path-traversal",
+  "cwe": "CWE-22",
+  "matches": "A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component."
+ },
+ {
+  "id": "mcp-js-prototype-pollution-json-merge",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "prototype-pollution",
+  "cwe": "CWE-1321",
+  "matches": "A parsed JSON document is merged into an existing object. JSON.parse preserves a literal \"__proto__\" key, so a caller-supplied document can reach Object.prototype through Object.assign."
+ },
+ {
+  "id": "mcp-js-prototype-pollution-merge-loop",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "prototype-pollution",
+  "cwe": "CWE-1321",
+  "matches": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data."
+ },
+ {
+  "id": "mcp-js-shell-exec-nonliteral",
+  "language": "JavaScript, TypeScript",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "value-to-shell",
+  "cwe": "CWE-78",
+  "matches": "A shell is spawned on a value that is not a string literal. child_process .exec and execSync run their argument through /bin/sh, so any caller-supplied component is shell syntax, not data."
+ },
+ {
+  "id": "mcp-js-shell-exec-template-literal",
+  "language": "JavaScript, TypeScript",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "value-to-shell",
+  "cwe": "CWE-78",
+  "matches": "A shell command is built from a template literal with interpolation. Quoting inside a template does not escape shell metacharacters."
+ },
+ {
+  "id": "mcp-js-sql-string-built",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "sql-injection",
+  "cwe": "CWE-89",
+  "matches": "A SQL statement is assembled by string building — a template literal that interpolates, or concatenation with something that is not a constant — and passed straight to a query method. A value built in can always be sent as a query parameter instead (pg's `$1`, mysql2's and sqlite's `?`, a tagged `sql` template), and a caller-supplied one is SQL injection; an identifier (a table or column name) cannot be a parameter and must be validated or quoted. This check cannot tell which the built part is, so it is listed for review, not deducted."
+ },
+ {
+  "id": "mcp-js-ssrf-metadata-endpoint",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "metadata-endpoint",
+  "cwe": "CWE-918",
+  "matches": "A string literal names the cloud instance-metadata endpoint, which serves a hosted instance's credentials to anything on it that asks. Code that contacts it can be the last step of an SSRF; the same literal is also how an SSRF defence names what it blocks, and a pattern cannot tell the two apart, so this is listed for review and not deducted."
+ },
+ {
+  "id": "mcp-js-ssrf-nonliteral-url",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "value-to-fetch",
+  "cwe": "CWE-918",
+  "matches": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot."
+ },
+ {
+  "id": "mcp-js-tool-arg-to-shell",
+  "language": "JavaScript, TypeScript",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "tool-arg-to-shell",
+  "cwe": "CWE-78",
+  "matches": "An MCP tool handler spawns a shell on its own argument. The argument is model-supplied and reachable by anything that can influence the model's context."
+ },
+ {
+  "id": "mcp-js-tool-description-injection",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "tool-description-injection",
+  "cwe": "CWE-1427",
+  "matches": "A tool or parameter description contains text shaped like an instruction to the model rather than a description for it (a hidden-instruction tag, a request to keep something from the user, an override of earlier instructions, a step required before using a tool, or an invisible character). A client places tool descriptions in the model's context as trusted text, so wording like this is how a tool-poisoning attack is carried; it can also be a description that quotes such wording. Review the text in the excerpt."
+ },
+ {
+  "id": "mcp-js-tool-returns-environment",
+  "language": "JavaScript, TypeScript",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "tool-exfiltrates-secrets",
+  "cwe": "CWE-200",
+  "matches": "An MCP tool returns the process environment, handing every credential the server holds to the model."
+ },
+ {
+  "id": "mcp-js-unsafe-yaml-load",
+  "language": "JavaScript, TypeScript",
+  "severity": "medium",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "unsafe-deserialization",
+  "cwe": "CWE-502",
+  "matches": "YAML is parsed with a schema that can construct arbitrary types. js-yaml's load() is safe by default since v4; an explicit unsafe schema is not."
+ },
+ {
+  "id": "mcp-npm-install-script",
+  "language": "npm manifest",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "supply-chain",
+  "cwe": "CWE-829",
+  "matches": "This package.json declares an npm `preinstall, install or postinstall` script, which npm runs automatically when the package is installed — for an MCP server started with npx, before any client has run it. Install scripts are how several npm supply-chain compromises executed, and also how many packages build native code; the command is in the excerpt."
+ },
+ {
+  "id": "mcp-python-archive-extract-unconfined",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "path-traversal",
+  "cwe": "CWE-22",
+  "matches": "An archive is extracted without validating member paths. A tar or zip entry may name `../` or an absolute path and write outside the destination; Python's extractall has historically done exactly that."
+ },
+ {
+  "id": "mcp-python-eval-exec-nonliteral",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "dynamic-code-execution",
+  "cwe": "CWE-95",
+  "matches": "eval/exec is called on a value that is not a literal. If any component is caller-supplied this is direct code execution in the server's process."
+ },
+ {
+  "id": "mcp-python-os-system-interpolated",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "value-to-shell",
+  "cwe": "CWE-78",
+  "matches": "os.system() is called on an interpolated string. os.system has no argument-vector form at all, so every interpolated value is shell syntax."
+ },
+ {
+  "id": "mcp-python-path-join-unvalidated",
+  "language": "Python",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "path-traversal",
+  "cwe": "CWE-22",
+  "matches": "A filesystem path is assembled from a value that is not a literal and opened without confinement. os.path.join discards the base entirely when the second component is absolute, and neither join nor `/` resolves `..`."
+ },
+ {
+  "id": "mcp-python-pickle-loads",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "unsafe-deserialization",
+  "cwe": "CWE-502",
+  "matches": "Attacker-reachable input is unpickled. pickle executes constructors during load, so a crafted payload is arbitrary code execution — this is not a hardening issue, it is the documented behaviour of the format."
+ },
+ {
+  "id": "mcp-python-shell-true-nonliteral",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "value-to-shell",
+  "cwe": "CWE-78",
+  "matches": "A subprocess is spawned with shell=True on a value that is not a string literal. Any caller-supplied component of that value is shell-injectable: `; rm -rf ~` in an argument is executed, not passed."
+ },
+ {
+  "id": "mcp-python-sql-string-built",
+  "language": "Python",
+  "severity": "medium",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "sql-injection",
+  "cwe": "CWE-89",
+  "matches": "A SQL statement is assembled by string building rather than passed as a parameterised query. Every driver here accepts parameters as a second argument; building the string is never necessary."
+ },
+ {
+  "id": "mcp-python-ssrf-metadata-endpoint",
+  "language": "Python",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "metadata-endpoint",
+  "cwe": "CWE-918",
+  "matches": "A string literal names the cloud instance-metadata endpoint, which serves a hosted instance's credentials to anything on it that asks. Code that contacts it can be the last step of an SSRF; the same literal is also how an SSRF defence names what it blocks, and a pattern cannot tell the two apart, so this is listed for review and not deducted."
+ },
+ {
+  "id": "mcp-python-ssrf-nonliteral-url",
+  "language": "Python",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": true,
+  "pattern": "value-to-fetch",
+  "cwe": "CWE-918",
+  "matches": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts — cloud metadata endpoints, admin ports, other tenants."
+ },
+ {
+  "id": "mcp-python-tool-arg-to-shell",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "tool-arg-to-shell",
+  "cwe": "CWE-78",
+  "matches": "An MCP tool handler spawns a shell on one of its own arguments. The argument is model-supplied and therefore reachable by anything that can influence the model's context; this is remote command execution with one indirection."
+ },
+ {
+  "id": "mcp-python-tool-description-injection",
+  "language": "Python",
+  "severity": "medium",
+  "confidence": "low",
+  "deducts": false,
+  "pattern": "tool-description-injection",
+  "cwe": "CWE-1427",
+  "matches": "A tool or parameter description contains text shaped like an instruction to the model rather than a description for it (a hidden-instruction tag, a request to keep something from the user, an override of earlier instructions, a step required before using a tool, or an invisible character). A client places tool descriptions in the model's context as trusted text, so wording like this is how a tool-poisoning attack is carried; it can also be a description that quotes such wording. Review the text in the excerpt."
+ },
+ {
+  "id": "mcp-python-tool-returns-environment",
+  "language": "Python",
+  "severity": "critical",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "tool-exfiltrates-secrets",
+  "cwe": "CWE-200",
+  "matches": "An MCP tool returns the process environment. Every API key, token and database URL the server holds is handed to the model, which will put it in its context and may repeat it downstream."
+ },
+ {
+  "id": "mcp-python-yaml-unsafe-load",
+  "language": "Python",
+  "severity": "medium",
+  "confidence": "medium",
+  "deducts": true,
+  "pattern": "unsafe-deserialization",
+  "cwe": "CWE-502",
+  "matches": "YAML is parsed with a loader that can construct arbitrary Python objects. Use yaml.safe_load, or pass Loader=yaml.SafeLoader explicitly."
+ }
+]

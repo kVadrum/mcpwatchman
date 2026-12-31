@@ -4,6 +4,7 @@
  * `src/pages/` and not here reaches neither, which
  * `tests/test_site_methodology.py` catches by walking the built tree.
  */
+import { GUIDES } from "./guides";
 import { AXES } from "./methodology";
 
 export interface DocPage {
@@ -23,6 +24,16 @@ export const DOC_PAGES: DocPage[] = [
     path: `/methodology/${a.slug}/`,
     title: `Methodology: ${a.label}`,
     summary: `every sub-check, band or deduction the ${a.label} axis uses, and what is not scored yet.`,
+  })),
+  {
+    path: "/findings/",
+    title: "Security weaknesses in MCP servers",
+    summary: "each kind of finding, how many published servers it was found in, and the vulnerable packages most of them share.",
+  },
+  ...GUIDES.map((g) => ({
+    path: `/findings/${g.slug}/`,
+    title: `${g.name} in MCP servers`,
+    summary: "what it is, the code that causes it, the fix, and what a match does not prove.",
   })),
   {
     path: "/disclosure/",

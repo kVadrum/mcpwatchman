@@ -1,0 +1,111 @@
+---
+import Doc from "../../layouts/Doc.astro";
+import { GUIDES, READ, prevalence } from "../../lib/guides";
+import { PUBLISHER } from "../../lib/jsonld";
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { matched, deducted } = prevalence(guide);
+const url = `https://mcpwatchman.com/findings/${guide.slug}/`;
+const title = `${guide.name} in MCP servers`;
+const cwes = [...new Set(guide.rules.map((r) => r.cwe))].sort();
+const cweUrl = (cwe: string) => `https://cwe.mitre.org/data/definitions/${cwe.replace("CWE-", "")}.html`;
+const deducts = guide.rules.some((r) => r.deducts);
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const others = GUIDES.filter((g) => g.slug !== guide.slug);
+const servers = (n: number) => `${n} ${n === 1 ? "server" : "servers"}`;
+---
+
+<Doc
+  title={`${title}: what it is and how to fix it — mcpwatchman`}
+  description={guide.definition}
+  canonical={url}
+  heading={title}
+  crumb={{ href: "/findings/", label: "Findings" }}
+  nodes={[
+    {
+      "@type": "TechArticle",
+      "@id": `${url}#article`,
+      headline: title,
+      description: guide.definition,
+      mainEntityOfPage: { "@id": url },
+      author: PUBLISHER,
+      publisher: PUBLISHER,
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      about: cwes.map((cwe) => ({ "@type": "DefinedTerm", termCode: cwe, name: cwe, url: cweUrl(cwe) })),
+    },
+  ]}
+>
+  <Fragment slot="lede"><p>{guide.definition}</p></Fragment>
+
+  <section class="doc-section" aria-labelledby="why-heading">
+    <h2 id="why-heading">Why it matters in an MCP server</h2>
+    {guide.why.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section class="paper doc-paper" aria-labelledby="fix-heading">
+    <h2 id="fix-heading">How to fix it</h2>
+    <p>{guide.fixNote}</p>
+    {guide.samples.map((s) => (
+      <div class="sample">
+        <h3>{s.language}</h3>
+        <p>Flagged</p>
+        <pre class="flagged" tabindex="0"><code>{s.flagged}</code></pre>
+        <p>Safer</p>
+        <pre tabindex="0"><code>{s.fixed}</code></pre>
+      </div>
+    ))}
+  </section>
+
+  <section class="doc-section" aria-labelledby="common-heading">
+    <h2 id="common-heading">How often we find it</h2>
+    <p>
+      {matched === 0
+        ? `No match in the ${READ.length} published servers whose own code we could read.`
+        : `At least ${servers(matched)} of the ${READ.length} whose own code we could read ${matched === 1 ? "has" : "have"} a match.`}
+      {matched > 0 && deducts && ` In ${deducted === matched ? (matched === 1 ? "it" : "all of them") : deducted}, a match takes points off; test code and checks still under review never do.`}
+      {matched > 0 && !deducts && " These checks are listed for review and take no points off."}
+      {" "}Counted from the latest scans, and a match is a pattern in the source, not a confirmed vulnerability.
+    </p>
+  </section>
+
+  <section class="doc-section" aria-labelledby="limits-heading">
+    <h2 id="limits-heading">What a match does not prove</h2>
+    <p>{guide.limits}</p>
+    <p>
+      If a finding on your server is wrong, or a check the rule cannot see
+      already covers it, <a href="/disclosure/">contest it</a> and we answer in
+      writing.
+    </p>
+  </section>
+
+  <section class="paper doc-paper" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">The checks behind it</h2>
+    <dl class="rule-list">
+      {guide.rules.map((r) => (
+        <div id={r.id}>
+          <dt>{r.id}</dt>
+          <dd class="rule-grade">
+            {r.language}. {cap(r.severity)} severity, {r.confidence} confidence,{" "}
+            {r.deducts ? "takes points off" : "listed only"}. <a href={cweUrl(r.cwe)} rel="noopener">{r.cwe}</a>
+          </dd>
+          <dd>{r.matches}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      How a finding becomes a deduction is on the{" "}
+      <a href="/methodology/code-safety/">Code Safety page</a>.
+    </p>
+  </section>
+
+  <nav class="doc-section" aria-labelledby="others-heading">
+    <h2 id="others-heading">Other weaknesses</h2>
+    <ul>
+      {others.map((g) => <li><a href={`/findings/${g.slug}/`}>{g.name}</a></li>)}
+    </ul>
+  </nav>
+</Doc>
