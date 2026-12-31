@@ -2,7 +2,7 @@
  "name": "io.github.ldclabs/KIP",
  "version": "1.0.1",
  "slug": "io-github-ldclabs-kip",
- "scanned_at": "2026-12-28T02:59:37+00:00",
+ "scanned_at": "2026-12-31T05:05:48+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,27 +14,29 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "70ba8f8d80c9ba3da93455fe3c8d0045b04e7f1f",
+ "repository_commit": "d5ac63b040baa42f4af7ebafe73720eb3566f08b",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 61,
+ "files_scanned": 71,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 88,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release",
-   "assessed_weight": "1",
+   "score": 86,
+   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 1 file could not be parsed and was not scanned",
+   "assessed_weight": "0.98",
    "fault": null,
    "evidence_omitted": 0,
-   "unmeasured_faults": [],
+   "unmeasured_faults": [
+    "publisher"
+   ],
    "evidence": [
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "conformance/engine-runner.mjs",
-     "line": 130,
-     "excerpt": " */\nexport function caseRequest(testCase, parameters = {}) {\n  if (!testCase.operations) return request(testCase.command, { ...parameters, ...testCase.params }, testCase.envelope ?? {})\n  return {\n    kip: '2.0',",
+     "line": 217,
+     "excerpt": "        const step = typeof setup === 'string' ? { command: setup } : setup\n        const execOpts = step.principal ? { principal: step.principal } : undefined\n        const outcome = flatten(await adapter.execute(request(step.command, { ...parameters, ...step.params }), execOpts), 1)\n        if (outcome.error) throw new FixtureSetupError(`setup failed with ${outcome.error.code}: ${outcome.error.message}`)\n        // Capture raw read values, including the engine's actual basis. Never",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
@@ -44,13 +46,49 @@
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
-     "path": "conformance/engine-runner.mjs",
-     "line": 156,
-     "excerpt": "      for (const setup of fixture.setup ?? []) {\n        const step = typeof setup === 'string' ? { command: setup } : setup\n        const outcome = flatten(await adapter.execute(request(step.command, { ...parameters, ...step.params })), 1)\n        if (outcome.error) throw new FixtureSetupError(`setup failed with ${outcome.error.code}: ${outcome.error.message}`)\n        // Capture raw read values, including the engine's actual basis. Never",
+     "path": "conformance/evaluations/run-interface-cost.mjs",
+     "line": 239,
+     "excerpt": "        for (let attempt = 0; attempt < 3; attempt++) {\n          try {\n            const up = await fetch(upstreamUrl, {\n              method: req.method,\n              headers,",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
-     "first_seen": null,
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "conformance/evaluations/run-interface-cost.mjs",
+     "line": 796,
+     "excerpt": "      max_tokens: 4096\n    }\n    const res = await fetch(openaiEndpoint, {\n      method: 'POST',\n      headers: {",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "plugin/kip-memory/hooks/lib.mjs",
+     "line": 756,
+     "excerpt": "\nexport async function postMemory(memoryUrl, body, apiKey, timeoutMs = 15000) {\n  const res = await fetch(memoryUrl, {\n    method: 'POST',\n    headers: buildHeaders(apiKey, true),",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "plugin/kip-memory/hooks/lib.mjs",
+     "line": 799,
+     "excerpt": " */\nexport async function stageMemorySource(sourcesUrl, body, apiKey, timeoutMs = 10000) {\n  const res = await fetch(sourcesUrl, {\n    method: 'POST',\n    headers: buildHeaders(apiKey, true),",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -154,7 +192,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 26 day(s) before 2026-12-28",
+     "detail": "last commit 1 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +216,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 7 days (by releases), last release 120 day(s) ago",
+     "detail": "median release gap 7 days (by releases), last release 123 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -302,7 +340,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-28T02:59:43+00:00",
+  "fetched_at": "2026-12-31T05:05:57+00:00",
   "system": "npm",
   "package": "@ldclabs/kip-mcp-server",
   "version": "1.0.1",
@@ -315,6 +353,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "a3b52936b3016ec8a1c2fa89c19deb2ee912ac2294454ea154d495a063127a83",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

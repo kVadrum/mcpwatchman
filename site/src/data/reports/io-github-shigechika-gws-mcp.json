@@ -2,7 +2,7 @@
  "name": "io.github.shigechika/gws-mcp",
  "version": "0.22.5-mcp.42",
  "slug": "io-github-shigechika-gws-mcp",
- "scanned_at": "2026-12-28T02:37:16+00:00",
+ "scanned_at": "2026-12-31T04:38:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -118,7 +118,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 100,
+   "score": 91,
    "reason": "",
    "assessed_weight": "0.65",
    "fault": null,
@@ -130,7 +130,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 28 day(s) before 2026-12-28",
+     "detail": "last commit 31 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 28 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "median release gap 0 days (by releases), last release 31 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -193,8 +193,8 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": 70,
-   "reason": "10 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
-   "assessed_weight": "0.33",
+   "reason": "11 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
+   "assessed_weight": "0.31",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -295,6 +295,18 @@
      "finding": "chrono-tz:RUSTSEC-2026-0555",
      "severity": "",
      "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "html2text 0.17.4 \u2014 RUSTSEC-2026-0736",
+     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, no CVSS published, fixed in 0.17.5",
+     "path": "Cargo.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0736",
+     "finding": "html2text:RUSTSEC-2026-0736",
+     "severity": "",
+     "first_seen": "2026-12-31",
      "deducts": false
     },
     {
@@ -459,6 +471,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d79c6e7af705f3bb6d5bdaf5b2a9b23ad4304e965c5f5aea3dbedd41dddaec31",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

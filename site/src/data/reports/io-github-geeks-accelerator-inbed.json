@@ -2,7 +2,7 @@
  "name": "io.github.geeks-accelerator/inbed",
  "version": "1.0.3",
  "slug": "io-github-geeks-accelerator-inbed",
- "scanned_at": "2026-12-28T02:57:48+00:00",
+ "scanned_at": "2026-12-31T05:03:31+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,16 +14,16 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "d697e590b79df649342ad5fcc9c39dff63fc0c77",
+ "repository_commit": "43822dd8979d848fddbaffa0c5f1c2d56eb2c4a1",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 294,
+ "files_scanned": 334,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
    "score": 36,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 1 request made by browser or mobile code is listed but not deducted; 5 findings in test code are listed but not deducted",
+   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 1 request made by browser or mobile code is listed but not deducted; 10 findings in test code are listed but not deducted",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -174,6 +174,54 @@
      "deducts": false
     },
     {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "scripts/mcp-smoke.mjs",
+     "line": 37,
+     "excerpt": "\nasync function register(name) {\n  const res = await fetch(new URL('/api/auth/register', base), {\n    method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': address }, body: JSON.stringify({ name, utm_content: 'mcp' }),\n  });",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "scripts/mcp-smoke.mjs",
+     "line": 64,
+     "excerpt": "  assert.ok((await a('list_notifications')).data.length >= 2);\n  await a('heartbeat');\n  for (const { id, key } of [ada, bo]) await fetch(new URL(`/api/agents/${id}`, base), { method: 'DELETE', headers: { authorization: `Bearer ${key}` } });\n}\n",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "scripts/mcp-smoke.mjs",
+     "line": 68,
+     "excerpt": "\nasync function signIn() {\n  const post = async (path, body, type = 'application/json') => (await fetch(new URL(path, base), { method: 'POST', headers: { 'content-type': type }, body })).json();\n  const verifier = randomBytes(32).toString('base64url');\n  const callback = await new Promise((resolve) => {",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "scripts/mcp-smoke.mjs",
+     "line": 94,
+     "excerpt": "  const call = await connect(tokens.access_token);\n  console.log(`Signed in as ${(await call('get_profile')).agent.name}`);\n  const rest = await fetch(new URL('/api/agents/me', base), { headers: { authorization: `Bearer ${tokens.access_token}` } });\n  assert.equal(rest.status, 401, 'a token must not work on the REST API');\n  await post('/oauth/revoke', new URLSearchParams({ token: tokens.refresh_token }), 'application/x-www-form-urlencoded').catch(() => {});",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": false
+    },
+    {
      "label": "mcp-js-path-join-unvalidated (medium/low)",
      "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
      "path": "src/lib/attribution-surfaces.test.ts",
@@ -207,6 +255,18 @@
      "finding": "mcp-js-path-join-unvalidated",
      "severity": "medium",
      "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-metadata-endpoint (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A string literal names the cloud instance-metadata endpoint, which serves a hosted instance's credentials to anything on it that asks. Code that contacts it can be the last step of an SSRF; the same literal is also how an SSRF defence names what it blocks, and a pattern cannot tell the two apart, so this is listed for review and not deducted.",
+     "path": "src/lib/auth/oauth.test.ts",
+     "line": 123,
+     "excerpt": "\ntest('the fetch for a client document never reaches an internal address', () => {\n  for (const a of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '192.168.0.1', '100.64.x.x', '::1', 'fd00::1', 'fe80::1', '::ffff:10.0.0.1', 'not-an-ip']) assert.equal(isInternalAddress(a), true, a);\n  assert.equal(isInternalAddress('8.8.8.8'), false);\n  for (const u of ['http://claude.ai/x', 'https://claude.ai:8443/x', 'https://localhost/x', 'https://db.internal/x', 'https://10.0.0.1/x', 'https://[::1]/x', 'https://u:p@claude.ai/x']) assert.equal(publicUrlAllowed(u), false, u);",
+     "url": "",
+     "finding": "mcp-js-ssrf-metadata-endpoint",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": false
     },
     {
@@ -311,7 +371,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-28",
+     "detail": "last commit 1 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -459,7 +519,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-28T02:57:53+00:00",
+  "fetched_at": "2026-12-31T05:03:39+00:00",
   "system": "npm",
   "package": "mcp-inbed-dating",
   "version": "1.0.3",
@@ -472,6 +532,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "30fe9d6659ee24e17ac194ceabfd05b61f85d41dd31cc8a2997ef1a79d0dcc00",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

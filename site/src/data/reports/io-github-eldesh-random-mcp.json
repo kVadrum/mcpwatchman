@@ -2,7 +2,7 @@
  "name": "io.github.eldesh/random-mcp",
  "version": "2.1.0",
  "slug": "io-github-eldesh-random-mcp",
- "scanned_at": "2026-12-28T02:57:19+00:00",
+ "scanned_at": "2026-12-31T05:02:53+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -119,7 +119,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 35 day(s) before 2026-12-28",
+     "detail": "last commit 38 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -185,7 +185,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 26,
+   "evidence_omitted": 30,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -477,6 +477,18 @@
      "deducts": true
     },
     {
+     "label": "ws 8.21.0 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "ws 8.21.0 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
      "path": "package-lock.json",
@@ -484,6 +496,42 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-8862-65x6-997w",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-8862-65x6-997w",
+     "finding": "ws:GHSA-8862-65x6-997w",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-rx28-c24h-x234",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rx28-c24h-x234",
+     "finding": "ws:GHSA-rx28-c24h-x234",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-w7p6-25gg-jppr",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w7p6-25gg-jppr",
+     "finding": "ws:GHSA-w7p6-25gg-jppr",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -739,54 +787,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "ip-address 10.5.0 \u2014 GHSA-h3mg-xc3c-68pw",
-     "detail": "transitive, CVSS 6.3, fixed in 10.7.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-h3mg-xc3c-68pw",
-     "finding": "ip-address:GHSA-h3mg-xc3c-68pw",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "ip-address 10.5.0 \u2014 GHSA-j6r3-76f7-8jcv",
-     "detail": "transitive, CVSS 6.3, fixed in 10.7.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-j6r3-76f7-8jcv",
-     "finding": "ip-address:GHSA-j6r3-76f7-8jcv",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "ip-address 10.5.0 \u2014 GHSA-rpw4-54j3-4h4q",
-     "detail": "transitive, CVSS 6.3, fixed in 10.5.1",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rpw4-54j3-4h4q",
-     "finding": "ip-address:GHSA-rpw4-54j3-4h4q",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "ip-address 10.5.0 \u2014 GHSA-rxp7-6hxx-x8q5",
-     "detail": "transitive, CVSS 6.3, fixed in 10.7.4",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-rxp7-6hxx-x8q5",
-     "finding": "ip-address:GHSA-rxp7-6hxx-x8q5",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -864,6 +864,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "30d11538b496201bc3260b29b0a5636a8f35af2dbaf767d8e4a093568b729525",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

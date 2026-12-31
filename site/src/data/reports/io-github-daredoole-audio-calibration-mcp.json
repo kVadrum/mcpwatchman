@@ -2,7 +2,7 @@
  "name": "io.github.daredoole/audio-calibration-mcp",
  "version": "0.2.0-beta.1",
  "slug": "io-github-daredoole-audio-calibration-mcp",
- "scanned_at": "2026-12-28T02:56:36+00:00",
+ "scanned_at": "2026-12-31T05:02:08+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 63 day(s) before 2026-12-28",
+     "detail": "last commit 66 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 122 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 125 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -167,11 +167,11 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 6,
+   "score": 5,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 0,
+   "evidence_omitted": 1,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -412,6 +412,18 @@
      "finding": "glob:GHSA-3g3m-2fjr-6pw4",
      "severity": "medium",
      "first_seen": "2026-10-31",
+     "deducts": true
+    },
+    {
+     "label": "glob 13.0.6 \u2014 GHSA-ph72-6qx5-m2gq",
+     "detail": "transitive, CVSS 6.3, fixed in 15.0.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ph72-6qx5-m2gq",
+     "finding": "glob:GHSA-ph72-6qx5-m2gq",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -739,6 +751,18 @@
      "deducts": true
     },
     {
+     "label": "glob 13.0.6 \u2014 GHSA-w4g8-mp59-hhc3",
+     "detail": "transitive, CVSS 3.7, fixed in 15.0.14",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w4g8-mp59-hhc3",
+     "finding": "glob:GHSA-w4g8-mp59-hhc3",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "hono 4.13.4 \u2014 GHSA-fchq-xxfc-3c5m",
      "detail": "transitive, CVSS 3.7, fixed in 4.13.26",
      "path": "package-lock.json",
@@ -748,18 +772,6 @@
      "finding": "hono:GHSA-fchq-xxfc-3c5m",
      "severity": "low",
      "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "hono 4.13.4 \u2014 GHSA-3gg2-335m-rxc6",
-     "detail": "transitive, CVSS 3.4, fixed in 4.13.16",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-3gg2-335m-rxc6",
-     "finding": "hono:GHSA-3gg2-335m-rxc6",
-     "severity": "low",
-     "first_seen": "2026-11-13",
      "deducts": true
     }
    ]
@@ -838,6 +850,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5aaf056fdd1298ec809e7a734b4b6886908cf8eb9255f6fb67c2f238189f5b76",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "ai.meetsquad/squad",
  "version": "4.3.4",
  "slug": "ai-meetsquad-squad",
- "scanned_at": "2026-12-28T02:35:34+00:00",
+ "scanned_at": "2026-12-31T04:36:39+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -117,7 +117,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2026-12-28",
+     "detail": "last commit 9 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 14 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 17 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -179,7 +179,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 62,
+   "score": 42,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
@@ -199,6 +199,30 @@
      "deducts": true
     },
     {
+     "label": "js-yaml 4.3.2 \u2014 GHSA-2xrw-5p2q-h55j",
+     "detail": "transitive, CVSS 7.5, fixed in 4.3.3",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2xrw-5p2q-h55j",
+     "finding": "js-yaml:GHSA-2xrw-5p2q-h55j",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.22.0 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "ws 8.22.0 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
      "path": "pnpm-lock.yaml",
@@ -208,6 +232,42 @@
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
      "severity": "high",
      "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.22.0 \u2014 GHSA-8862-65x6-997w",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-8862-65x6-997w",
+     "finding": "ws:GHSA-8862-65x6-997w",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.22.0 \u2014 GHSA-rx28-c24h-x234",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rx28-c24h-x234",
+     "finding": "ws:GHSA-rx28-c24h-x234",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.22.0 \u2014 GHSA-w7p6-25gg-jppr",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w7p6-25gg-jppr",
+     "finding": "ws:GHSA-w7p6-25gg-jppr",
+     "severity": "high",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -223,6 +283,54 @@
      "deducts": true
     },
     {
+     "label": "@isaacs/nonrecursive-glob-match 1.1.0 \u2014 GHSA-69rp-mmxg-f33g",
+     "detail": "transitive, CVSS 5.9, fixed in 1.1.11",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-69rp-mmxg-f33g",
+     "finding": "@isaacs/nonrecursive-glob-match:GHSA-69rp-mmxg-f33g",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-69rp-mmxg-f33g",
+     "detail": "transitive, CVSS 5.9, fixed in 11.0.23",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-69rp-mmxg-f33g",
+     "finding": "minimatch:GHSA-69rp-mmxg-f33g",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-p9q2-3w37-w9wr",
+     "detail": "transitive, CVSS 5.9, fixed in 11.0.25",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-p9q2-3w37-w9wr",
+     "finding": "minimatch:GHSA-p9q2-3w37-w9wr",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-x3pc-7mcg-p4r2",
+     "detail": "transitive, CVSS 5.9, fixed in 11.0.14",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-x3pc-7mcg-p4r2",
+     "finding": "minimatch:GHSA-x3pc-7mcg-p4r2",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "hono 4.13.16 \u2014 GHSA-fchq-xxfc-3c5m",
      "detail": "direct, CVSS 3.7, fixed in 4.13.26",
      "path": "pnpm-lock.yaml",
@@ -232,6 +340,30 @@
      "finding": "hono:GHSA-fchq-xxfc-3c5m",
      "severity": "low",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-2mvf-44v5-7m6v",
+     "detail": "transitive, CVSS 3.7, fixed in 11.0.11",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2mvf-44v5-7m6v",
+     "finding": "minimatch:GHSA-2mvf-44v5-7m6v",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-49wm-jrhm-7jr8",
+     "detail": "transitive, CVSS 3.7, fixed in 11.0.12",
+     "path": "pnpm-lock.yaml",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-49wm-jrhm-7jr8",
+     "finding": "minimatch:GHSA-49wm-jrhm-7jr8",
+     "severity": "low",
+     "first_seen": "2026-12-31",
      "deducts": true
     }
    ]
@@ -310,6 +442,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d09d56030ea23e333ad42ddfc0d85eb6fa353de00fbaa4a1c504e9f413dd7ca4",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

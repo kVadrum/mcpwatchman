@@ -2,7 +2,7 @@
  "name": "ai.fodda/mcp-server",
  "version": "1.46.164",
  "slug": "ai-fodda-mcp-server",
- "scanned_at": "2026-12-28T02:36:10+00:00",
+ "scanned_at": "2026-12-31T04:37:42+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,16 +14,16 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "680a846e1547c81df8011a43e2f6b687f255da95",
+ "repository_commit": "c32f182f7e5f1add0ad41aa46338826c7fc29949",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 162,
+ "files_scanned": 165,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 77,
-   "reason": "10 findings in test code are listed but not deducted; 2 files could not be parsed and were not scanned",
+   "score": 76,
+   "reason": "11 findings in test code are listed but not deducted; 2 files could not be parsed and were not scanned",
    "assessed_weight": "0.96",
    "fault": null,
    "evidence_omitted": 0,
@@ -251,7 +251,7 @@
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "src/index.ts",
-     "line": 726,
+     "line": 730,
      "excerpt": "async function validateSpt(spt: string): Promise<{ valid: boolean; max_amount_cents: number | null; prices: Record<string, number>; error?: string }> {\n    try {\n        const resp = await axios.get(`${API_BASE_URL}/v1/spt/validate`, {\n            headers: { 'Authorization': `Bearer ${spt}` },\n            timeout: 15000,",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
@@ -263,7 +263,7 @@
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "src/index.ts",
-     "line": 1139,
+     "line": 1143,
      "excerpt": "\n    try {\n        const response = await axios.get(`${websiteBaseUrl}/api/mcp-tokens/${encodeURIComponent(token)}`, {\n            maxRedirects: 0,\n            headers,",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
@@ -275,7 +275,7 @@
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
      "path": "src/index.ts",
-     "line": 1228,
+     "line": 1232,
      "excerpt": "                try {\n                    const resolveUrl = `${API_BASE_URL}/v1/auth/clerk-resolve`;\n                    const resolveResp = await axios.post(resolveUrl, { clerk_jwt: rawBearer }, {\n                        headers: { 'X-Internal-Key': process.env.FODDA_INTERNAL_API_KEY || '' },\n                        timeout: 5000,",
      "url": "",
      "finding": "mcp-js-ssrf-nonliteral-url",
@@ -341,6 +341,18 @@
      "finding": "mcp-js-ssrf-nonliteral-url",
      "severity": "medium",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/x402Relay.ts",
+     "line": 101,
+     "excerpt": "            spent = true;\n        }\n        const response = await axios.request({\n            method,\n            url: `${process.env.FODDA_API_URL || API_BASE_URL}${path}`,",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -462,6 +474,18 @@
      "severity": "medium",
      "first_seen": "2026-11-24",
      "deducts": false
+    },
+    {
+     "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
+     "path": "src/test_x402_relay.ts",
+     "line": 161,
+     "excerpt": "    const { result } = await post('/a2a', { jsonrpc: '2.0', id: 1, method: 'message/send', params: { message } }, 'mcp.fodda.ai');\n    assert.equal(result.status.state, 'auth-required');\n    const forged = await fetch(base + '/mcp', { method: 'POST', headers: { 'x-forwarded-host': 'pay.test' } });\n    assert.equal(forged.status, 404);\n    assert.equal(seen.length, 0);",
+     "url": "",
+     "finding": "mcp-js-ssrf-nonliteral-url",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": false
     }
    ]
   },
@@ -502,7 +526,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 8 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .github/workflows/eng-brief-builder.yml:16; Secret Keyword at .github/workflows/eng-brief-planner.yml:15; Secret Keyword at .github/workflows/eng-brief-reader.yml:15; Secret Keyword at PUBLICATION_SUMMARY.md:51; Secret Keyword at scripts/test-durable-jobs.ts:43; Secret Keyword at scripts/test-durable-jobs.ts:47; Secret Keyword at src/sessionStore.ts:101; Secret Keyword at test-mcp-server/index.ts:16; in test code, listed and not scored: Secret Keyword at scripts/test_chatgpt_live.mjs:28; Secret Keyword at scripts/test_chatgpt_live.mjs:159; Secret Keyword at scripts/test_claude_live.mjs:18; Secret Keyword at scripts/test_claude_live.mjs:19; Secret Keyword at src/test_analyst.ts:8; \u2026and 24 more",
+     "detail": "detect-secrets matched 8 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at .github/workflows/eng-brief-builder.yml:16; Secret Keyword at .github/workflows/eng-brief-planner.yml:15; Secret Keyword at .github/workflows/eng-brief-reader.yml:15; Secret Keyword at PUBLICATION_SUMMARY.md:51; Secret Keyword at scripts/test-durable-jobs.ts:43; Secret Keyword at scripts/test-durable-jobs.ts:47; Secret Keyword at src/sessionStore.ts:101; Secret Keyword at test-mcp-server/index.ts:16; in test code, listed and not scored: Secret Keyword at scripts/test_chatgpt_live.mjs:28; Secret Keyword at scripts/test_chatgpt_live.mjs:159; Secret Keyword at scripts/test_claude_live.mjs:18; Secret Keyword at scripts/test_claude_live.mjs:19; Secret Keyword at src/test_analyst.ts:8; \u2026and 25 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -539,7 +563,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 7 day(s) before 2026-12-28",
+     "detail": "last commit 1 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -551,7 +575,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 76.7 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 79.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -563,7 +587,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 82 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 85 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -601,7 +625,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 45,
+   "score": 27,
    "reason": "2 dependency files (fodda-vscode/package-lock.json, test-mcp-server/package-lock.json) were not read as this server's \u2014 each sits inside a nested sub-project, a directory below this one with its own package manifest, and whether any of them also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.33",
    "fault": null,
@@ -659,6 +683,54 @@
      "deducts": true
     },
     {
+     "label": "node-forge 1.4.3 \u2014 GHSA-6jp5-wpxx-g65c",
+     "detail": "transitive, CVSS 7.5, fixed in 1.5.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6jp5-wpxx-g65c",
+     "finding": "node-forge:GHSA-6jp5-wpxx-g65c",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-6pgf-8pq2-6hv6",
+     "detail": "transitive, CVSS 7.5, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-6pgf-8pq2-6hv6",
+     "finding": "node-forge:GHSA-6pgf-8pq2-6hv6",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-fmgx-xj44-xhxr",
+     "detail": "transitive, CVSS 7.5, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-fmgx-xj44-xhxr",
+     "finding": "node-forge:GHSA-fmgx-xj44-xhxr",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-hvfg-x766-5wj9",
+     "detail": "transitive, CVSS 7.5, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-hvfg-x766-5wj9",
+     "finding": "node-forge:GHSA-hvfg-x766-5wj9",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "uuid 9.0.1 \u2014 GHSA-w5hq-g745-h8pq",
      "detail": "transitive, CVSS 7.5, fixed in 11.1.1",
      "path": "package-lock.json",
@@ -671,6 +743,18 @@
      "deducts": true
     },
     {
+     "label": "ws 8.21.0 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "ws 8.21.0 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
      "path": "package-lock.json",
@@ -680,6 +764,150 @@
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
      "severity": "high",
      "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-8862-65x6-997w",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-8862-65x6-997w",
+     "finding": "ws:GHSA-8862-65x6-997w",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-rx28-c24h-x234",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rx28-c24h-x234",
+     "finding": "ws:GHSA-rx28-c24h-x234",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-w7p6-25gg-jppr",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w7p6-25gg-jppr",
+     "finding": "ws:GHSA-w7p6-25gg-jppr",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-3749-gxg9-4qm7",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-3749-gxg9-4qm7",
+     "finding": "node-forge:GHSA-3749-gxg9-4qm7",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-4f2g-8g52-xpr2",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-4f2g-8g52-xpr2",
+     "finding": "node-forge:GHSA-4f2g-8g52-xpr2",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-7v6x-962f-pq9p",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-7v6x-962f-pq9p",
+     "finding": "node-forge:GHSA-7v6x-962f-pq9p",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-9qhm-wq3j-j774",
+     "detail": "transitive, CVSS 7.4, fixed in 1.5.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-9qhm-wq3j-j774",
+     "finding": "node-forge:GHSA-9qhm-wq3j-j774",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-g43v-85q5-vxpx",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-g43v-85q5-vxpx",
+     "finding": "node-forge:GHSA-g43v-85q5-vxpx",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-m29p-c7xq-xwj3",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-m29p-c7xq-xwj3",
+     "finding": "node-forge:GHSA-m29p-c7xq-xwj3",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-q5xr-2c22-5qfr",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-q5xr-2c22-5qfr",
+     "finding": "node-forge:GHSA-q5xr-2c22-5qfr",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-v534-89xw-5wvm",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-v534-89xw-5wvm",
+     "finding": "node-forge:GHSA-v534-89xw-5wvm",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-wh4r-fjr5-fj52",
+     "detail": "transitive, CVSS 7.4, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-wh4r-fjr5-fj52",
+     "finding": "node-forge:GHSA-wh4r-fjr5-fj52",
+     "severity": "high",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -707,6 +935,18 @@
      "deducts": true
     },
     {
+     "label": "node-forge 1.4.3 \u2014 GHSA-x728-49rf-gm68",
+     "detail": "transitive, CVSS 6.5, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-x728-49rf-gm68",
+     "finding": "node-forge:GHSA-x728-49rf-gm68",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "glob 10.5.0 \u2014 GHSA-3g3m-2fjr-6pw4",
      "detail": "transitive, CVSS 6.3, fixed in 13.0.7",
      "path": "package-lock.json",
@@ -716,6 +956,90 @@
      "finding": "glob:GHSA-3g3m-2fjr-6pw4",
      "severity": "medium",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "glob 10.5.0 \u2014 GHSA-ph72-6qx5-m2gq",
+     "detail": "transitive, CVSS 6.3, fixed in 15.0.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ph72-6qx5-m2gq",
+     "finding": "glob:GHSA-ph72-6qx5-m2gq",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-7748-3pxh-4r6r",
+     "detail": "transitive, CVSS 5.9, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-7748-3pxh-4r6r",
+     "finding": "node-forge:GHSA-7748-3pxh-4r6r",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-fx9c-v7fv-x2gr",
+     "detail": "transitive, CVSS 5.9, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-fx9c-v7fv-x2gr",
+     "finding": "node-forge:GHSA-fx9c-v7fv-x2gr",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-gf9w-p28v-g2cc",
+     "detail": "transitive, CVSS 5.9, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-gf9w-p28v-g2cc",
+     "finding": "node-forge:GHSA-gf9w-p28v-g2cc",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-j9p8-jr9h-jf4f",
+     "detail": "transitive, CVSS 5.9, fixed in 1.5.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-j9p8-jr9h-jf4f",
+     "finding": "node-forge:GHSA-j9p8-jr9h-jf4f",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-mvv2-m5qf-cfcc",
+     "detail": "transitive, CVSS 5.9, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-mvv2-m5qf-cfcc",
+     "finding": "node-forge:GHSA-mvv2-m5qf-cfcc",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-v27q-xm59-5w47",
+     "detail": "transitive, CVSS 5.9, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-v27q-xm59-5w47",
+     "finding": "node-forge:GHSA-v27q-xm59-5w47",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -743,6 +1067,42 @@
      "deducts": true
     },
     {
+     "label": "node-forge 1.4.3 \u2014 GHSA-w9q8-q27m-pgqx",
+     "detail": "transitive, CVSS 4.8, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w9q8-q27m-pgqx",
+     "finding": "node-forge:GHSA-w9q8-q27m-pgqx",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-c2f4-jhh5-6jxf",
+     "detail": "transitive, CVSS 4.2, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c2f4-jhh5-6jxf",
+     "finding": "node-forge:GHSA-c2f4-jhh5-6jxf",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "glob 10.5.0 \u2014 GHSA-w4g8-mp59-hhc3",
+     "detail": "transitive, CVSS 3.7, fixed in 15.0.14",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w4g8-mp59-hhc3",
+     "finding": "glob:GHSA-w4g8-mp59-hhc3",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "hono 4.13.20 \u2014 GHSA-fchq-xxfc-3c5m",
      "detail": "transitive, CVSS 3.7, fixed in 4.13.26",
      "path": "package-lock.json",
@@ -755,6 +1115,78 @@
      "deducts": true
     },
     {
+     "label": "node-forge 1.4.3 \u2014 GHSA-2c5r-wgj8-9fr5",
+     "detail": "transitive, CVSS 3.7, fixed in 1.5.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2c5r-wgj8-9fr5",
+     "finding": "node-forge:GHSA-2c5r-wgj8-9fr5",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-2j99-9xr9-8qvj",
+     "detail": "transitive, CVSS 3.7, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2j99-9xr9-8qvj",
+     "finding": "node-forge:GHSA-2j99-9xr9-8qvj",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-4f24-j528-49r3",
+     "detail": "transitive, CVSS 3.7, fixed in 1.5.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-4f24-j528-49r3",
+     "finding": "node-forge:GHSA-4f24-j528-49r3",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-8vcw-c7rf-mfwq",
+     "detail": "transitive, CVSS 3.7, fixed in 1.5.0",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-8vcw-c7rf-mfwq",
+     "finding": "node-forge:GHSA-8vcw-c7rf-mfwq",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-c8g7-6j84-27x3",
+     "detail": "transitive, CVSS 3.7, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-c8g7-6j84-27x3",
+     "finding": "node-forge:GHSA-c8g7-6j84-27x3",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-cr65-7wx4-q5vw",
+     "detail": "transitive, CVSS 3.7, fixed in 1.4.6",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-cr65-7wx4-q5vw",
+     "finding": "node-forge:GHSA-cr65-7wx4-q5vw",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "node-forge 1.4.3 \u2014 GHSA-w73w-hhm4-q25p",
      "detail": "transitive, CVSS 3.7, fixed in 1.4.4",
      "path": "package-lock.json",
@@ -764,6 +1196,18 @@
      "finding": "node-forge:GHSA-w73w-hhm4-q25p",
      "severity": "low",
      "first_seen": "2026-12-02",
+     "deducts": true
+    },
+    {
+     "label": "node-forge 1.4.3 \u2014 GHSA-ch2x-r546-f75q",
+     "detail": "transitive, CVSS 2.9, fixed in 1.4.5",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-ch2x-r546-f75q",
+     "finding": "node-forge:GHSA-ch2x-r546-f75q",
+     "severity": "low",
+     "first_seen": "2026-12-31",
      "deducts": true
     }
    ]
@@ -842,6 +1286,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "e17d889ce65557be120a4d94d1282fb9a66428aed36b89b9df8c431684cd9c13",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

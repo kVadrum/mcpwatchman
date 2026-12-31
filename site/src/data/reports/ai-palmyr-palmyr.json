@@ -2,7 +2,7 @@
  "name": "ai.palmyr/palmyr",
  "version": "1.0.0",
  "slug": "ai-palmyr-palmyr",
- "scanned_at": "2026-12-28T02:47:50+00:00",
+ "scanned_at": "2026-12-31T04:51:44+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -705,7 +705,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 106 day(s) before 2026-12-28",
+     "detail": "last commit 109 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -717,7 +717,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 5 issue(s) in the last 6 months: 60.1 day(s) to first maintainer comment",
+     "detail": "median over 5 issue(s) in the last 6 months: 63.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -729,7 +729,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 5 days (by releases), last release 218 day(s) ago",
+     "detail": "median release gap 5 days (by releases), last release 221 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -771,7 +771,7 @@
    "reason": "1 vulnerability could not be placed in `03` \u00a76's table and is listed but not scored; 2 dependency files (cli/package-lock.json, frontend/discovery/package-lock.json) were not read as this server's \u2014 each sits inside a nested sub-project, a directory below this one with its own package manifest, and whether any of them also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.33",
    "fault": null,
-   "evidence_omitted": 149,
+   "evidence_omitted": 165,
    "unmeasured_faults": [
     "project"
    ],
@@ -1452,6 +1452,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "24228425623c8604af5af708b549778b9bd48509a3b41eaf21bbe066ed1a2f64",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

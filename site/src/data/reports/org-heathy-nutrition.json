@@ -1,8 +1,8 @@
 {
  "name": "org.heathy/nutrition",
- "version": "0.8.0",
+ "version": "0.9.0",
  "slug": "org-heathy-nutrition",
- "scanned_at": "2026-12-28T03:04:56+00:00",
+ "scanned_at": "2026-12-31T04:28:11+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "",
@@ -106,7 +106,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 5 day(s) before 2026-12-28",
+     "detail": "last commit 8 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -249,7 +249,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "a20989f2fe08c9355e81831cdc79d88a39b85305bb0420dabb6d3cb160f97652",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "registry_entry_hash": "946f052f71255cb1b84125ebf4114814e7f3b190ac3503c0fa01b2d559682342",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

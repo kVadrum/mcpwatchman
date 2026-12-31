@@ -2,7 +2,7 @@
  "name": "io.github.srotzin/hivebank",
  "version": "1.0.0",
  "slug": "io-github-srotzin-hivebank",
- "scanned_at": "2026-12-28T03:03:35+00:00",
+ "scanned_at": "2026-12-31T05:10:14+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -178,7 +178,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 239 day(s) before 2026-12-28",
+     "detail": "last commit 242 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -240,11 +240,11 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 31,
+   "score": 27,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 0,
+   "evidence_omitted": 6,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -452,6 +452,18 @@
      "deducts": true
     },
     {
+     "label": "ws 8.17.1 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "ws 8.17.1 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
      "path": "package-lock.json",
@@ -464,6 +476,18 @@
      "deducts": true
     },
     {
+     "label": "ws 8.17.1 \u2014 GHSA-8862-65x6-997w",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-8862-65x6-997w",
+     "finding": "ws:GHSA-8862-65x6-997w",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "ws 8.17.1 \u2014 GHSA-96hv-2xvq-fx4p",
      "detail": "transitive, CVSS 7.5, fixed in 8.21.0",
      "path": "package-lock.json",
@@ -473,6 +497,30 @@
      "finding": "ws:GHSA-96hv-2xvq-fx4p",
      "severity": "high",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.17.1 \u2014 GHSA-rx28-c24h-x234",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rx28-c24h-x234",
+     "finding": "ws:GHSA-rx28-c24h-x234",
+     "severity": "high",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "ws 8.17.1 \u2014 GHSA-w7p6-25gg-jppr",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w7p6-25gg-jppr",
+     "finding": "ws:GHSA-w7p6-25gg-jppr",
+     "severity": "high",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -788,39 +836,15 @@
      "deducts": true
     },
     {
-     "label": "ws 8.18.3 \u2014 GHSA-37g9-w4hg-h9qr",
-     "detail": "transitive, CVSS 7.5, fixed in 8.23.0 \u2014 the same advisory as another entry here, counted once",
+     "label": "ws 8.18.3 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4 \u2014 the same advisory as another entry here, counted once",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
-     "finding": "ws:GHSA-37g9-w4hg-h9qr",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
      "severity": "high",
-     "first_seen": "2026-12-02",
-     "deducts": false
-    },
-    {
-     "label": "ws 8.18.3 \u2014 GHSA-96hv-2xvq-fx4p",
-     "detail": "transitive, CVSS 7.5, fixed in 8.21.0 \u2014 the same advisory as another entry here, counted once",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-96hv-2xvq-fx4p",
-     "finding": "ws:GHSA-96hv-2xvq-fx4p",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
-     "label": "ws 8.18.3 \u2014 GHSA-58qx-3vcg-4xpx",
-     "detail": "transitive, CVSS 4.4, fixed in 8.20.1 \u2014 the same advisory as another entry here, counted once",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-58qx-3vcg-4xpx",
-     "finding": "ws:GHSA-58qx-3vcg-4xpx",
-     "severity": "medium",
-     "first_seen": null,
+     "first_seen": "2026-12-31",
      "deducts": false
     }
    ]
@@ -899,6 +923,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "cc8492e4733dc711744317fc1d1fce9d1f8651356c119df4ce44897abc7edaba",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -1,8 +1,8 @@
 {
  "name": "ai.mailmcp/mailmcp",
- "version": "0.16.9",
+ "version": "0.17.0",
  "slug": "ai-mailmcp-mailmcp",
- "scanned_at": "2026-12-28T02:31:09+00:00",
+ "scanned_at": "2026-12-31T04:27:24+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "62735de16dfa1450ed0b2eb32409dbc5384cd357",
+ "repository_commit": "0aa92e2da192ecd8aca3e79657a1449f7d668c3f",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 1,
@@ -68,7 +68,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 40 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Basic Auth Credentials at .env.example:65; Secret Keyword at dist/node.js:7; Secret Keyword at dist/node.js:158; Base64 High Entropy String at dist/node.js:229; Secret Keyword at dist/node.js:352; Base64 High Entropy String at dist/node.js:371; Base64 High Entropy String at dist/node.js:371; Base64 High Entropy String at dist/node.js:462; Base64 High Entropy String at dist/node.js:462; Base64 High Entropy String at dist/node.js:462; \u2026and 30 more matches",
+     "detail": "detect-secrets matched 42 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Basic Auth Credentials at .env.example:68; Secret Keyword at dist/node.js:7; Secret Keyword at dist/node.js:158; Base64 High Entropy String at dist/node.js:229; Secret Keyword at dist/node.js:352; Base64 High Entropy String at dist/node.js:371; Base64 High Entropy String at dist/node.js:371; Base64 High Entropy String at dist/node.js:462; Base64 High Entropy String at dist/node.js:462; Base64 High Entropy String at dist/node.js:462; \u2026and 32 more matches",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 4 day(s) before 2026-12-28",
+     "detail": "last commit 0 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 3 issue(s) in the last 6 months: 77.8 day(s) to first maintainer comment",
+     "detail": "median over 3 issue(s) in the last 6 months: 80.8 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 4 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 0 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +250,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "ab9a4055d94b62c2f612d0f941745d6ac3e0687cc9811d2c9f47b86e58e1125f",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "registry_entry_hash": "efd938613b55d6ca334365bc1ed487246835178c7dd657e4dea945676e0fcdf6",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

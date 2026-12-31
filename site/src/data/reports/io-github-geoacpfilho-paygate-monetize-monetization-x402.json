@@ -2,7 +2,7 @@
  "name": "io.github.geoacpfilho/paygate-monetize-monetization-x402",
  "version": "0.3.1",
  "slug": "io-github-geoacpfilho-paygate-monetize-monetization-x402",
- "scanned_at": "2026-12-28T02:57:54+00:00",
+ "scanned_at": "2026-12-31T05:03:40+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -226,7 +226,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 136 day(s) before 2026-12-28",
+     "detail": "last commit 139 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -288,11 +288,11 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 12,
+   "score": 9,
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 7,
+   "evidence_omitted": 11,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -416,6 +416,18 @@
      "deducts": true
     },
     {
+     "label": "ws 8.21.0 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "ws 8.21.0 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
      "path": "package-lock.json",
@@ -423,6 +435,42 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-8862-65x6-997w",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-8862-65x6-997w",
+     "finding": "ws:GHSA-8862-65x6-997w",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-rx28-c24h-x234",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-rx28-c24h-x234",
+     "finding": "ws:GHSA-rx28-c24h-x234",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "ws 8.21.0 \u2014 GHSA-w7p6-25gg-jppr",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.2",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-w7p6-25gg-jppr",
+     "finding": "ws:GHSA-w7p6-25gg-jppr",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -846,54 +894,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "undici 7.28.0 \u2014 GHSA-8xcm-r25x-g524",
-     "detail": "transitive, CVSS 4.8, fixed in 7.29.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-8xcm-r25x-g524",
-     "finding": "undici:GHSA-8xcm-r25x-g524",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "undici 7.28.0 \u2014 GHSA-v3r7-h72x-cjcm",
-     "detail": "transitive, CVSS 4.8, fixed in 7.29.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-v3r7-h72x-cjcm",
-     "finding": "undici:GHSA-v3r7-h72x-cjcm",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "@vitest/mocker 4.1.10 \u2014 GHSA-qxg6-89mg-rqv8",
-     "detail": "transitive, CVSS 4.7, fixed in 4.1.12",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-qxg6-89mg-rqv8",
-     "finding": "@vitest/mocker:GHSA-qxg6-89mg-rqv8",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "undici 7.28.0 \u2014 GHSA-m8rv-5g2x-5cg5",
-     "detail": "transitive, CVSS 4.2, fixed in 7.29.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-m8rv-5g2x-5cg5",
-     "finding": "undici:GHSA-m8rv-5g2x-5cg5",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -971,6 +971,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "d771c1a3dfbc4bf011405c7f62cf336a0b583395e47c0495daa660765531c2d4",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }
