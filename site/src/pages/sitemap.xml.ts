@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import scans, { pageModified } from "../lib/reports";
+import scans, { latest, pageModified } from "../lib/reports";
 import { DOC_PAGES } from "../lib/pages";
 
 /**
@@ -17,7 +17,7 @@ const BASE = "https://mcpwatchman.com";
 // scans or relabels it, a list of them when any does. No `priority` or `changefreq`: search
 // engines ignore both, and the ones typed here were wrong (a nightly page was
 // "weekly").
-const newest = scans.map(pageModified).sort().at(-1);
+const newest = latest(scans.map(pageModified));
 const urls: { loc: string; lastmod?: string }[] = [
   { loc: `${BASE}/`, lastmod: newest },
   { loc: `${BASE}/servers/`, lastmod: newest },

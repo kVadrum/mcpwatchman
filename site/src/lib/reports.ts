@@ -40,15 +40,23 @@ const byName = (a: Report, b: Report) => (a.name < b.name ? -1 : a.name > b.name
 
 const reports: Report[] = mono.length > 0 ? mono[0] : [...split].sort(byName);
 
+/** The latest of some dates, compared as instants; unreadable ones are ignored. */
+export const latest = (dates: (string | undefined)[]): string | undefined =>
+  dates
+    .filter((d): d is string => !Number.isNaN(Date.parse(d ?? "")))
+    .sort((a, b) => Date.parse(a) - Date.parse(b))
+    .at(-1);
+
 /**
  * When a server's PAGE last changed, which is not always its scan: a run that
  * kept or passed by an old scan can still rewrite what the page says about the
  * registry. For `lastmod` and `dateModified`; never as the date of the scores.
  *
- * `checked_at` moves on a retry that changed nothing, so it stands in only for
- * a page relabelled before `status_changed_at` existed.
+ * A page relabelled before `status_changed_at` existed has only `checked_at`,
+ * which a retry moves. Its note names the day it was checked, so a retry that
+ * left the note alone was the same day: the day is certain, the time is not.
  */
-export const pageModified = (r: Report): string =>
-  [r.scanned_at, r.status_changed_at ?? r.checked_at].filter(Boolean).sort().at(-1)!;
+export const pageModified = (r: Report): string | undefined =>
+  latest([r.scanned_at, r.status_changed_at ?? r.checked_at?.slice(0, 10)]);
 
 export default reports;

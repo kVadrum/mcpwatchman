@@ -471,17 +471,13 @@ def stamp_status_change(before: dict | None, row: dict, at: str) -> dict:
     `scanned_at` cannot date that change and `checked_at` moves on a retry that
     changed nothing, so this is what dates the PAGE (the site's `pageModified`).
     Compared here, on the row about to be written, so no path that keeps a page
-    has to remember to stamp it. A row kept unchanged carries its old stamp, or,
-    if it was relabelled before the field existed, the run that last tried it.
+    has to remember to stamp it. A row kept unchanged carries its old
+    stamp, or none if it was relabelled before the field existed: when is unknown.
     """
     if before is None or row.get("scanned_at") != before.get("scanned_at"):
         return row
     if all(row.get(k) == before.get(k) for k in ("registry_state", "registry_note")):
-        tried = str(before.get("checked_at") or "")
-        # A run's stamp is its start, so only a kept scan is older than it.
-        if "status_changed_at" in row or tried <= str(before.get("scanned_at") or ""):
-            return row
-        return {**row, "status_changed_at": tried}
+        return row
     return {**row, "status_changed_at": at}
 
 

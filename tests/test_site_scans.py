@@ -1330,15 +1330,41 @@ def test_an_unknown_address_gets_a_page_that_is_not_indexed() -> None:
                          (DIST / "sitemap.xml").read_text())
 
 
+def _utc(stamp: str) -> datetime:
+    """A stamp as an instant; a bare day is its midnight UTC, as in JavaScript."""
+    at = datetime.fromisoformat(stamp)
+    return at if at.tzinfo else at.replace(tzinfo=UTC)
+
+
+def test_dates_are_compared_as_instants_and_unreadable_ones_ignored(tmp_path: Path) -> None:
+    """The helper itself, run by node: no committed stamp has an odd offset."""
+    source = (SITE / "src" / "lib" / "reports.ts").read_text()
+    body = re.search(r"export const latest = .*?=>\n(.*?);\n", source, re.S)[1]
+    body = body.replace("(d): d is string =>", "(d) =>")
+    script = tmp_path / "latest.mjs"
+    script.write_text(
+        f"const latest = (dates) =>\n{body};\n"
+        'console.log(JSON.stringify([latest(["2026-12-31T04:05:00+00:00",'
+        ' "2026-12-31T05:04:00+01:00"]), latest([undefined, "not a time",'
+        ' "2026-12-30"]), latest(["not a time"]) ?? null]));'
+    )
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not installed")
+    out = subprocess.run(  # noqa: S603 - our own script, written above
+        [node, script], capture_output=True, text=True, check=True, timeout=30)
+    assert json.loads(out.stdout) == ["2026-12-31T04:05:00+00:00", "2026-12-30", None]
+
+
 @needs_dist
 def test_a_page_is_dated_by_its_last_change_and_its_scores_by_their_scan(reports) -> None:
     """A deadline night relabels a page without rescanning it, and a kept page's
     note is re-dated: under `scanned_at` alone neither would be recrawled."""
     sitemap = (DIST / "sitemap.xml").read_text()
     for r in reports:
-        # A page relabelled before the field existed is dated by its last try.
-        changed = r.get("status_changed_at") or r.get("checked_at")
-        want = max(filter(None, (r["scanned_at"], changed)))
+        # Relabelled before the field existed: the day of the last try, no time.
+        changed = r.get("status_changed_at") or (r.get("checked_at") or "")[:10]
+        want = max((d for d in (r["scanned_at"], changed) if d), key=_utc)
         entry = f"/servers/{r['slug']}/</loc>\n    <lastmod>{want}</lastmod>"
         assert entry in sitemap, r["name"]
         html = (DIST / "servers" / r["slug"] / "index.html").read_text()
@@ -1348,7 +1374,7 @@ def test_a_page_is_dated_by_its_last_change_and_its_scores_by_their_scan(reports
     # Held in the source too: until a run stamps a page, both dates are one.
     src = SITE / "src"
     helper = (src / "lib" / "reports.ts").read_text()
-    assert "[r.scanned_at, r.status_changed_at ?? r.checked_at]" in helper
+    assert "[r.scanned_at, r.status_changed_at ?? r.checked_at?.slice(0, 10)]" in helper
     assert "lastmod: pageModified(report)" in (src / "pages" / "sitemap.xml.ts").read_text()
     page_source = (src / "pages" / "servers" / "[slug].astro").read_text()
     assert "modified={pageModified(report)}" in page_source
