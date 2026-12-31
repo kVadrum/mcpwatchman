@@ -594,7 +594,8 @@ def test_an_entry_read_as_it_stands_has_not_moved_though_its_page_is_redacted() 
     would call a freshly scanned entry changed for ever."""
     import ops.scan_cohort as sc
 
-    entry = RegistryEntry(name="x", version=".".join(["100", "64", "1", "2"]), is_latest=True, content_hash="h")
+    raw = ".".join(["100", "64", "1", "2"])
+    entry = RegistryEntry(name="x", version=raw, is_latest=True, content_hash="h")
     assert not sc._moved(entry, {"version": "100.64.x.x", "registry_entry_hash": "h"})
     assert sc._moved(entry, {"version": "100.64.x.x", "registry_entry_hash": "older"})
 
