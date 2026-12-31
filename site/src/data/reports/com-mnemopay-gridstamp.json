@@ -2,7 +2,7 @@
  "name": "com.mnemopay/gridstamp",
  "version": "1.4.2",
  "slug": "com-mnemopay-gridstamp",
- "scanned_at": "2026-12-28T02:50:45+00:00",
+ "scanned_at": "2026-12-31T04:54:52+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,10 +14,10 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "a7e43b56156953afe3f0a836b69d292d2be22cad",
+ "repository_commit": "a583a1d461bdd2c5073bb88c14ebf30b81a9f002",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 38,
+ "files_scanned": 36,
  "files_pruned": 0,
  "axes": {
   "code_safety": {
@@ -93,7 +93,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 88,
+   "score": 95,
    "reason": "",
    "assessed_weight": "0.65",
    "fault": null,
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 12 day(s) before 2026-12-28",
+     "detail": "last commit 3 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 12 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 15 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "sole maintainer",
+     "detail": "2 regular authors in the last 12 months",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -253,7 +253,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-28T02:50:48+00:00",
+  "fetched_at": "2026-12-31T04:54:57+00:00",
   "system": "npm",
   "package": "gridstamp",
   "version": "1.4.2",
@@ -266,6 +266,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "43f9f39150991b06ec3b80c24a74073a67bf3ee9030ee94c5b1ba3680ed7ed32",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

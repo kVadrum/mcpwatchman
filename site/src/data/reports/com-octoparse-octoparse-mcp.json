@@ -2,7 +2,7 @@
  "name": "com.octoparse/octoparse-mcp",
  "version": "1.0.0",
  "slug": "com-octoparse-octoparse-mcp",
- "scanned_at": "2026-12-28T02:51:20+00:00",
+ "scanned_at": "2026-12-31T04:55:27+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": false,
- "repository_commit": "e65e625821999c600ede3950e3a1173ded422a5a",
+ "repository_commit": "9018ddf021c4742fd15939bf20aadc006ef2d7b1",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 80,
@@ -80,7 +80,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 3 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at docs/Configuration.md:96; Secret Keyword at src/tasks/execution-task-auth.ts:69; Secret Keyword at src/tasks/execution-task-service.ts:54; in test code, listed and not scored: Secret Keyword at tests/execute-task-worker.test.mjs:334; Secret Keyword at tests/execution-task-auth.test.mjs:65; Secret Keyword at tests/execution-task-auth.test.mjs:162; Secret Keyword at tests/handlers-execute-task-compat.test.mjs:56",
+     "detail": "detect-secrets matched 3 credential-shaped string(s), every one from a keyword or entropy heuristic (Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Secret Keyword at docs/Configuration.md:98; Secret Keyword at src/tasks/execution-task-auth.ts:69; Secret Keyword at src/tasks/execution-task-service.ts:54; in test code, listed and not scored: Secret Keyword at tests/execute-task-worker.test.mjs:334; Secret Keyword at tests/execution-task-auth.test.mjs:65; Secret Keyword at tests/execution-task-auth.test.mjs:162; Secret Keyword at tests/handlers-execute-task-compat.test.mjs:56",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -106,7 +106,7 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 50,
+   "score": 77,
    "reason": "",
    "assessed_weight": "0.45",
    "fault": null,
@@ -118,7 +118,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 153 day(s) before 2026-12-28",
+     "detail": "last commit 1 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +154,7 @@
     },
     {
      "label": "bus_factor",
-     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (1 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
+     "detail": "no author reached `03` \u00a75's 5-commit bar in the last 12 months (2 contributor(s) with fewer) \u2014 scored at \u00a75's weakest described band, which the section defines for a quiet sole maintainer",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -184,7 +184,7 @@
    "reason": "1 dependency file (web/package-lock.json) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 77,
+   "evidence_omitted": 80,
    "unmeasured_faults": [
     "project"
    ],
@@ -865,6 +865,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "ccb4bb0bdbb9df2869fccfcab9375ffaf727616afaf27def65a86f3f00ae7eee",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

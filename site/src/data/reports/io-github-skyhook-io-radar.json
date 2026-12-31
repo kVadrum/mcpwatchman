@@ -1,8 +1,8 @@
 {
  "name": "io.github.skyhook-io/radar",
- "version": "1.25.0",
+ "version": "1.25.1",
  "slug": "io-github-skyhook-io-radar",
- "scanned_at": "2026-12-28T02:29:16+00:00",
+ "scanned_at": "2026-12-31T04:25:47+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,10 +14,10 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "6ef207179a1c446e414767cebeea932effd0623d",
+ "repository_commit": "f51cc91698ec41c6ff2edf44279c86bd2f4a8c96",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 4343,
+ "files_scanned": 4373,
  "files_pruned": 4,
  "axes": {
   "code_safety": {
@@ -35,7 +35,7 @@
      "label": "mcp-js-prototype-pollution-merge-loop (medium/medium)",
      "detail": "Keys from a caller-supplied object are copied onto a target without excluding __proto__ / constructor / prototype. A tool argument carrying __proto__ then mutates Object.prototype for the whole process, which can turn an unrelated later property read into attacker-controlled data.",
      "path": "packages/k8s-ui/src/components/resources/ResourcesView.tsx",
-     "line": 4268,
+     "line": 4284,
      "excerpt": "  const result: Record<string, ResourceCoverage> = { ...resourceCoverage }\n  for (const key of Object.keys(resourceCounts ?? {})) {\n    if (!(key in result)) result[key] = { status: 'unknown' }\n  }\n  for (const [key, cached] of Object.entries(loadedCountCache)) {",
      "url": "",
      "finding": "mcp-js-prototype-pollution-merge-loop",
@@ -239,7 +239,7 @@
      "label": "mcp-go-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound HTTP request is made to a URL that is not a literal. If any component is caller-supplied the server can be aimed at hosts it can reach and the caller cannot.",
      "path": "internal/cloud/enroll.go",
-     "line": 134,
+     "line": 135,
      "excerpt": "\t\treturn nil, err\n\t}\n\thttpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.HubOrigin+enrollPath, bytes.NewReader(body))\n\tif err != nil {\n\t\treturn nil, err",
      "url": "",
      "finding": "mcp-go-ssrf-nonliteral-url",
@@ -563,7 +563,7 @@
      "label": "mcp-go-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound HTTP request is made to a URL that is not a literal. If any component is caller-supplied the server can be aimed at hosts it can reach and the caller cannot.",
      "path": "pkg/argoapi/client.go",
-     "line": 276,
+     "line": 268,
      "excerpt": "\t}\n\n\treq, err := http.NewRequestWithContext(ctx, http.MethodGet, full, nil)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"argoapi: build request for %s: %w\", path, err)",
      "url": "",
      "finding": "mcp-go-ssrf-nonliteral-url",
@@ -671,7 +671,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 295 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at .design-sync/previews/KeyValueBadge.tsx:10; Secret Keyword at .github/workflows/ci.yml:170; Basic Auth Credentials at .github/workflows/ci.yml:200; Secret Keyword at .github/workflows/ci.yml:476; Secret Keyword at .github/workflows/ci.yml:500; Secret Keyword at .github/workflows/ci.yml:505; Secret Keyword at .github/workflows/ci.yml:514; Hex High Entropy String at .github/workflows/release-desktop.yml:297; Hex High Entropy String at .github/workflows/release.yml:197; Secret Keyword at CLAUDE.md:157; \u2026and 285 more matches; in test code, listed and not scored: GitHub Token at internal/helm/manifest_redaction_test.go:57; Private Key at internal/mcp/redact_test.go:153; Private Key at internal/podlogs/redact_test.go:20; Private Key at internal/podlogs/redact_test.go:83; AWS Access Key at internal/server/trivy_reports_access_test.go:27; \u2026and 685 more",
+     "detail": "detect-secrets matched 294 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String, Basic Auth Credentials, Hex High Entropy String, Secret Keyword). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Hex High Entropy String at .design-sync/previews/KeyValueBadge.tsx:10; Secret Keyword at .github/workflows/ci.yml:176; Basic Auth Credentials at .github/workflows/ci.yml:208; Secret Keyword at .github/workflows/ci.yml:505; Secret Keyword at .github/workflows/ci.yml:529; Secret Keyword at .github/workflows/ci.yml:535; Secret Keyword at .github/workflows/ci.yml:545; Hex High Entropy String at .github/workflows/release-desktop.yml:310; Hex High Entropy String at .github/workflows/release.yml:212; Secret Keyword at CLAUDE.md:164; \u2026and 284 more matches; in test code, listed and not scored: JSON Web Token at internal/cloud/enrollment_service_account_token_test.go:19; GitHub Token at internal/helm/manifest_redaction_test.go:57; Private Key at internal/mcp/redact_test.go:153; Private Key at internal/podlogs/redact_test.go:20; Private Key at internal/podlogs/redact_test.go:83; \u2026and 702 more",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -708,7 +708,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-28",
+     "detail": "last commit 1 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -720,7 +720,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 15.7 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 14.3 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -770,7 +770,7 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 79,
+   "score": 82,
    "reason": "1 dependency file (pkg/go.sum) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 2 lockfiles that were",
    "assessed_weight": "0.66",
    "fault": null,
@@ -792,18 +792,6 @@
      "deducts": true
     },
     {
-     "label": "dompurify 3.4.17 \u2014 GHSA-hrxw-jjj6-2g2j",
-     "detail": "transitive, CVSS 7.6, fixed in 3.5.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-hrxw-jjj6-2g2j",
-     "finding": "dompurify:GHSA-hrxw-jjj6-2g2j",
-     "severity": "high",
-     "first_seen": "2026-12-04",
-     "deducts": true
-    },
-    {
      "label": "semver 6.3.1 \u2014 GHSA-rfgr-cjwv-66j6",
      "detail": "transitive, CVSS 6.2, fixed in 6.3.2",
      "path": "package-lock.json",
@@ -816,15 +804,51 @@
      "deducts": true
     },
     {
-     "label": "dompurify 3.4.17 \u2014 GHSA-qm7q-q8h9-jg8q",
-     "detail": "transitive, CVSS 6.1, fixed in 3.4.18",
+     "label": "@isaacs/nonrecursive-glob-match 1.1.0 \u2014 GHSA-69rp-mmxg-f33g",
+     "detail": "transitive, CVSS 5.9, fixed in 1.1.11",
      "path": "package-lock.json",
      "line": 0,
      "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-qm7q-q8h9-jg8q",
-     "finding": "dompurify:GHSA-qm7q-q8h9-jg8q",
+     "url": "https://osv.dev/vulnerability/GHSA-69rp-mmxg-f33g",
+     "finding": "@isaacs/nonrecursive-glob-match:GHSA-69rp-mmxg-f33g",
      "severity": "medium",
-     "first_seen": "2026-12-04",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-69rp-mmxg-f33g",
+     "detail": "transitive, CVSS 5.9, fixed in 11.0.23",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-69rp-mmxg-f33g",
+     "finding": "minimatch:GHSA-69rp-mmxg-f33g",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-p9q2-3w37-w9wr",
+     "detail": "transitive, CVSS 5.9, fixed in 11.0.25",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-p9q2-3w37-w9wr",
+     "finding": "minimatch:GHSA-p9q2-3w37-w9wr",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-x3pc-7mcg-p4r2",
+     "detail": "transitive, CVSS 5.9, fixed in 11.0.14",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-x3pc-7mcg-p4r2",
+     "finding": "minimatch:GHSA-x3pc-7mcg-p4r2",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -849,6 +873,30 @@
      "finding": "github.com/labstack/echo/v4:GO-2026-6875",
      "severity": "medium",
      "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-2mvf-44v5-7m6v",
+     "detail": "transitive, CVSS 3.7, fixed in 11.0.11",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2mvf-44v5-7m6v",
+     "finding": "minimatch:GHSA-2mvf-44v5-7m6v",
+     "severity": "low",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "minimatch 11.0.10 \u2014 GHSA-49wm-jrhm-7jr8",
+     "detail": "transitive, CVSS 3.7, fixed in 11.0.12",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-49wm-jrhm-7jr8",
+     "finding": "minimatch:GHSA-49wm-jrhm-7jr8",
+     "severity": "low",
+     "first_seen": "2026-12-31",
      "deducts": true
     }
    ]
@@ -928,7 +976,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "9f40856cf0b2b5af80c7ef7707280f0f70154660afabd2c2b7dced359105043e",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "registry_entry_hash": "fdeda44245c6ff8a288b7a48ff2240fedae158d0a15a1c41a422dd214c6c4efb",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

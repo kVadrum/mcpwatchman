@@ -2,7 +2,7 @@
  "name": "ai.outlit/outlit",
  "version": "1.1.0",
  "slug": "ai-outlit-outlit",
- "scanned_at": "2026-12-28T02:47:38+00:00",
+ "scanned_at": "2026-12-31T04:51:26+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -202,7 +202,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 11 day(s) before 2026-12-28",
+     "detail": "last commit 14 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -214,7 +214,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 62.7 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 65.7 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -226,7 +226,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 38 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 41 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -268,7 +268,7 @@
    "reason": "1 dependency file (packages/cli/bun.lock) was not read as this server's \u2014 it sits inside a nested sub-project, a directory below this one with its own package manifest, and whether it also covers the server cannot be told from the tree \u2014 so the score covers the 1 lockfile that was",
    "assessed_weight": "0.5",
    "fault": null,
-   "evidence_omitted": 88,
+   "evidence_omitted": 96,
    "unmeasured_faults": [
     "project"
    ],
@@ -718,6 +718,18 @@
      "deducts": true
     },
     {
+     "label": "js-yaml 3.14.2 \u2014 GHSA-2xrw-5p2q-h55j",
+     "detail": "transitive, CVSS 7.5, fixed in 3.15.3",
+     "path": "bun.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2xrw-5p2q-h55j",
+     "finding": "js-yaml:GHSA-2xrw-5p2q-h55j",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-52cp-r559-cp3m",
      "detail": "transitive, CVSS 7.5, fixed in 3.15.0",
      "path": "bun.lock",
@@ -860,18 +872,6 @@
      "severity": "high",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "undici 7.22.0 \u2014 GHSA-vrm6-8vpv-qv8q",
-     "detail": "transitive, CVSS 7.5, fixed in 7.24.0",
-     "path": "bun.lock",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-vrm6-8vpv-qv8q",
-     "finding": "undici:GHSA-vrm6-8vpv-qv8q",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -951,6 +951,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "5a0f2b9da3b2b73d44f922ed73e1ef079927db2636e3c44310e5d08bb790d018",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

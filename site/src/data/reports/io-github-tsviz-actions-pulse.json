@@ -2,7 +2,7 @@
  "name": "io.github.tsviz/actions-pulse",
  "version": "2.3.0",
  "slug": "io-github-tsviz-actions-pulse",
- "scanned_at": "2026-12-28T03:03:48+00:00",
+ "scanned_at": "2026-12-31T05:10:30+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -118,19 +118,18 @@
   },
   "maintenance": {
    "axis": "maintenance",
-   "score": 52,
+   "score": 65,
    "reason": "",
-   "assessed_weight": "0.65",
+   "assessed_weight": "0.9",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
-    "project",
-    "publisher"
+    "project"
    ],
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 323 day(s) before 2026-12-28",
+     "detail": "last commit 326 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -142,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "every issue read was filed by the project itself (13 by its maintainers or bots), so none is someone outside waiting for an answer, and `03` \u00a75's question \u2014 will anyone read an issue I file? \u2014 has nothing to measure.",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 1.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -154,7 +153,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 323 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 326 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -196,7 +195,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 82,
+   "evidence_omitted": 88,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -680,6 +679,18 @@
      "deducts": true
     },
     {
+     "label": "js-yaml 3.14.2 \u2014 GHSA-2xrw-5p2q-h55j",
+     "detail": "transitive, CVSS 7.5, fixed in 3.15.3",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2xrw-5p2q-h55j",
+     "finding": "js-yaml:GHSA-2xrw-5p2q-h55j",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "js-yaml 3.14.2 \u2014 GHSA-52cp-r559-cp3m",
      "detail": "transitive, CVSS 7.5, fixed in 3.15.0",
      "path": "package-lock.json",
@@ -764,6 +775,18 @@
      "deducts": true
     },
     {
+     "label": "ws 8.19.0 \u2014 GHSA-25qv-j4h4-x525",
+     "detail": "transitive, CVSS 7.5, fixed in 8.23.4",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-25qv-j4h4-x525",
+     "finding": "ws:GHSA-25qv-j4h4-x525",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
      "label": "ws 8.19.0 \u2014 GHSA-37g9-w4hg-h9qr",
      "detail": "transitive, CVSS 7.5, fixed in 8.23.0",
      "path": "package-lock.json",
@@ -771,30 +794,6 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-37g9-w4hg-h9qr",
      "finding": "ws:GHSA-37g9-w4hg-h9qr",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "ws 8.19.0 \u2014 GHSA-96hv-2xvq-fx4p",
-     "detail": "transitive, CVSS 7.5, fixed in 8.21.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-96hv-2xvq-fx4p",
-     "finding": "ws:GHSA-96hv-2xvq-fx4p",
-     "severity": "high",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "hono 4.11.5 \u2014 GHSA-88fw-hqm2-52qc",
-     "detail": "transitive, CVSS 7.1, fixed in 4.12.25",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-88fw-hqm2-52qc",
-     "finding": "hono:GHSA-88fw-hqm2-52qc",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -875,6 +874,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "68ebf8050b6fd584e9a6f65a6c11b404c0cad07b99aa2081d917fb568ce94efa",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

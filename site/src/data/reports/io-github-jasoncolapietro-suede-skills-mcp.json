@@ -1,48 +1,36 @@
 {
  "name": "io.github.JasonColapietro/suede-skills-mcp",
- "version": "0.20.0",
+ "version": "0.20.6",
  "slug": "io-github-jasoncolapietro-suede-skills-mcp",
- "scanned_at": "2026-12-28T02:28:54+00:00",
+ "scanned_at": "2026-12-31T04:25:35+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
  "repository_url": "https://github.com/JasonColapietro/suede-creator-skills",
- "package": "npm:suede-skills-mcp@0.20.0",
+ "package": "npm:suede-skills-mcp@0.20.6",
  "source_state": "fetched",
  "source_subject": "",
  "source_reason": "",
  "transport": "stdio",
- "transport_mismatch": false,
+ "transport_mismatch": true,
  "ref_matched_version": null,
  "repository_commit": null,
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 48,
+ "files_scanned": 51,
  "files_pruned": 3,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
-   "score": 86,
+   "score": 89,
    "reason": "3 vendored or minified paths were excluded before scanning; machine-generated bundles are not the server's own code; 8 files could not be parsed and were not scanned",
-   "assessed_weight": "0.83",
+   "assessed_weight": "0.84",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
     "publisher"
    ],
    "evidence": [
-    {
-     "label": "mcp-python-sql-string-built (medium/medium)",
-     "detail": "A SQL statement is assembled by string building rather than passed as a parameterised query. Every driver here accepts parameters as a second argument; building the string is never necessary.",
-     "path": "skills/suede-rea-practice/scripts/practices.py",
-     "line": 52,
-     "excerpt": "    con = duckdb.connect()\n    con.execute(\"install httpfs; load httpfs; set enable_progress_bar=false; set threads=16\")\n    rows = con.execute(f\"\"\"select cast(taxonomy as varchar), websites from read_parquet({files!r})\n        where bbox.xmin between {w} and {e} and bbox.ymin between {s} and {n} and len(websites) > 0\n        and regexp_matches(cast(taxonomy as varchar), '{\"|\".join(TYPES.values())}')\"\"\").fetchall()",
-     "url": "",
-     "finding": "mcp-python-sql-string-built",
-     "severity": "medium",
-     "first_seen": "2026-12-28",
-     "deducts": true
-    },
     {
      "label": "mcp-js-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound request is made to a URL that is not a literal. If any part is caller-supplied the server can be aimed at internal hosts it can reach and the caller cannot.",
@@ -70,56 +58,8 @@
     {
      "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
      "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "skills/suede-play-release/scripts/play-preflight.py",
-     "line": 77,
-     "excerpt": "        headers={\"Content-Type\": \"application/x-www-form-urlencoded\"},\n    )\n    return json.load(urllib.request.urlopen(request, timeout=30))[\"access_token\"]\n\n",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "skills/suede-play-release/scripts/play-preflight.py",
-     "line": 95,
-     "excerpt": "    headers = {\"Authorization\": f\"Bearer {token}\", \"Content-Type\": \"application/json\"}\n    try:\n        edit = json.load(urllib.request.urlopen(urllib.request.Request(\n            f\"{API}/{args.package}/edits\", data=b\"{}\", method=\"POST\", headers=headers,\n        ), timeout=30))",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "skills/suede-play-release/scripts/play-preflight.py",
-     "line": 115,
-     "excerpt": "    print(f\"OK    opened a Play edit for {args.package} \"\n          f\"(id {edit['id'][:12]}...) - publishing is wired\")\n    urllib.request.urlopen(urllib.request.Request(\n        f\"{API}/{args.package}/edits/{edit['id']}\", method=\"DELETE\", headers=headers,\n    ), timeout=30)",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
-     "path": "skills/suede-rea-healthcare/scripts/library.py",
-     "line": 18,
-     "excerpt": "    if urlparse(url).scheme not in (\"http\", \"https\"):  # sitemap entries are untrusted\n        raise ValueError(\"not an http(s) url\")\n    with urllib.request.urlopen(urllib.request.Request(url, headers={\"User-Agent\": UA}), timeout=30) as r:\n        b = r.read(6_000_000)\n    return (gzip.decompress(b) if b[:2] == b\"\\x1f\\x8b\" else b).decode(\"utf8\", \"ignore\")",
-     "url": "",
-     "finding": "mcp-python-ssrf-nonliteral-url",
-     "severity": "medium",
-     "first_seen": "2026-12-28",
-     "deducts": true
-    },
-    {
-     "label": "mcp-python-ssrf-nonliteral-url (medium/low)",
-     "detail": "An outbound HTTP request is made to a URL that is not a literal. If any part of it is caller-supplied, the server can be steered at internal hosts \u2014 cloud metadata endpoints, admin ports, other tenants.",
      "path": "skills/suede-rea-practice/scripts/practices.py",
-     "line": 46,
+     "line": 50,
      "excerpt": "    if not re.fullmatch(r\"[\\d.-]+\", a.release):\n        sys.exit(\"release looks like 2026-12-16.0\")\n    xml = urllib.request.urlopen(f\"{BUCKET}?list-type=2&prefix=release/{a.release}/theme=places/type=place/\", timeout=60).read().decode()\n    files = [BUCKET + k for k in re.findall(\"<Key>(.*?)</Key>\", xml) if k.endswith(\"parquet\")]\n    if not files:",
      "url": "",
      "finding": "mcp-python-ssrf-nonliteral-url",
@@ -203,7 +143,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 1 day(s) before 2026-12-28",
+     "detail": "last commit 0 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -215,7 +155,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 50 issue(s) in the last 6 months: 14.5 day(s) to first maintainer comment",
+     "detail": "median over 50 issue(s) in the last 6 months: 15.6 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -227,7 +167,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 41 days (by releases), last release 65 day(s) ago",
+     "detail": "median release gap 41 days (by releases), last release 68 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -353,10 +293,10 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-28T02:29:00+00:00",
+  "fetched_at": "2026-12-31T04:25:43+00:00",
   "system": "npm",
   "package": "suede-skills-mcp",
-  "version": "0.20.0",
+  "version": "0.20.6",
   "nodes": 0,
   "direct": 0,
   "skipped_nodes": 0,
@@ -365,7 +305,7 @@
   "findings_total": 0,
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
- "registry_entry_hash": "9c34aadf11a34b515f3356136e8a0a4d9d81be28bc31e490fa75833f44860ed2",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "registry_entry_hash": "3d42cac9e5be9d455c81aa64c31e5eed0c81cb984322d7345ecedc85dcd4d2f4",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.mharnett/reddit-ads",
  "version": "1.1.4",
  "slug": "io-github-mharnett-reddit-ads",
- "scanned_at": "2026-12-28T02:37:53+00:00",
+ "scanned_at": "2026-12-31T04:39:46+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,16 +14,16 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": null,
- "repository_commit": "9f11bd66c6b1df328d1e0781262a1d1bac1c0923",
+ "repository_commit": "6d1d6e2ff8b3515a6665b975ba6625a7e4963366",
  "registry_state": "listed",
  "registry_note": "",
- "files_scanned": 21,
+ "files_scanned": 24,
  "files_pruned": 1,
  "axes": {
   "code_safety": {
    "axis": "code_safety",
    "score": 95,
-   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 1 vendored or minified path was excluded before scanning; machine-generated bundles are not the server's own code",
+   "reason": "scored on the declared repository, because the published package carries its code only as build output, which is not read as the server's own source; no tag matched this version, so the repository's default branch was read and the findings describe that code, not necessarily the release; 1 finding in test code is listed but not deducted; 1 vendored or minified path was excluded before scanning; machine-generated bundles are not the server's own code",
    "assessed_weight": "1",
    "fault": null,
    "evidence_omitted": 0,
@@ -40,6 +40,18 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
+    },
+    {
+     "label": "mcp-js-path-join-unvalidated (medium/low)",
+     "detail": "Test code \u2014 listed, not deducted: `03` \u00a73 grades the code a user runs. A filesystem path is assembled from a non-literal and read or written without confinement. path.join does not resolve away `..`, and path.resolve discards the base entirely on an absolute second component.",
+     "path": "testsuite-lint.guard.test.mjs",
+     "line": 62,
+     "excerpt": "      expect(want, `README.txt has no sha256 line for ${file}`).not.toBeNull();\n      const got = createHash(\"sha256\")\n        .update(readFileSync(path.join(LINT_DIR, file)))\n        .digest(\"hex\");\n      expect(got).toBe(want[1]);",
+     "url": "",
+     "finding": "mcp-js-path-join-unvalidated",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": false
     }
    ]
   },
@@ -119,7 +131,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 11 day(s) before 2026-12-28",
+     "detail": "last commit 0 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -143,7 +155,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 22 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 25 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -269,7 +281,7 @@
   "fault": null,
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2026-12-28T02:37:57+00:00",
+  "fetched_at": "2026-12-31T04:39:52+00:00",
   "system": "npm",
   "package": "mcp-reddit-ads",
   "version": "1.1.4",
@@ -319,6 +331,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "a600c54d359e34da63f0bb91856d4c033a0f1ab1cd90a7b657a3cae9bf8a8a8e",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

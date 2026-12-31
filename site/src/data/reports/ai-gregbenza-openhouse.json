@@ -2,7 +2,7 @@
  "name": "ai.gregbenza/openhouse",
  "version": "1.0.0",
  "slug": "ai-gregbenza-openhouse",
- "scanned_at": "2026-12-28T02:45:10+00:00",
+ "scanned_at": "2026-12-31T04:48:26+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -132,7 +132,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 104 day(s) before 2026-12-28",
+     "detail": "last commit 107 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -144,7 +144,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 79.6 day(s) to first maintainer comment",
+     "detail": "median over 4 issue(s) in the last 6 months: 82.6 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -198,7 +198,7 @@
    "reason": "",
    "assessed_weight": "1",
    "fault": null,
-   "evidence_omitted": 10,
+   "evidence_omitted": 11,
    "unmeasured_faults": [],
    "evidence": [
     {
@@ -485,6 +485,18 @@
      "excerpt": "",
      "url": "https://osv.dev/vulnerability/GHSA-2883-xcg3-v3hh",
      "finding": "js-yaml:GHSA-2883-xcg3-v3hh",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "js-yaml 4.3.0 \u2014 GHSA-2xrw-5p2q-h55j",
+     "detail": "transitive, CVSS 7.5, fixed in 4.3.3",
+     "path": "package-lock.json",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-2xrw-5p2q-h55j",
+     "finding": "js-yaml:GHSA-2xrw-5p2q-h55j",
      "severity": "high",
      "first_seen": null,
      "deducts": true
@@ -788,18 +800,6 @@
      "severity": "medium",
      "first_seen": null,
      "deducts": true
-    },
-    {
-     "label": "domutils 3.2.2 \u2014 GHSA-5pwf-qwq7-cwxj",
-     "detail": "transitive, CVSS 5.3, fixed in 4.1.0",
-     "path": "package-lock.json",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GHSA-5pwf-qwq7-cwxj",
-     "finding": "domutils:GHSA-5pwf-qwq7-cwxj",
-     "severity": "medium",
-     "first_seen": null,
-     "deducts": true
     }
    ]
   },
@@ -877,6 +877,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "299f92baec39b474c3bf00135e05ca8c397a3670080cf93c179d4a69db5661f1",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.olgasafonova/nordic-registry-mcp-server",
  "version": "1.0.2",
  "slug": "io-github-olgasafonova-nordic-registry-mcp-server",
- "scanned_at": "2026-12-28T03:00:48+00:00",
+ "scanned_at": "2026-12-31T05:07:12+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -154,7 +154,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2026-12-28",
+     "detail": "last commit 3 day(s) before 2026-12-31",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -178,7 +178,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 16 days (by releases), last release 44 day(s) ago",
+     "detail": "median release gap 16 days (by releases), last release 47 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -216,9 +216,9 @@
   },
   "dependency_health": {
    "axis": "dependency_health",
-   "score": 12,
-   "reason": "20 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
-   "assessed_weight": "0.48",
+   "score": 9,
+   "reason": "19 vulnerabilities could not be placed in `03` \u00a76's table and are listed but not scored",
+   "assessed_weight": "0.56",
    "fault": null,
    "evidence_omitted": 0,
    "unmeasured_faults": [
@@ -358,6 +358,54 @@
      "deducts": true
     },
     {
+     "label": "golang.org/x/text 0.33.0 \u2014 GO-2026-5970",
+     "detail": "transitive, CVSS 7.5, fixed in 0.39.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GO-2026-5970",
+     "finding": "golang.org/x/text:GO-2026-5970",
+     "severity": "high",
+     "first_seen": null,
+     "deducts": true
+    },
+    {
+     "label": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp 1.40.0 \u2014 GHSA-49pp-h3pg-v763",
+     "detail": "direct, CVSS 6.9, fixed in 1.48.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-49pp-h3pg-v763",
+     "finding": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp:GHSA-49pp-h3pg-v763",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp 1.40.0 \u2014 GHSA-fjhj-hvgg-j937",
+     "detail": "direct, CVSS 6.9, fixed in 1.48.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-fjhj-hvgg-j937",
+     "finding": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp:GHSA-fjhj-hvgg-j937",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp 1.40.0 \u2014 GHSA-g3pw-h497-xqr9",
+     "detail": "direct, CVSS 5.7, fixed in 1.48.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-g3pw-h497-xqr9",
+     "finding": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp:GHSA-g3pw-h497-xqr9",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
      "label": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp 1.40.0 \u2014 GO-2026-4985",
      "detail": "direct, CVSS 5.3, fixed in 1.43.0",
      "path": "go.mod",
@@ -391,6 +439,30 @@
      "finding": "go.opentelemetry.io/otel/trace:GO-2026-6974",
      "severity": "medium",
      "first_seen": "2026-11-24",
+     "deducts": true
+    },
+    {
+     "label": "go.opentelemetry.io/otel/exporters/otlp/otlptrace 1.40.0 \u2014 GHSA-49pp-h3pg-v763",
+     "detail": "transitive, CVSS 6.9, fixed in 1.48.0",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-49pp-h3pg-v763",
+     "finding": "go.opentelemetry.io/otel/exporters/otlp/otlptrace:GHSA-49pp-h3pg-v763",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
+     "deducts": true
+    },
+    {
+     "label": "go.opentelemetry.io/otel/exporters/otlp/otlptrace 1.40.0 \u2014 GHSA-fjhj-hvgg-j937",
+     "detail": "transitive, CVSS 6.9",
+     "path": "go.mod",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/GHSA-fjhj-hvgg-j937",
+     "finding": "go.opentelemetry.io/otel/exporters/otlp/otlptrace:GHSA-fjhj-hvgg-j937",
+     "severity": "medium",
+     "first_seen": "2026-12-31",
      "deducts": true
     },
     {
@@ -670,18 +742,6 @@
      "deducts": false
     },
     {
-     "label": "golang.org/x/text 0.33.0 \u2014 GO-2026-5970",
-     "detail": "transitive, no CVSS published, fixed in 0.39.0",
-     "path": "go.mod",
-     "line": 0,
-     "excerpt": "",
-     "url": "https://osv.dev/vulnerability/GO-2026-5970",
-     "finding": "golang.org/x/text:GO-2026-5970",
-     "severity": "",
-     "first_seen": null,
-     "deducts": false
-    },
-    {
      "label": "golang.org/x/text 0.33.0 \u2014 GO-2026-6629",
      "detail": "transitive, no CVSS published, fixed in 0.41.0",
      "path": "go.mod",
@@ -771,6 +831,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "636bb1ad87d1f1e4bb12755827454227f6addc0a7ed8c27a2178b38213e3e602",
- "checked_at": "2026-12-28T02:08:05+00:00",
+ "checked_at": "2026-12-31T04:04:14+00:00",
  "findings_tracked_since": "2026-10-10"
 }
