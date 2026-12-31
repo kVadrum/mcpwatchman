@@ -159,6 +159,9 @@ def test_a_row_without_what_the_gate_reads_is_withheld_not_skipped(
     else:
         assert code == 0
         assert json.loads(written)[0]["scanned_at"] == "2026-10-19"
+        if drop == "scanned_at":
+            # A bare date sorts before a scan taken earlier the same day.
+            assert "T" in json.loads(written)[0]["status_changed_at"]
 
 
 def test_the_published_data_carries_every_field_the_gate_reads() -> None:

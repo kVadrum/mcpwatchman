@@ -1336,7 +1336,9 @@ def test_a_page_is_dated_by_its_last_change_and_its_scores_by_their_scan(reports
     note is re-dated: under `scanned_at` alone neither would be recrawled."""
     sitemap = (DIST / "sitemap.xml").read_text()
     for r in reports:
-        want = max(filter(None, (r["scanned_at"], r.get("status_changed_at"))))
+        # A page relabelled before the field existed is dated by its last try.
+        changed = r.get("status_changed_at") or r.get("checked_at")
+        want = max(filter(None, (r["scanned_at"], changed)))
         entry = f"/servers/{r['slug']}/</loc>\n    <lastmod>{want}</lastmod>"
         assert entry in sitemap, r["name"]
         html = (DIST / "servers" / r["slug"] / "index.html").read_text()
@@ -1345,7 +1347,8 @@ def test_a_page_is_dated_by_its_last_change_and_its_scores_by_their_scan(reports
         assert page["dateModified"] == want, r["name"]
     # Held in the source too: until a run stamps a page, both dates are one.
     src = SITE / "src"
-    assert "[r.scanned_at, r.status_changed_at]" in (src / "lib" / "reports.ts").read_text()
+    helper = (src / "lib" / "reports.ts").read_text()
+    assert "[r.scanned_at, r.status_changed_at ?? r.checked_at]" in helper
     assert "lastmod: pageModified(report)" in (src / "pages" / "sitemap.xml.ts").read_text()
     page_source = (src / "pages" / "servers" / "[slug].astro").read_text()
     assert "modified={pageModified(report)}" in page_source

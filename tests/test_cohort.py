@@ -266,6 +266,13 @@ def test_a_page_is_stamped_when_its_registry_line_changes_and_only_then() -> Non
     assert kept["status_changed_at"] == "t2"
     again = carry_forward(kept, checked_on="2027-01-01", observation="o", checked_at="t3")
     assert stamp_status_change(kept, again, "t3")["status_changed_at"] == "t2"
+    # Relabelled before the field existed: a no-op retry keeps the older date.
+    legacy = {k: v for k, v in kept.items() if k != "status_changed_at"}
+    assert stamp_status_change(legacy, {**legacy, "checked_at": "t3"}, "t3") == {
+        **legacy, "checked_at": "t3", "status_changed_at": "t2"}
+    # Scanned while deprecated, then passed by: nothing was relabelled.
+    fresh = {**legacy, "checked_at": "2026-09-09T00:00:00+00:00"}
+    assert stamp_status_change(fresh, dict(fresh), "t3") == fresh
     # A new scan dates itself, and a page nobody had has nothing to compare.
     rescan = {**page, "scanned_at": "2027-01-02T00:00:00+00:00"}
     assert stamp_status_change(kept, rescan, "t4") == rescan

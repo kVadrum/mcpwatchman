@@ -43,9 +43,12 @@ const reports: Report[] = mono.length > 0 ? mono[0] : [...split].sort(byName);
 /**
  * When a server's PAGE last changed, which is not always its scan: a run that
  * kept or passed by an old scan can still rewrite what the page says about the
- * registry. Not `checked_at`, which moves on a retry that changed nothing. For `lastmod` and `dateModified`; never as the date of the scores.
+ * registry. For `lastmod` and `dateModified`; never as the date of the scores.
+ *
+ * `checked_at` moves on a retry that changed nothing, so it stands in only for
+ * a page relabelled before `status_changed_at` existed.
  */
 export const pageModified = (r: Report): string =>
-  [r.scanned_at, r.status_changed_at].filter(Boolean).sort().at(-1)!;
+  [r.scanned_at, r.status_changed_at ?? r.checked_at].filter(Boolean).sort().at(-1)!;
 
 export default reports;

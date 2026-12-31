@@ -55,6 +55,7 @@ import sys
 import time
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -247,7 +248,8 @@ def withhold(
             out.append(stamp_status_change(
                 previous[name], kept,
                 # A row can be withheld for lacking either stamp.
-                row.get("checked_at") or row.get("scanned_at") or today))
+                row.get("checked_at") or row.get("scanned_at")
+                or datetime.now(UTC).isoformat(timespec="seconds")))
         else:
             orphans.append(str(name))
             out.append(row)
