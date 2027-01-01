@@ -1,8 +1,8 @@
 {
  "name": "ai.mailmcp/mailmcp",
- "version": "0.17.0",
+ "version": "0.18.0",
  "slug": "ai-mailmcp-mailmcp",
- "scanned_at": "2026-12-31T04:27:24+00:00",
+ "scanned_at": "2027-01-01T02:24:19+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,7 +14,7 @@
  "transport": "streamable-http",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "0aa92e2da192ecd8aca3e79657a1449f7d668c3f",
+ "repository_commit": "4e9c9f79d6136cc2e516d6375337ac1cbfbad104",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 1,
@@ -105,7 +105,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 0 day(s) before 2026-12-31",
+     "detail": "last commit 1 day(s) before 2027-01-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 3 issue(s) in the last 6 months: 80.8 day(s) to first maintainer comment",
+     "detail": "median over 3 issue(s) in the last 6 months: 81.8 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 0 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -250,7 +250,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "efd938613b55d6ca334365bc1ed487246835178c7dd657e4dea945676e0fcdf6",
- "checked_at": "2026-12-31T04:04:14+00:00",
+ "registry_entry_hash": "49443e609bac3af0199962bf4b3ed5fd07e251ff5799b31a33c00df8a4fee074",
+ "checked_at": "2027-01-01T02:02:54+00:00",
  "findings_tracked_since": "2026-10-10"
 }

@@ -2,7 +2,7 @@
  "name": "io.github.AncientiCe/palace-rs",
  "version": "0.20.23",
  "slug": "io-github-ancientice-palace-rs",
- "scanned_at": "2026-12-31T04:27:17+00:00",
+ "scanned_at": "2027-01-01T02:26:04+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -117,7 +117,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 2 day(s) before 2026-12-31",
+     "detail": "last commit 3 day(s) before 2027-01-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 6 issue(s) in the last 6 months: 8.1 day(s) to first maintainer comment",
+     "detail": "median over 6 issue(s) in the last 6 months: 8.6 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 2 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 3 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -263,6 +263,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "f6acd03b9d735605d3f89bd5672c847175cb8b81ed7a69a3a678a2062cedd4e4",
- "checked_at": "2026-12-31T04:04:14+00:00",
+ "checked_at": "2027-01-01T02:02:54+00:00",
  "findings_tracked_since": "2026-10-10"
 }

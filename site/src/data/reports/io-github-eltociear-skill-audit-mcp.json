@@ -2,7 +2,7 @@
  "name": "io.github.eltociear/skill-audit-mcp",
  "version": "1.4.0",
  "slug": "io-github-eltociear-skill-audit-mcp",
- "scanned_at": "2026-12-31T04:28:53+00:00",
+ "scanned_at": "2027-01-01T02:27:15+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -178,7 +178,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2026-12-31",
+     "detail": "last commit 7 day(s) before 2027-01-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -202,7 +202,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 6 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 7 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -322,6 +322,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "ecb12373c42ad030b7971651e8bfa80c09584e151890f7977b823e5c1899515a",
- "checked_at": "2026-12-31T04:04:14+00:00",
+ "checked_at": "2027-01-01T02:02:54+00:00",
  "findings_tracked_since": "2026-10-10"
 }
