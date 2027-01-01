@@ -2,7 +2,7 @@
  "name": "io.github.tsviz/actions-pulse",
  "version": "2.3.0",
  "slug": "io-github-tsviz-actions-pulse",
- "scanned_at": "2026-12-31T05:10:30+00:00",
+ "scanned_at": "2027-01-01T03:01:18+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -129,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 326 day(s) before 2026-12-31",
+     "detail": "last commit 327 day(s) before 2027-01-01",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 1.0 day(s) to first maintainer comment",
+     "detail": "lifetime median (2 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 2.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -153,7 +153,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 1 days (by releases), last release 326 day(s) ago",
+     "detail": "median release gap 1 days (by releases), last release 327 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -874,6 +874,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "68ebf8050b6fd584e9a6f65a6c11b404c0cad07b99aa2081d917fb568ce94efa",
- "checked_at": "2026-12-31T04:04:14+00:00",
+ "checked_at": "2027-01-01T02:02:54+00:00",
  "findings_tracked_since": "2026-10-10"
 }
