@@ -2,7 +2,7 @@
  "name": "io.github.cyanheads/libofcongress-mcp-server",
  "version": "0.6.5",
  "slug": "io-github-cyanheads-libofcongress-mcp-server",
- "scanned_at": "2027-01-01T02:31:28+00:00",
+ "scanned_at": "2027-01-02T02:34:29+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -141,7 +141,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 11 day(s) before 2027-01-01",
+     "detail": "last commit 12 day(s) before 2027-01-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -165,7 +165,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 11 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 12 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -289,7 +289,7 @@
   "fault": "project",
   "source": "deps.dev",
   "source_url": "https://deps.dev/",
-  "fetched_at": "2027-01-01T02:31:32+00:00",
+  "fetched_at": "2027-01-02T02:34:35+00:00",
   "system": "npm",
   "package": "@cyanheads/libofcongress-mcp-server",
   "version": "0.6.5",
@@ -302,6 +302,6 @@
   "label": "Resolved by deps.dev, not read from a lockfile the publisher shipped: these are the versions deps.dev's resolver picked for an install of this package, which can differ from what a real install picks. deps.dev records no resolution time and has been measured lagging the npm registry by up to about 30 hours. Listed only \u2014 nothing here changes a score. Data: deps.dev (Open Source Insights), CC BY 4.0."
  },
  "registry_entry_hash": "426aa407694f11b066c40857519d0cc86b98835d93a8c025aa7d271a8ae6b97c",
- "checked_at": "2027-01-01T02:02:54+00:00",
+ "checked_at": "2027-01-02T02:05:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }

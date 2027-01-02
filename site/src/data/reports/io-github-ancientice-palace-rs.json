@@ -1,8 +1,8 @@
 {
  "name": "io.github.AncientiCe/palace-rs",
- "version": "0.20.23",
+ "version": "0.20.26",
  "slug": "io-github-ancientice-palace-rs",
- "scanned_at": "2027-01-01T02:26:04+00:00",
+ "scanned_at": "2027-01-02T02:26:32+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -14,7 +14,7 @@
  "transport": "stdio",
  "transport_mismatch": false,
  "ref_matched_version": true,
- "repository_commit": "4d491c380a284fbf8a162a0f422db0e35528e07a",
+ "repository_commit": "b1d07eb18a9f2198dee4ca699b8f6dfdaa50d4e8",
  "registry_state": "listed",
  "registry_note": "",
  "files_scanned": 2,
@@ -80,7 +80,7 @@
     },
     {
      "label": "secret_handling",
-     "detail": "detect-secrets matched 3 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at .cargo/config.toml:4; Base64 High Entropy String at README.md:1142; Base64 High Entropy String at src/encryption.rs:28",
+     "detail": "detect-secrets matched 3 credential-shaped string(s), every one from a keyword or entropy heuristic (Base64 High Entropy String). Those flag placeholders, variable names and content hashes as readily as credentials, so they do not establish the committed credential `03` \u00a74's 0 asserts, and this sub-check is not scored; Base64 High Entropy String at .cargo/config.toml:4; Base64 High Entropy String at README.md:1149; Base64 High Entropy String at src/encryption.rs:28",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -117,7 +117,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 3 day(s) before 2027-01-01",
+     "detail": "last commit 1 day(s) before 2027-01-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -129,7 +129,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 6 issue(s) in the last 6 months: 8.6 day(s) to first maintainer comment",
+     "detail": "median over 6 issue(s) in the last 6 months: 9.1 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "released 3 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
+     "detail": "released 1 day(s) ago (by releases), inside `03` \u00a75's 30-day window",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -262,7 +262,7 @@
   }
  },
  "install_resolution": null,
- "registry_entry_hash": "f6acd03b9d735605d3f89bd5672c847175cb8b81ed7a69a3a678a2062cedd4e4",
- "checked_at": "2027-01-01T02:02:54+00:00",
+ "registry_entry_hash": "634d726dde785bc0d6659544e13bcfcb9ee2b3df7ecb828a90e5a771d0992feb",
+ "checked_at": "2027-01-02T02:05:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }
