@@ -2,7 +2,7 @@
  "name": "io.github.SunFlash12/forge-cascade-mcp",
  "version": "0.1.7",
  "slug": "io-github-sunflash12-forge-cascade-mcp",
- "scanned_at": "2027-01-01T02:51:50+00:00",
+ "scanned_at": "2027-01-02T02:55:54+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -103,7 +103,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 45 day(s) before 2027-01-01",
+     "detail": "last commit 46 day(s) before 2027-01-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -127,7 +127,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 0 days (by releases), last release 215 day(s) ago",
+     "detail": "median release gap 0 days (by releases), last release 216 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -247,6 +247,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "17a66218466643472dead6719abc695069970e208f255c77e222936b2f32fb6e",
- "checked_at": "2027-01-01T02:02:54+00:00",
+ "checked_at": "2027-01-02T02:05:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }

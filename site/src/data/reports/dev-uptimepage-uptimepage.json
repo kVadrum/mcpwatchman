@@ -2,7 +2,7 @@
  "name": "dev.uptimepage/uptimepage",
  "version": "1.9.0",
  "slug": "dev-uptimepage-uptimepage",
- "scanned_at": "2027-01-01T02:33:20+00:00",
+ "scanned_at": "2027-01-02T02:36:39+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -465,7 +465,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 6 day(s) before 2027-01-01",
+     "detail": "last commit 7 day(s) before 2027-01-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -477,7 +477,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "median over 4 issue(s) in the last 6 months: 12.2 day(s) to first maintainer comment",
+     "detail": "median over 5 issue(s) in the last 6 months: 7.0 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -489,7 +489,7 @@
     },
     {
      "label": "release_cadence",
-     "detail": "median release gap 18 days (by releases), last release 32 day(s) ago",
+     "detail": "median release gap 18 days (by releases), last release 33 day(s) ago",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -528,7 +528,7 @@
   "dependency_health": {
    "axis": "dependency_health",
    "score": null,
-   "reason": "36 vulnerabilities were found and none could be placed in `03` \u00a76's table \u2014 no CVSS score, or an ecosystem whose manifest we cannot parse for direct-vs-transitive",
+   "reason": "37 vulnerabilities were found and none could be placed in `03` \u00a76's table \u2014 no CVSS score, or an ecosystem whose manifest we cannot parse for direct-vs-transitive",
    "assessed_weight": "0",
    "fault": "project",
    "evidence_omitted": 0,
@@ -675,6 +675,18 @@
      "url": "https://osv.dev/vulnerability/GHSA-w9wp-h8wv-79jx",
      "finding": "opentelemetry_sdk:GHSA-w9wp-h8wv-79jx",
      "severity": "medium",
+     "first_seen": null,
+     "deducts": false
+    },
+    {
+     "label": "ammonia 4.2.5 \u2014 RUSTSEC-2026-0756",
+     "detail": "direct or transitive unknown \u2014 no parseable manifest for this ecosystem, CVSS 3.7, fixed in 4.2.9",
+     "path": "Cargo.lock",
+     "line": 0,
+     "excerpt": "",
+     "url": "https://osv.dev/vulnerability/RUSTSEC-2026-0756",
+     "finding": "ammonia:RUSTSEC-2026-0756",
+     "severity": "low",
      "first_seen": null,
      "deducts": false
     },
@@ -1044,6 +1056,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "1ddb085cb5632e6a76754a66721303643cdb85b41584c23bb825fab8a5a6104c",
- "checked_at": "2027-01-01T02:02:54+00:00",
+ "checked_at": "2027-01-02T02:05:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }

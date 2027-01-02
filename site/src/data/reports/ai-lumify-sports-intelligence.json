@@ -2,7 +2,7 @@
  "name": "ai.lumify/sports-intelligence",
  "version": "1.0.2",
  "slug": "ai-lumify-sports-intelligence",
- "scanned_at": "2027-01-01T02:43:52+00:00",
+ "scanned_at": "2027-01-02T02:46:51+00:00",
  "methodology_version": "0.2.0",
  "scanner_version": "0.49.3",
  "ruleset_version": "0.1.5",
@@ -129,7 +129,7 @@
    "evidence": [
     {
      "label": "recency",
-     "detail": "last commit 8 day(s) before 2027-01-01",
+     "detail": "last commit 9 day(s) before 2027-01-02",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -141,7 +141,7 @@
     },
     {
      "label": "issue_responsiveness",
-     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 80.9 day(s) to first maintainer comment",
+     "detail": "lifetime median (1 issue(s) in the last 6 months, under `03` \u00a75's floor of 3): 81.9 day(s) to first maintainer comment",
      "path": "",
      "line": 0,
      "excerpt": "",
@@ -273,6 +273,6 @@
  },
  "install_resolution": null,
  "registry_entry_hash": "c5654549116e31552a4a86c4eba4f1c0b5d697dbc011550694f8cf9cfb9b3d89",
- "checked_at": "2027-01-01T02:02:54+00:00",
+ "checked_at": "2027-01-02T02:05:04+00:00",
  "findings_tracked_since": "2026-10-10"
 }
